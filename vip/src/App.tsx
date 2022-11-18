@@ -1,10 +1,13 @@
 import React, { useState } from "react";
 import {
-  DesktopOutlined,
+  OrderedListOutlined,
   FileOutlined,
-  PieChartOutlined,
+  SettingOutlined,
   TeamOutlined,
   UserOutlined,
+  MailOutlined,
+  HomeOutlined,
+  WechatOutlined,
 } from "@ant-design/icons";
 import { Col, Divider, MenuProps, Row } from "antd";
 import { Breadcrumb, Layout, Menu, Avatar } from "antd";
@@ -18,8 +21,11 @@ import {
   RouterProvider,
   Routes,
 } from "react-router-dom";
-import EmpytPage from "./components/EmptyPage";
+import EmpytPage from "./components/DaashBoard";
 import Groups from "./components/Groups";
+import Statistics from "./components/Statistics";
+import DaashBoard from "./components/DaashBoard";
+import Massmail from "./components/Mail";
 
 const { Header, Content, Footer, Sider } = Layout;
 
@@ -29,22 +35,29 @@ function getItem(
   label: React.ReactNode,
   key: React.Key,
   icon?: React.ReactNode,
-  children?: MenuItem[] // выпадающие менюшки
+  children?: MenuItem[], // выпадающие менюшки
+  style?: {}
 ): MenuItem {
   return {
     key,
     icon,
     children,
     label,
+    style,
   } as MenuItem;
 }
 
 const items: MenuItem[] = [
-  getItem(<NavLink to="/">"EmptyPage"</NavLink>, "1", <PieChartOutlined />),
+  getItem(<NavLink to="/">Dashboard</NavLink>, "1", <HomeOutlined />),
   getItem(
-    <NavLink to="/app/groups">"Groups"</NavLink>,
+    <NavLink to="/app/groups">Reports</NavLink>,
     "2",
-    <DesktopOutlined />
+    <OrderedListOutlined />
+  ),
+  getItem(
+    <NavLink to="/app/statistics">Messages</NavLink>,
+    "3",
+    <MailOutlined />
   ),
   getItem("User", "sub1", <UserOutlined />, [
     getItem("Tom", "3"),
@@ -55,8 +68,14 @@ const items: MenuItem[] = [
     getItem("Team 1", "6"),
     getItem("Team 2", "8"),
   ]),
-  getItem("Files", "9", <FileOutlined />),
+  getItem("Support", "9", <WechatOutlined />, undefined, { marginTop: "40px" }),
+  getItem("Settings", "10", <SettingOutlined />),
 ];
+
+// const itemsSettings: MenuItem[] = [
+//   getItem("Support", "9", <WechatOutlined />),
+//   getItem("Settings", "10", <SettingOutlined />),
+// ];
 
 const App: React.FC = () => {
   const [collapsed, setCollapsed] = useState(false);
@@ -70,6 +89,7 @@ const App: React.FC = () => {
       >
         <div className="logo"></div>
         <Menu
+          defaultOpenKeys={["1"]}
           theme="dark"
           defaultSelectedKeys={["1"]}
           mode="inline"
@@ -83,7 +103,10 @@ const App: React.FC = () => {
         >
           <Row>
             <Col span={20}>
-              <Button type="link">Home</Button>
+              <NavLink to="/">
+                {" "}
+                <Button type="link">Home</Button>{" "}
+              </NavLink>
             </Col>
             <Col span={4}>
               <Avatar
@@ -107,9 +130,10 @@ const App: React.FC = () => {
           </Breadcrumb>
           <Routes>
             <Route path="/" element={<Navigate to="/app" />} />
-            <Route path="/app//*" element={<EmpytPage />} />
+            <Route path="/app//*" element={<DaashBoard />} />
 
             <Route path="/app/groups" element={<Groups />} />
+            <Route path="/app/statistics" element={<Massmail />} />
           </Routes>
         </Content>
         <Footer style={{ textAlign: "center" }}>

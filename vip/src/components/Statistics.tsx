@@ -2,7 +2,7 @@ import React from "react";
 import { Line } from "@ant-design/charts";
 import { data } from "./Groups";
 
-const ChartExapmle: React.FC = () => {
+const Statistics: React.FC = () => {
   // const data = [
   //   { year: '1991', value: 3 },
   //   { year: '1992', value: 4 },
@@ -24,6 +24,11 @@ const ChartExapmle: React.FC = () => {
       shape: "diamond",
     },
   };
-  return <Line {...config} />;
+  return (
+    <>
+      <h2>Statistics</h2>
+      <Line {...config} />;
+    </>
+  );
 };
-export default ChartExapmle;
+export default Statistics;
