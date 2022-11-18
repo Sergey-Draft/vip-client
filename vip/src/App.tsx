@@ -96,7 +96,7 @@ const App: React.FC = () => {
               >
                 Сергей
               </Avatar>
-              <Button type="link">Logout</Button>
+              <Button type="link">Logout </Button>
             </Col>
           </Row>
         </Header>
