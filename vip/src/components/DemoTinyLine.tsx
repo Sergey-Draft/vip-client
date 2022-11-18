@@ -1,19 +1,29 @@
-import React, { useState, useEffect } from "react";
-import ReactDOM from "react-dom";
-import { TinyLine } from "@ant-design/plots";
+import React from "react";
+import { Line } from "@ant-design/charts";
+import { data } from "./Groups";
 
-const DemoTinyLine = () => {
-  const data = [
-    264, 417, 438, 887, 309, 397, 550, 575, 563, 430, 525, 592, 492, 467, 513,
-    546, 983, 340, 539, 243, 226, 192,
-  ];
+const ChartExapmle: React.FC = () => {
+  // const data = [
+  //   { year: '1991', value: 3 },
+  //   { year: '1992', value: 4 },
+  //   { year: '1993', value: 3.5 },
+  //   { year: '1994', value: 5 },
+  //   { year: '1995', value: 4.9 },
+  //   { year: '1996', value: 6 },
+  //   { year: '1997', value: 7 },
+  //   { year: '1998', value: 9 },
+  //   { year: '1999', value: 13 },
+  // ];
+
   const config = {
-    height: 60,
-    autoFit: false,
     data,
-    smooth: true,
+    xField: "short_name",
+    yField: "price_per_week",
+    point: {
+      size: 5,
+      shape: "diamond",
+    },
   };
-  return <TinyLine {...config} />;
+  return <Line {...config} />;
 };
-
-export default DemoTinyLine;
+export default ChartExapmle;

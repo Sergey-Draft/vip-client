@@ -16,7 +16,7 @@ import React, { useEffect, useState } from "react";
 //     };
 //   }
 
-const data = [
+export const data = [
   {
     id: "1078813839",
     start_date: "2022-09-18",
