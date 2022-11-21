@@ -1,5 +1,5 @@
 /* eslint-disable import/no-extraneous-dependencies */
-import React, { useState } from "react"
+import React, { useState } from "react";
 import {
   OrderedListOutlined,
   FileOutlined,
@@ -9,7 +9,7 @@ import {
   MailOutlined,
   HomeOutlined,
   WechatOutlined,
-} from "@ant-design/icons"
+} from "@ant-design/icons";
 import {
   Col,
   Divider,
@@ -20,7 +20,7 @@ import {
   Menu,
   Avatar,
   Button,
-} from "antd"
+} from "antd";
 import {
   Navigate,
   NavLink,
@@ -28,15 +28,15 @@ import {
   Router,
   RouterProvider,
   Routes,
-} from "react-router-dom"
+} from "react-router-dom";
 
-import Groups from "./components/Groups"
-import Statistics from "./components/Statistics"
-import Massmail from "./components/Mail"
+import Groups from "./components/Groups";
+import Statistics from "./components/Statistics";
+import Massmail from "./components/Mail";
 
-const { Header, Content, Footer, Sider } = Layout
+const { Header, Content, Footer, Sider } = Layout;
 
-type MenuItem = Required<MenuProps>["items"][number]
+type MenuItem = Required<MenuProps>["items"][number];
 
 function getItem(
   label: React.ReactNode,
@@ -51,7 +51,7 @@ function getItem(
     children,
     label,
     style,
-  } as MenuItem
+  } as MenuItem;
 }
 
 const items: MenuItem[] = [
@@ -79,7 +79,7 @@ const items: MenuItem[] = [
     marginTop: "40px",
   }),
   getItem("Settings", "10", <SettingOutlined />),
-]
+];
 
 // const itemsSettings: MenuItem[] = [
 //   getItem("Support", "9", <WechatOutlined />),
@@ -87,7 +87,7 @@ const items: MenuItem[] = [
 // ];
 
 const App: React.FC = () => {
-  const [collapsed, setCollapsed] = useState(false)
+  const [collapsed, setCollapsed] = useState(false);
 
   return (
     <Layout style={{ minHeight: "100vh" }}>
@@ -150,7 +150,7 @@ const App: React.FC = () => {
         </Footer>
       </Layout>
     </Layout>
-  )
-}
+  );
+};
 
-export default App
+export default App;
