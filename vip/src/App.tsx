@@ -1,76 +1,85 @@
-import React, { useState } from "react";
+/* eslint-disable import/no-extraneous-dependencies */
+import React, { useState } from "react"
 import {
-	OrderedListOutlined,
-	FileOutlined,
-	SettingOutlined,
-	TeamOutlined,
-	UserOutlined,
-	MailOutlined,
-	HomeOutlined,
-	WechatOutlined,
-} from "@ant-design/icons";
-import { Col, Divider, MenuProps, Row } from "antd";
-import { Breadcrumb, Layout, Menu, Avatar } from "antd";
-import { Button } from "antd";
-import { PageHeader } from "antd";
+  OrderedListOutlined,
+  FileOutlined,
+  SettingOutlined,
+  TeamOutlined,
+  UserOutlined,
+  MailOutlined,
+  HomeOutlined,
+  WechatOutlined,
+} from "@ant-design/icons"
 import {
-	Navigate,
-	NavLink,
-	Route,
-	Router,
-	RouterProvider,
-	Routes,
-} from "react-router-dom";
-import EmpytPage from "./components/DaashBoard";
-import Groups from "./components/Groups";
-import Statistics from "./components/Statistics";
-import DaashBoard from "./components/DaashBoard";
-import Massmail from "./components/Mail";
+  Col,
+  Divider,
+  MenuProps,
+  Row,
+  Breadcrumb,
+  Layout,
+  Menu,
+  Avatar,
+  Button,
+} from "antd"
+import {
+  Navigate,
+  NavLink,
+  Route,
+  Router,
+  RouterProvider,
+  Routes,
+} from "react-router-dom"
 
-const { Header, Content, Footer, Sider } = Layout;
+import Groups from "./components/Groups"
+import Statistics from "./components/Statistics"
+import Massmail from "./components/Mail"
 
-type MenuItem = Required<MenuProps>["items"][number];
+const { Header, Content, Footer, Sider } = Layout
+
+type MenuItem = Required<MenuProps>["items"][number]
 
 function getItem(
-	label: React.ReactNode,
-	key: React.Key,
-	icon?: React.ReactNode,
-	children?: MenuItem[], // выпадающие менюшки
-	style?: {}
+  label: React.ReactNode,
+  key: React.Key,
+  icon?: React.ReactNode,
+  children?: MenuItem[], // выпадающие менюшки
+  style?: Record<string, unknown>
 ): MenuItem {
-	return {
-		key,
-		icon,
-		children,
-		label,
-		style,
-	} as MenuItem;
+  return {
+    key,
+    icon,
+    children,
+    label,
+    style,
+  } as MenuItem
 }
 
 const items: MenuItem[] = [
-	getItem(<NavLink to="/">Dashboard</NavLink>, "1", <HomeOutlined />),
-	getItem(
-		<NavLink to="/app/groups">Reports</NavLink>,
-		"2",
-		<OrderedListOutlined />
-	),
-	getItem(
-		<NavLink to="/app/statistics">Messages</NavLink>,
-		"3",
-		<MailOutlined />
-	),
-	getItem("User", "sub1", <UserOutlined />, [
-		getItem("Tom", "3"),
-		getItem("Bill", "4"),
-		getItem("Alex", "5"),
-	]),
-	getItem("Team", "sub2", <TeamOutlined />, [
-		getItem("Team 1", "6"),
-		getItem("Team 2", "8"),
-	]),
-	getItem("Support", "9", <WechatOutlined />, undefined, { marginTop: "40px" }),
-	getItem("Settings", "10", <SettingOutlined />),
-];
+  getItem(<NavLink to="/">Dashboard</NavLink>, "1", <HomeOutlined />),
+  getItem(
+    <NavLink to="/app/groups">Reports</NavLink>,
+    "2",
+    <OrderedListOutlined />
+  ),
+  getItem(
+    <NavLink to="/app/statistics">Messages</NavLink>,
+    "3",
+    <MailOutlined />
+  ),
+  getItem("User", "sub1", <UserOutlined />, [
+    getItem("Tom", "3"),
+    getItem("Bill", "4"),
+    getItem("Alex", "5"),
+  ]),
+  getItem("Team", "sub2", <TeamOutlined />, [
+    getItem("Team 1", "6"),
+    getItem("Team 2", "8"),
+  ]),
+  getItem("Support", "9", <WechatOutlined />, undefined, {
+    marginTop: "40px",
+  }),
+  getItem("Settings", "10", <SettingOutlined />),
+]
 
 // const itemsSettings: MenuItem[] = [
 //   getItem("Support", "9", <WechatOutlined />),
@@ -78,70 +87,70 @@ const items: MenuItem[] = [
 // ];
 
 const App: React.FC = () => {
-	const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(false)
 
-	return (
-		<Layout style={{ minHeight: "100vh" }}>
-			<Sider
-				collapsible
-				collapsed={collapsed}
-				onCollapse={(value) => setCollapsed(value)}
-			>
-				<div className="logo"></div>
-				<Menu
-					defaultOpenKeys={["1"]}
-					theme="dark"
-					defaultSelectedKeys={["1"]}
-					mode="inline"
-					items={items}
-				/>
-			</Sider>
-			<Layout className="site-layout">
-				<Header
-					className="site-layout-background"
-					style={{ padding: 0, alignItems: "center" }}
-				>
-					<Row>
-						<Col span={20}>
-							<NavLink to="/">
-								{" "}
-								<Button type="link">Home</Button>{" "}
-							</NavLink>
-						</Col>
-						<Col span={4}>
-							<Avatar
-								style={{
-									color: "#f56a00",
-									backgroundColor: "#fde3cf",
-									margin: "0 20px",
-								}}
-								size={40}
-							>
-								Сергей
-							</Avatar>
-							<Button type="link">Logout </Button>
-						</Col>
-					</Row>
-				</Header>
-				<Content style={{ margin: "0 16px" }}>
-					<Breadcrumb style={{ margin: "16px 0" }}>
-						<Breadcrumb.Item>User</Breadcrumb.Item>
-						<Breadcrumb.Item>Bill</Breadcrumb.Item>
-					</Breadcrumb>
-					<Routes>
-						<Route path="/" element={<Navigate to="/app" />} />
-						{/* <Route path="/app//*" element={<DaashBoard />} /> */}
+  return (
+    <Layout style={{ minHeight: "100vh" }}>
+      <Sider
+        collapsible
+        collapsed={collapsed}
+        onCollapse={(value) => setCollapsed(value)}
+      >
+        <div className="logo" />
+        <Menu
+          defaultOpenKeys={["1"]}
+          theme="dark"
+          defaultSelectedKeys={["1"]}
+          mode="inline"
+          items={items}
+        />
+      </Sider>
+      <Layout className="site-layout">
+        <Header
+          className="site-layout-background"
+          style={{ padding: 0, alignItems: "center" }}
+        >
+          <Row>
+            <Col span={20}>
+              <NavLink to="/">
+                {" "}
+                <Button type="link">Home</Button>{" "}
+              </NavLink>
+            </Col>
+            <Col span={4}>
+              <Avatar
+                style={{
+                  color: "#f56a00",
+                  backgroundColor: "#fde3cf",
+                  margin: "0 20px",
+                }}
+                size={40}
+              >
+                Сергей
+              </Avatar>
+              <Button type="link">Logout </Button>
+            </Col>
+          </Row>
+        </Header>
+        <Content style={{ margin: "0 16px" }}>
+          <Breadcrumb style={{ margin: "16px 0" }}>
+            <Breadcrumb.Item>User</Breadcrumb.Item>
+            <Breadcrumb.Item>Bill</Breadcrumb.Item>
+          </Breadcrumb>
+          <Routes>
+            <Route path="/" element={<Navigate to="/app" />} />
+            {/* <Route path="/app//*" element={<DaashBoard />} /> */}
 
-						<Route path="/app/groups" element={<Groups />} />
-						<Route path="/app/statistics" element={<Massmail />} />
-					</Routes>
-				</Content>
-				<Footer style={{ textAlign: "center" }}>
-					VIP project <Button type="link">Primary Button</Button>{" "}
-				</Footer>
-			</Layout>
-		</Layout>
-	);
-};
+            <Route path="/app/groups" element={<Groups />} />
+            <Route path="/app/statistics" element={<Massmail />} />
+          </Routes>
+        </Content>
+        <Footer style={{ textAlign: "center" }}>
+          VIP project <Button type="link">Primary Button</Button>{" "}
+        </Footer>
+      </Layout>
+    </Layout>
+  )
+}
 
-export default App;
+export default App
