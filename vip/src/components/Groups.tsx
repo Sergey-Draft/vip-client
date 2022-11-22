@@ -1283,7 +1283,7 @@ const columns = [
     title: "Дни недели",
     dataIndex: "day_of_the_week",
     render: (day_of_the_week: string[]) => {
-      let color = day_of_the_week.length > 1 ? "geekblue" : "green";
+      const color = day_of_the_week.length > 1 ? "geekblue" : "green";
       return (
         <>
           {day_of_the_week?.map((tag) => (
@@ -1302,7 +1302,7 @@ const onChange = (sorter: any) => {
 };
 
 const Groups: React.FC = () => (
-  <Table columns={columns} dataSource={data} onChange={onChange}></Table>
+  <Table columns={columns} dataSource={data} onChange={onChange} />
 );
 
 export default Groups;

@@ -98,7 +98,8 @@ const Login: React.FC<LoginPropType> = ({ isModalOpen }) => {
             >
               Log in
             </Button>
-            Or <a href="">register now!</a>
+            Or{" "}
+            <a href="https://ant.design/docs/react/introduce">register now!</a>
           </Form.Item>
         </Form>
       </div>
