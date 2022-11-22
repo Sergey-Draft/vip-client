@@ -1,3 +1,4 @@
+/* eslint-disable import/no-extraneous-dependencies */
 import React, { useState } from "react";
 import {
   OrderedListOutlined,
@@ -9,9 +10,23 @@ import {
   HomeOutlined,
   WechatOutlined,
 } from "@ant-design/icons";
+<<<<<<< HEAD
 import { Col, MenuProps, Row } from "antd";
 import { Breadcrumb, Layout, Menu, Avatar } from "antd";
 import { Button } from "antd";
+=======
+import {
+  Col,
+  Divider,
+  MenuProps,
+  Row,
+  Breadcrumb,
+  Layout,
+  Menu,
+  Avatar,
+  Button,
+} from "antd";
+>>>>>>> 4cbb3472213e842d7893bd7e534f948ebc2fe532
 import {
   Navigate,
   NavLink,
@@ -19,7 +34,13 @@ import {
   Routes,
   useNavigate,
 } from "react-router-dom";
+<<<<<<< HEAD
 import Groups from "./components/Groups";
+=======
+
+import Groups from "./components/Groups";
+import Statistics from "./components/Statistics";
+>>>>>>> 4cbb3472213e842d7893bd7e534f948ebc2fe532
 import Massmail from "./components/Mail";
 import Login from "./components/LoginForm/Login";
 import isUserLoggedIn from "./helpers/isUserLoggedIn";
@@ -34,7 +55,7 @@ function getItem(
   key: React.Key,
   icon?: React.ReactNode,
   children?: MenuItem[], // выпадающие менюшки
-  style?: {}
+  style?: Record<string, unknown>
 ): MenuItem {
   return {
     key,
@@ -66,7 +87,9 @@ const items: MenuItem[] = [
     getItem("Team 1", "7"),
     getItem("Team 2", "8"),
   ]),
-  getItem("Support", "9", <WechatOutlined />, undefined, { marginTop: "40px" }),
+  getItem("Support", "9", <WechatOutlined />, undefined, {
+    marginTop: "40px",
+  }),
   getItem("Settings", "10", <SettingOutlined />),
 ];
 
@@ -99,7 +122,7 @@ const App: React.FC = () => {
         collapsed={collapsed}
         onCollapse={(value) => setCollapsed(value)}
       >
-        <div className="logo"></div>
+        <div className="logo" />
         <Menu
           defaultOpenKeys={["1"]}
           theme="dark"
