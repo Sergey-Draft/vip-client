@@ -7,10 +7,10 @@
   resolved "https://registry.yarnpkg.com/@adobe/css-tools/-/css-tools-4.0.1.tgz#b38b444ad3aa5fedbb15f2f746dcd934226a12dd"
   integrity sha512-+u76oB43nOHrF4DDWRLWDCtci7f3QJoEBigemIdIeTi1ODqjx6Tad9NCVnPRwewWlKkVab5PlK8DCtPTyX7S8g==
 
-"@amap/amap-jsapi-loader@^0.0.3":
-  version "0.0.3"
-  resolved "https://registry.yarnpkg.com/@amap/amap-jsapi-loader/-/amap-jsapi-loader-0.0.3.tgz#5d676f1670213de0927c74da77475723e5de2380"
-  integrity sha512-3Tz50UdmRY2BiONK/mafEQzshYGUinK2hmDlKjYtoJHC/aVydiMOolHENWmP98F603RcrWTM7aLxOFMgesFfug==
+"@amap/amap-jsapi-loader@^1.0.1":
+  version "1.0.1"
+  resolved "https://registry.yarnpkg.com/@amap/amap-jsapi-loader/-/amap-jsapi-loader-1.0.1.tgz#9ec4b4d5d2467eac451f6c852e35db69e9f9f0c0"
+  integrity sha512-nPyLKt7Ow/ThHLkSvn2etQlUzqxmTVgK7bIgwdBRTg2HK5668oN7xVxkaiRe3YZEzGzfV2XgH5Jmu2T73ljejw==
 
 "@ampproject/remapping@^2.1.0":
   version "2.2.0"
@@ -130,7 +130,7 @@
     "@antv/util" "^2.0.13"
     tslib "^2.0.0"
 
-"@antv/async-hook@^2.2.2":
+"@antv/async-hook@^2.2.9":
   version "2.2.9"
   resolved "https://registry.yarnpkg.com/@antv/async-hook/-/async-hook-2.2.9.tgz#4664c53d8a6af8107e7c07d6b1398572d54d3ffb"
   integrity sha512-4BUp2ZUaTi2fYL67Ltkf6eV912rYJeSBokGhd5fhhnpUkMA1LEI1mg97Pqmx3yC50VEQ+LKXZxj9ePZs80ECfw==
@@ -321,10 +321,10 @@
     size-sensor "^1.0.1"
     tslib "^2.0.3"
 
-"@antv/g6-core@0.7.13":
-  version "0.7.13"
-  resolved "https://registry.yarnpkg.com/@antv/g6-core/-/g6-core-0.7.13.tgz#494c6a7ce2c09483c4acb964c335ebe247926f09"
-  integrity sha512-DdZ3at/uUZZpbH2+mbU/lOzwi9IEMy7JPs4/soM0MrYFOw1sTrQxitjHPtkcd9EySEGU3/Z5VLC75JQ8MZZZhg==
+"@antv/g6-core@0.7.14":
+  version "0.7.14"
+  resolved "https://registry.yarnpkg.com/@antv/g6-core/-/g6-core-0.7.14.tgz#a8850994101263726b7b21403f00321e1b1c8650"
+  integrity sha512-4YBxtjN16HzIvCJskXI9u0hL+dO8yVbGU5g2XWNAEjHLcTEkb0hohrwHQuioRUJTkWKC4P4BDZMJgBTBZH4VMA==
   dependencies:
     "@antv/algorithm" "^0.1.8"
     "@antv/dom-util" "^2.0.1"
@@ -337,19 +337,19 @@
     ml-matrix "^6.5.0"
     tslib "^2.1.0"
 
-"@antv/g6-element@0.7.13":
-  version "0.7.13"
-  resolved "https://registry.yarnpkg.com/@antv/g6-element/-/g6-element-0.7.13.tgz#f28053dbf51994e30ed7ca1c48c1c02878f0837e"
-  integrity sha512-1BsFbE8rNRH84KvZQPBeEe7hyt/XmVKxzq+XgPkZGeH+F9hfVRs+GaeiW7umk/QViHcM1hCG6t27Ozj0tMK3Pw==
+"@antv/g6-element@0.7.14":
+  version "0.7.14"
+  resolved "https://registry.yarnpkg.com/@antv/g6-element/-/g6-element-0.7.14.tgz#d6d22dc7d390a4a324209fc91136c6826b4f8f67"
+  integrity sha512-sdx/9/Oo/0nTJ3mgt1qJUZkh3SIpRvt9RUsAka33K1MBMGob9jf+OduZ2wNhnF0ERDlCo2PzcXpc8i2Gno5buQ==
   dependencies:
     "@antv/g-base" "^0.5.1"
-    "@antv/g6-core" "0.7.13"
+    "@antv/g6-core" "0.7.14"
     "@antv/util" "~2.0.5"
 
-"@antv/g6-pc@0.7.13":
-  version "0.7.13"
-  resolved "https://registry.yarnpkg.com/@antv/g6-pc/-/g6-pc-0.7.13.tgz#1f7f492fbd2801bc276bdd4e61a7acb8c0effb8f"
-  integrity sha512-IICHsKXyt9nP05UZUw98oEbMbS5u6NxwabBXheDtTReWUquhVMSJWGqmgjfZENCoJI0TVUj/rwTmmUoyHm145w==
+"@antv/g6-pc@0.7.14":
+  version "0.7.14"
+  resolved "https://registry.yarnpkg.com/@antv/g6-pc/-/g6-pc-0.7.14.tgz#47919352cc03e36c701229aed5ed19a1ae1c6ce2"
+  integrity sha512-M8ijjAxNagmwnpqSjt/ZJmMWxtJV9qMrtUmw673HfTLdCFRuPvL61LtEEaxooKT8Ulv1zSH8wrLYy277vuLF7Q==
   dependencies:
     "@ant-design/colors" "^4.0.5"
     "@antv/algorithm" "^0.1.8"
@@ -359,9 +359,9 @@
     "@antv/g-canvas" "^0.5.2"
     "@antv/g-math" "^0.1.1"
     "@antv/g-svg" "^0.5.1"
-    "@antv/g6-core" "0.7.13"
-    "@antv/g6-element" "0.7.13"
-    "@antv/g6-plugin" "0.7.13"
+    "@antv/g6-core" "0.7.14"
+    "@antv/g6-element" "0.7.14"
+    "@antv/g6-plugin" "0.7.14"
     "@antv/hierarchy" "^0.6.7"
     "@antv/layout" "^0.3.0"
     "@antv/matrix-util" "^3.1.0-beta.3"
@@ -373,17 +373,17 @@
     insert-css "^2.0.0"
     ml-matrix "^6.5.0"
 
-"@antv/g6-plugin@0.7.13":
-  version "0.7.13"
-  resolved "https://registry.yarnpkg.com/@antv/g6-plugin/-/g6-plugin-0.7.13.tgz#6cbca3c9e69e8657592ccf113b55eaf053b7191b"
-  integrity sha512-ebAnSKjIXXpaFZN1LqCuZXx56kAL/qvzvdQ2j44WcWcqS2GAQTdants1W/LONizou0cl++nMX67LVBs5LL3IFg==
+"@antv/g6-plugin@0.7.14":
+  version "0.7.14"
+  resolved "https://registry.yarnpkg.com/@antv/g6-plugin/-/g6-plugin-0.7.14.tgz#cced2bff374830cd62311596a1ecc42576b0b2b1"
+  integrity sha512-nUhBG5Mx4lOB+YFD0eFtCY8Bxp7DU3D4I6gg0EnaVWwuWvIpQdGQwin4l7yTrZYMlttxp4yl+RREdUViSGL5CQ==
   dependencies:
     "@antv/dom-util" "^2.0.2"
     "@antv/g-base" "^0.5.1"
     "@antv/g-canvas" "^0.5.2"
     "@antv/g-svg" "^0.5.2"
-    "@antv/g6-core" "0.7.13"
-    "@antv/g6-element" "0.7.13"
+    "@antv/g6-core" "0.7.14"
+    "@antv/g6-element" "0.7.14"
     "@antv/matrix-util" "^3.1.0-beta.3"
     "@antv/path-util" "^2.0.3"
     "@antv/scale" "^0.3.4"
@@ -391,11 +391,11 @@
     insert-css "^2.0.0"
 
 "@antv/g6@^4.2.4":
-  version "4.7.13"
-  resolved "https://registry.yarnpkg.com/@antv/g6/-/g6-4.7.13.tgz#c019b326b2b10bcf48a5dafb50d09a0d95dd9ee3"
-  integrity sha512-+o8x+CV+sBgRMEbnpYMG5Ix6fUmnBICLVznaL7gbT2/iODgVx8enhjPyUn8e5rBqRKnVmWIjd8491778+bvUfQ==
+  version "4.7.14"
+  resolved "https://registry.yarnpkg.com/@antv/g6/-/g6-4.7.14.tgz#a293bae13cafc159cf357efee333a30a0a0da8fd"
+  integrity sha512-pjJTHtGtO0+MsEokwTETT/uurJWcQrL86Q/wG1Hcf6UHHSikz+iUMJYoK7eUW02LlovdVZa7Bh9SVpWeiQNuyg==
   dependencies:
-    "@antv/g6-pc" "0.7.13"
+    "@antv/g6-pc" "0.7.14"
 
 "@antv/graphlib@^1.0.0":
   version "1.2.0"
@@ -409,13 +409,13 @@
   dependencies:
     "@antv/util" "^2.0.7"
 
-"@antv/l7-component@2.10.6":
-  version "2.10.6"
-  resolved "https://registry.yarnpkg.com/@antv/l7-component/-/l7-component-2.10.6.tgz#c9fb0c851631a8691e7608842e605f382eb1608f"
-  integrity sha512-7lQetvNAHDTc5w8VkseQcutQid+tK1ZTpMGGifEHhZl83SM8RjWZBU1uHan6eeUJxyh9eli3RWEGmIc3zNrTxQ==
+"@antv/l7-component@2.11.1":
+  version "2.11.1"
+  resolved "https://registry.yarnpkg.com/@antv/l7-component/-/l7-component-2.11.1.tgz#959c490c56c5fdc6289c50a1bde1346eab5aaf2b"
+  integrity sha512-d/EQfFF81gb50jjLppgWbFdTTDRhPCxCoPeDpTspZMJpq7W78VX89tI12Ig6Kmk+a1rWzrfO5JeIHRk7sge1sg==
   dependencies:
-    "@antv/l7-core" "2.10.6"
-    "@antv/l7-utils" "2.10.6"
+    "@antv/l7-core" "2.11.1"
+    "@antv/l7-utils" "2.11.1"
     "@babel/runtime" "^7.7.7"
     eventemitter3 "^4.0.0"
     inversify "^5.0.1"
@@ -423,13 +423,13 @@
     reflect-metadata "^0.1.13"
     supercluster "^7.0.0"
 
-"@antv/l7-core@2.10.6":
-  version "2.10.6"
-  resolved "https://registry.yarnpkg.com/@antv/l7-core/-/l7-core-2.10.6.tgz#ae78f655e8934ef254d1f16b2b9564b8e01dafbe"
-  integrity sha512-jW/WZ0cOwReakSrIMAdbXJE4sWNsupR7WOA8MhBNfG2IKSFUu7LaBk0n1ipuZhwzusydb8RsHhDe4q+AFZ6LZw==
+"@antv/l7-core@2.11.1":
+  version "2.11.1"
+  resolved "https://registry.yarnpkg.com/@antv/l7-core/-/l7-core-2.11.1.tgz#4739a38512551dc346638ee39614d16a513040fe"
+  integrity sha512-HfN1AGl4BDLj+kyMR/xOhia1dnGZ7r3CnP1XWoHz8XBF5iCg02SUlGyONF9JM6NV/iRkXdek+hYYFV43qXTv5w==
   dependencies:
-    "@antv/async-hook" "^2.2.2"
-    "@antv/l7-utils" "2.10.6"
+    "@antv/async-hook" "^2.2.9"
+    "@antv/l7-utils" "2.11.1"
     "@babel/runtime" "^7.7.7"
     "@turf/helpers" "^6.1.4"
     ajv "^6.10.2"
@@ -438,22 +438,22 @@
     gl-matrix "^3.1.0"
     inversify "^5.0.1"
     inversify-inject-decorators "^3.1.0"
-    l7-tiny-sdf "^0.0.3"
+    l7-tiny-sdf "^0.0.4"
     l7hammerjs "^0.0.7"
     lodash "^4.17.15"
     reflect-metadata "^0.1.13"
     viewport-mercator-project "^6.2.1"
 
-"@antv/l7-layers@2.10.6":
-  version "2.10.6"
-  resolved "https://registry.yarnpkg.com/@antv/l7-layers/-/l7-layers-2.10.6.tgz#f45171aceb15659c14277bb12b5cfd00b3a607a0"
-  integrity sha512-l0DQkL6o28Y7H4IQtgjvOobZL54L0LSmRM8z8/xSq3nNKcVj1Av3kJUKbPC4xi/lwYWIBioMM52pkWdK+qcwOg==
+"@antv/l7-layers@2.11.1":
+  version "2.11.1"
+  resolved "https://registry.yarnpkg.com/@antv/l7-layers/-/l7-layers-2.11.1.tgz#a11da2acdd3de462a8b28b88079a6224dd47c87e"
+  integrity sha512-TMr31g+VcXKdKWWqV13fWLsLyOz5kug0cE3FTDP42dH5HAGX3J3aGClW4bA7BySFw+MTaSt1wstowmtZMxGAVw==
   dependencies:
-    "@antv/async-hook" "^2.2.2"
-    "@antv/l7-core" "2.10.6"
-    "@antv/l7-maps" "2.10.6"
-    "@antv/l7-source" "2.10.6"
-    "@antv/l7-utils" "2.10.6"
+    "@antv/async-hook" "^2.2.9"
+    "@antv/l7-core" "2.11.1"
+    "@antv/l7-maps" "2.11.1"
+    "@antv/l7-source" "2.11.1"
+    "@antv/l7-utils" "2.11.1"
     "@babel/runtime" "^7.7.7"
     "@mapbox/martini" "^0.2.0"
     "@turf/clone" "^6.5.0"
@@ -475,12 +475,12 @@
     polyline-miter-util "^1.0.1"
     reflect-metadata "^0.1.13"
 
-"@antv/l7-map@2.10.6":
-  version "2.10.6"
-  resolved "https://registry.yarnpkg.com/@antv/l7-map/-/l7-map-2.10.6.tgz#b09e5649f7bd95896d7d8f0b1098c8b71043dd9f"
-  integrity sha512-xsp7OGcWT5L3iZXh0YMKfr4x/o12PqDTf7rikrzFDkB1FsjUWBSKYH7mguAJDSCMTgFhaFiX1dpYQNsBpRMKwg==
+"@antv/l7-map@2.11.1":
+  version "2.11.1"
+  resolved "https://registry.yarnpkg.com/@antv/l7-map/-/l7-map-2.11.1.tgz#1a6e2ccf28ed5796a90a2896311b1b94c61cdf4d"
+  integrity sha512-bOvnJJD6iK0cT6FtjNsKcIAlGlmywJ8bd9E42bI1Dz7AsLZonyo83+5cL/up0QWTk73oQN8YRpPiCqm6owZFRQ==
   dependencies:
-    "@antv/l7-utils" "2.10.6"
+    "@antv/l7-utils" "2.11.1"
     "@babel/runtime" "^7.7.7"
     "@mapbox/point-geometry" "^0.1.0"
     "@mapbox/unitbezier" "^0.0.0"
@@ -488,15 +488,15 @@
     gl-matrix "^3.1.0"
     lodash "^4.17.15"
 
-"@antv/l7-maps@2.10.6":
-  version "2.10.6"
-  resolved "https://registry.yarnpkg.com/@antv/l7-maps/-/l7-maps-2.10.6.tgz#0bb07a326753f993e14c4a8af68ac1dbd0c4ead6"
-  integrity sha512-3ixVAdJmQ2DG267+95dvIR2ftp+silyGpjVcyofLDjqJnRP3DQm9x713XIJjw+e4v35e/ZyViIF0dzdhg8aRtg==
+"@antv/l7-maps@2.11.1":
+  version "2.11.1"
+  resolved "https://registry.yarnpkg.com/@antv/l7-maps/-/l7-maps-2.11.1.tgz#38bcaa91937d9f6b8829950b39bce4b95b91a092"
+  integrity sha512-jpizlt6ioUX1xScviyXqVPUTOblzjvi06pYsHcDPDyBGaKAU3UEAQCXVsgS/QvtI2VckzYJ/7DIs5jMhbWmxJA==
   dependencies:
-    "@amap/amap-jsapi-loader" "^0.0.3"
-    "@antv/l7-core" "2.10.6"
-    "@antv/l7-map" "2.10.6"
-    "@antv/l7-utils" "2.10.6"
+    "@amap/amap-jsapi-loader" "^1.0.1"
+    "@antv/l7-core" "2.11.1"
+    "@antv/l7-map" "2.11.1"
+    "@antv/l7-utils" "2.11.1"
     "@babel/runtime" "^7.7.7"
     "@types/amap-js-api" "^1.4.6"
     "@types/mapbox-gl" "^1.11.2"
@@ -506,44 +506,44 @@
     reflect-metadata "^0.1.13"
     viewport-mercator-project "^6.2.1"
 
-"@antv/l7-renderer@2.10.6":
-  version "2.10.6"
-  resolved "https://registry.yarnpkg.com/@antv/l7-renderer/-/l7-renderer-2.10.6.tgz#bd849f9b3d13eb05e992e65d75efc558351dd0f4"
-  integrity sha512-PPLQYey0HeZfh6ImSLClq2lqmp3PG3pjwjRiPx4GaeQA15yPs4ZnJBDim4Odsc/NDIMaykWUa0ZIjHcCpAQCAQ==
+"@antv/l7-renderer@2.11.1":
+  version "2.11.1"
+  resolved "https://registry.yarnpkg.com/@antv/l7-renderer/-/l7-renderer-2.11.1.tgz#a5d5c569779b375102c9b0c89c35fb06b0e58fe6"
+  integrity sha512-/1/NfIKfADiqY3wnzu5c3u385hsAeD7gNSoguEt2glu3MiZxwUGufU6in57BLMS2vQJAgNTcoLr+2uhq2+DFkw==
   dependencies:
-    "@antv/l7-core" "2.10.6"
-    "@antv/l7-utils" "2.10.6"
+    "@antv/l7-core" "2.11.1"
+    "@antv/l7-utils" "2.11.1"
     "@babel/runtime" "^7.7.7"
     inversify "^5.0.1"
     l7regl "^0.0.20"
     lodash "^4.17.15"
     reflect-metadata "^0.1.13"
 
-"@antv/l7-scene@2.10.6":
-  version "2.10.6"
-  resolved "https://registry.yarnpkg.com/@antv/l7-scene/-/l7-scene-2.10.6.tgz#d86653e325284baeb3600f15766d257547e446c3"
-  integrity sha512-vErIhMJecS9e8rZFqKWtofeSaNwwArp7btlZVkNE341sYy9JaAMteR2MA6dopiZ3AA/mKGbCZxRvx5KBboXAtg==
+"@antv/l7-scene@2.11.1":
+  version "2.11.1"
+  resolved "https://registry.yarnpkg.com/@antv/l7-scene/-/l7-scene-2.11.1.tgz#4e1df1fe048c9a64525782a8e26a8dd9dd7cfdce"
+  integrity sha512-yvpfJ7MeZpTyzGLSOg6QBiiKFZl67t0XZsG5Y0TNwF6Ofms0X2z/JNF8oZcQYJecQunBYSbLiRvRmbc1lPaJXQ==
   dependencies:
-    "@antv/l7-component" "2.10.6"
-    "@antv/l7-core" "2.10.6"
-    "@antv/l7-layers" "2.10.6"
-    "@antv/l7-maps" "2.10.6"
-    "@antv/l7-renderer" "2.10.6"
-    "@antv/l7-utils" "2.10.6"
+    "@antv/l7-component" "2.11.1"
+    "@antv/l7-core" "2.11.1"
+    "@antv/l7-layers" "2.11.1"
+    "@antv/l7-maps" "2.11.1"
+    "@antv/l7-renderer" "2.11.1"
+    "@antv/l7-utils" "2.11.1"
     "@babel/runtime" "^7.7.7"
     eventemitter3 "^4.0.7"
     inversify "^5.0.1"
     mapbox-gl "^1.2.1"
     reflect-metadata "^0.1.13"
 
-"@antv/l7-source@2.10.6":
-  version "2.10.6"
-  resolved "https://registry.yarnpkg.com/@antv/l7-source/-/l7-source-2.10.6.tgz#b0b61ce6e1dbf7b0d67489e45705f4156e8b95e6"
-  integrity sha512-OEynlIxZsn75r1+ekgGxtAkxBRASSHldrr/4uL2GnM4++HxZaEg5+/G2G+RJ6g57gUF258zR7Q25JJw/xMrc2Q==
+"@antv/l7-source@2.11.1":
+  version "2.11.1"
+  resolved "https://registry.yarnpkg.com/@antv/l7-source/-/l7-source-2.11.1.tgz#a21464106674c74ada9e32d275b2fa46622ea859"
+  integrity sha512-FWYwjLfD+FGpxOCGYTtInGbXu/InULihdfjVMIVOumtRTilR449Hdu2GbCM+Vr9IVHSQsq1qYQ1uupstPHqTOA==
   dependencies:
-    "@antv/async-hook" "^2.2.2"
-    "@antv/l7-core" "2.10.6"
-    "@antv/l7-utils" "2.10.6"
+    "@antv/async-hook" "^2.2.9"
+    "@antv/l7-core" "2.11.1"
+    "@antv/l7-utils" "2.11.1"
     "@babel/runtime" "^7.7.7"
     "@mapbox/geojson-rewind" "^0.5.2"
     "@mapbox/vector-tile" "^1.3.1"
@@ -560,10 +560,10 @@
     reflect-metadata "^0.1.13"
     supercluster "^7.0.0"
 
-"@antv/l7-utils@2.10.6":
-  version "2.10.6"
-  resolved "https://registry.yarnpkg.com/@antv/l7-utils/-/l7-utils-2.10.6.tgz#1fc16b3c80cc101149fa0eda9ec9de2efb128015"
-  integrity sha512-zQ6kIYZvOzJAJ6DlrVYJB4FEY5Wd7ljGoJiFgqzrUGrbRzLKw3byUFeH1Oc3aHfYQw4rqDwesbptIgHGP2JZSA==
+"@antv/l7-utils@2.11.1":
+  version "2.11.1"
+  resolved "https://registry.yarnpkg.com/@antv/l7-utils/-/l7-utils-2.11.1.tgz#fd37c9bb3da50daf39e8e4446ce3dfa87e3d093e"
+  integrity sha512-34GwtGfVxNN/EBDnFzgBlVsERVFVxCjl13NrpbuA31HPmXYNEWkPUdhBYHB9O826rDbJgbkomaZI+EyS2EE0xQ==
   dependencies:
     "@babel/runtime" "^7.7.7"
     "@turf/bbox" "^6.5.0"
@@ -577,17 +577,17 @@
     web-worker-helper "^0.0.3"
 
 "@antv/l7@^2.9.37":
-  version "2.10.6"
-  resolved "https://registry.yarnpkg.com/@antv/l7/-/l7-2.10.6.tgz#f29615a74750ad03442da46a21fa2ed4570750f8"
-  integrity sha512-sOv/87P6t01IQg5xMQ1IVL83a7iUat2YQuFxHsiwHZuCzrR2GHOgwKMOZCzdE7f5IO/lCspDWzTlJ38gHblDFA==
+  version "2.11.1"
+  resolved "https://registry.yarnpkg.com/@antv/l7/-/l7-2.11.1.tgz#627ddc5af25ae64deb26572d3c1a2c6655cf14a3"
+  integrity sha512-iiPlk48bw94eSt4Xn9UF00yMRHYl55a+b0ee9JEJ+lRrkThKs+eDoNGEuRS0FD/RAUCQZX5qvDQSrdqEo6ASLA==
   dependencies:
-    "@antv/l7-component" "2.10.6"
-    "@antv/l7-core" "2.10.6"
-    "@antv/l7-layers" "2.10.6"
-    "@antv/l7-maps" "2.10.6"
-    "@antv/l7-scene" "2.10.6"
-    "@antv/l7-source" "2.10.6"
-    "@antv/l7-utils" "2.10.6"
+    "@antv/l7-component" "2.11.1"
+    "@antv/l7-core" "2.11.1"
+    "@antv/l7-layers" "2.11.1"
+    "@antv/l7-maps" "2.11.1"
+    "@antv/l7-scene" "2.11.1"
+    "@antv/l7-source" "2.11.1"
+    "@antv/l7-utils" "2.11.1"
     "@babel/runtime" "^7.7.7"
 
 "@antv/l7plot-component@^0.0.10":
@@ -1021,7 +1021,7 @@
     chalk "^2.0.0"
     js-tokens "^4.0.0"
 
-"@babel/parser@^7.1.0", "@babel/parser@^7.14.7", "@babel/parser@^7.18.10", "@babel/parser@^7.20.1", "@babel/parser@^7.20.2":
+"@babel/parser@^7.1.0", "@babel/parser@^7.14.7", "@babel/parser@^7.18.10", "@babel/parser@^7.18.4", "@babel/parser@^7.20.1", "@babel/parser@^7.20.2":
   version "7.20.3"
   resolved "https://registry.yarnpkg.com/@babel/parser/-/parser-7.20.3.tgz#5358cf62e380cf69efcb87a7bb922ff88bfac6e2"
   integrity sha512-OP/s5a94frIPXwjzEcv5S/tpQfc6XhxYUnmWpgdqMWGgYCuErA3SzozaRAMQgSZWKeTJxht9aWAkUY+0UzvOFg==
@@ -3162,6 +3162,15 @@
     "@typescript-eslint/types" "5.43.0"
     eslint-visitor-keys "^3.3.0"
 
+"@vue/compiler-sfc@2.7.14":
+  version "2.7.14"
+  resolved "https://registry.yarnpkg.com/@vue/compiler-sfc/-/compiler-sfc-2.7.14.tgz#3446fd2fbb670d709277fc3ffa88efc5e10284fd"
+  integrity sha512-aNmNHyLPsw+sVvlQFQ2/8sjNuLtK54TC6cuKnVzAY93ks4ZBrvwQSnkkIh7bsbNhum5hJBS00wSDipQ937f5DA==
+  dependencies:
+    "@babel/parser" "^7.18.4"
+    postcss "^8.4.14"
+    source-map "^0.6.1"
+
 "@webassemblyjs/ast@1.11.1":
   version "1.11.1"
   resolved "https://registry.yarnpkg.com/@webassemblyjs/ast/-/ast-1.11.1.tgz#2bfd767eae1a6996f432ff7e8d7fc75679c0b6a7"
@@ -3552,6 +3561,15 @@ antd@^4.24.2:
     rc-upload "~4.3.0"
     rc-util "^5.22.5"
     scroll-into-view-if-needed "^2.2.25"
+
+antv@^0.2.2:
+  version "0.2.2"
+  resolved "https://registry.yarnpkg.com/antv/-/antv-0.2.2.tgz#037bf9a1538c72d968aef53e25b540bc8a1cadd7"
+  integrity sha512-+I0DiD9C5vEg1mDB2wDn6e0T87yvmVf/zBnZGLSHEDPlRilxTws6BR++EywK0rdVmwDtj+pyk87SWNPTGqhg6Q==
+  dependencies:
+    popper.js "^0.6.4"
+    vue "^2.2.0"
+    vue-router "^2.0.0-rc.7"
 
 anymatch@^3.0.3, anymatch@~3.1.2:
   version "3.1.2"
@@ -4724,7 +4742,7 @@ cssstyle@^2.3.0:
   dependencies:
     cssom "~0.3.6"
 
-csstype@^3.0.2, csstype@^3.0.3, csstype@^3.0.6, csstype@^3.0.8:
+csstype@^3.0.2, csstype@^3.0.3, csstype@^3.0.6, csstype@^3.0.8, csstype@^3.1.0:
   version "3.1.1"
   resolved "https://registry.yarnpkg.com/csstype/-/csstype-3.1.1.tgz#841b532c45c758ee546a11d5bd7b7b473c8c30b9"
   integrity sha512-DJR/VvkAvSZW9bTouZue2sSxDwdTN92uHjqeKVm+0dAqdfNykRzQ95tay8aXMBAAPpUiq4Qcug2L7neoRh2Egw==
@@ -7787,10 +7805,10 @@ klona@^2.0.4, klona@^2.0.5:
   resolved "https://registry.yarnpkg.com/klona/-/klona-2.0.5.tgz#d166574d90076395d9963aa7a928fabb8d76afbc"
   integrity sha512-pJiBpiXMbt7dkzXe8Ghj/u4FfXOOa98fPW+bihOJ4SjnoijweJrNThJfd3ifXpXhREjpoF2mZVH1GfS9LV3kHQ==
 
-l7-tiny-sdf@^0.0.3:
-  version "0.0.3"
-  resolved "https://registry.yarnpkg.com/l7-tiny-sdf/-/l7-tiny-sdf-0.0.3.tgz#f9cf86c46c1bac2f97a7e2708899184fea4107db"
-  integrity sha512-11y9TXdBAlsbIXtkIUOJHU40aZ4VQGZxbDr8pCqgmhgLlY0WKRdA8fnC1A34SWB/VhNdxW2T80hOvepAL/G8/w==
+l7-tiny-sdf@^0.0.4:
+  version "0.0.4"
+  resolved "https://registry.yarnpkg.com/l7-tiny-sdf/-/l7-tiny-sdf-0.0.4.tgz#764cc672c2aa7dd9a3bfe8f33b61538a99f928d4"
+  integrity sha512-hMuA5jolQCyhK+QufHMy+qxZQlc9uD/S7jVWFDyVy5TKb3HxMOGc1RcqMwcvlgDXzmVqNWkxAN8LracSEwqYIw==
 
 l7eval5@^0.0.3:
   version "0.0.3"
@@ -8866,6 +8884,11 @@ polyline-normals@^2.0.2:
   dependencies:
     polyline-miter-util "^1.0.1"
 
+popper.js@^0.6.4:
+  version "0.6.4"
+  resolved "https://registry.yarnpkg.com/popper.js/-/popper.js-0.6.4.tgz#1837c4760af54d2bb20b66f9c09b92993d84c629"
+  integrity sha512-KGPaJaw9822VnignV8HuPdVv0C66d3iC5YbdPaty/57LPmBqmbZX39n2gqN/bDeOtGHzsOA2AA9f9DH2Y0z6AQ==
+
 postcss-attribute-case-insensitive@^5.0.2:
   version "5.0.2"
   resolved "https://registry.yarnpkg.com/postcss-attribute-case-insensitive/-/postcss-attribute-case-insensitive-5.0.2.tgz#03d761b24afc04c09e757e92ff53716ae8ea2741"
@@ -9409,7 +9432,7 @@ postcss@^7.0.35:
     picocolors "^0.2.1"
     source-map "^0.6.1"
 
-postcss@^8.3.5, postcss@^8.4.18, postcss@^8.4.4:
+postcss@^8.3.5, postcss@^8.4.14, postcss@^8.4.18, postcss@^8.4.4:
   version "8.4.19"
   resolved "https://registry.yarnpkg.com/postcss/-/postcss-8.4.19.tgz#61178e2add236b17351897c8bcc0b4c8ecab56fc"
   integrity sha512-h+pbPsyhlYj6N2ozBmHhHrs9DzGmbaarbLvWipMRO7RLS+v4onj26MPFXA5OBYFxyqYhUJK456SwDcY9H2/zsA==
@@ -11958,6 +11981,19 @@ vt-pbf@^3.1.1:
     "@mapbox/point-geometry" "0.1.0"
     "@mapbox/vector-tile" "^1.3.1"
     pbf "^3.2.1"
+
+vue-router@^2.0.0-rc.7:
+  version "2.8.1"
+  resolved "https://registry.yarnpkg.com/vue-router/-/vue-router-2.8.1.tgz#9833c9ee57ac83beb0269056fefee71713f20695"
+  integrity sha512-MC4jacHBhTPKtmcfzvaj2N7g6jgJ/Z/eIjZdt+yUaUOM1iKC0OUIlO/xCtz6OZFFTNUJs/1YNro2GN/lE+nOXA==
+
+vue@^2.2.0:
+  version "2.7.14"
+  resolved "https://registry.yarnpkg.com/vue/-/vue-2.7.14.tgz#3743dcd248fd3a34d421ae456b864a0246bafb17"
+  integrity sha512-b2qkFyOM0kwqWFuQmgd4o+uHGU7T+2z3T+WQp8UBjADfEv2n4FEMffzBmCKNP0IGzOEEfYjvtcC62xaSKeQDrQ==
+  dependencies:
+    "@vue/compiler-sfc" "2.7.14"
+    csstype "^3.1.0"
 
 w3c-hr-time@^1.0.2:
   version "1.0.2"

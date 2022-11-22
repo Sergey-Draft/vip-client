@@ -9,23 +9,21 @@ import {
   HomeOutlined,
   WechatOutlined,
 } from "@ant-design/icons";
-import { Col, Divider, MenuProps, Row } from "antd";
+import { Col, MenuProps, Row } from "antd";
 import { Breadcrumb, Layout, Menu, Avatar } from "antd";
 import { Button } from "antd";
-import { PageHeader } from "antd";
 import {
   Navigate,
   NavLink,
   Route,
-  Router,
-  RouterProvider,
   Routes,
+  useNavigate,
 } from "react-router-dom";
-import EmpytPage from "./components/DaashBoard";
 import Groups from "./components/Groups";
-import Statistics from "./components/Statistics";
-import DaashBoard from "./components/DaashBoard";
 import Massmail from "./components/Mail";
+import Login from "./components/LoginForm/Login";
+import isUserLoggedIn from "./helpers/isUserLoggedIn";
+import DaashBoard from "./components/DaashBoard";
 
 const { Header, Content, Footer, Sider } = Layout;
 
@@ -60,12 +58,12 @@ const items: MenuItem[] = [
     <MailOutlined />
   ),
   getItem("User", "sub1", <UserOutlined />, [
-    getItem("Tom", "3"),
-    getItem("Bill", "4"),
-    getItem("Alex", "5"),
+    getItem("Tom", "4"),
+    getItem("Bill", "5"),
+    getItem("Alex", "6"),
   ]),
   getItem("Team", "sub2", <TeamOutlined />, [
-    getItem("Team 1", "6"),
+    getItem("Team 1", "7"),
     getItem("Team 2", "8"),
   ]),
   getItem("Support", "9", <WechatOutlined />, undefined, { marginTop: "40px" }),
@@ -78,7 +76,21 @@ const items: MenuItem[] = [
 // ];
 
 const App: React.FC = () => {
+  const navigate = useNavigate();
   const [collapsed, setCollapsed] = useState(false);
+  const [openLogin, setOpenLogin] = useState(false);
+
+  const handleLogout: React.MouseEventHandler<HTMLButtonElement> = () => {
+    localStorage.removeItem("acrm-vip-user");
+    localStorage.removeItem("acrm-vip-user-password");
+    navigate(0);
+  };
+
+  const handleLogin: React.MouseEventHandler<HTMLButtonElement> = () => {
+    setOpenLogin(true);
+    console.log("hello");
+    navigate("/app/login");
+  };
 
   return (
     <Layout style={{ minHeight: "100vh" }}>
@@ -108,18 +120,29 @@ const App: React.FC = () => {
                 <Button type="link">Home</Button>{" "}
               </NavLink>
             </Col>
-            <Col span={4}>
-              <Avatar
-                style={{
-                  color: "#f56a00",
-                  backgroundColor: "#fde3cf",
-                  margin: "0 20px",
-                }}
-                size={40}
-              >
-                Сергей
-              </Avatar>
-              <Button type="link">Logout </Button>
+            <Col span={4} style={{ textAlign: "end" }}>
+              {isUserLoggedIn() ? (
+                <>
+                  <Avatar
+                    style={{
+                      color: "#f56a00",
+                      backgroundColor: "#fde3cf",
+                      margin: "0 20px",
+                    }}
+                    size={40}
+                  >
+                    {" "}
+                    {JSON.parse(localStorage.getItem("acrm-vip-user") || "")}
+                  </Avatar>
+                  <Button type="link" onClick={handleLogout}>
+                    Logout
+                  </Button>
+                </>
+              ) : (
+                <Button type="link" onClick={handleLogin}>
+                  Login
+                </Button>
+              )}
             </Col>
           </Row>
         </Header>
@@ -131,6 +154,10 @@ const App: React.FC = () => {
           <Routes>
             <Route path="/" element={<Navigate to="/app" />} />
             <Route path="/app//*" element={<DaashBoard />} />
+            <Route
+              path="/app/login"
+              element={<Login isModalOpen={openLogin} />}
+            />
 
             <Route path="/app/groups" element={<Groups />} />
             <Route path="/app/statistics" element={<Massmail />} />

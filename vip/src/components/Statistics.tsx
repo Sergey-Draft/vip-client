@@ -1,5 +1,5 @@
-import React from "react";
 import { Line } from "@ant-design/charts";
+import React from "react";
 import { data } from "./Groups";
 
 const Statistics: React.FC = () => {
@@ -21,7 +21,7 @@ const Statistics: React.FC = () => {
     yField: "price_per_week",
     point: {
       size: 5,
-      shape: "diamond",
+      shape: "square",
     },
   };
   return (

@@ -1,8 +1,7 @@
 import { Table, Tag } from "antd";
-import type { ColumnsType, TablePaginationConfig } from "antd/es/table";
-import type { FilterValue, SorterResult } from "antd/es/table/interface";
-import qs from "qs";
-import React, { useEffect, useState } from "react";
+// import type { ColumnsType, TablePaginationConfig } from "antd/es/table";
+// import type { FilterValue, SorterResult } from "antd/es/table/interface";
+// import React, { useEffect, useState } from "react";
 
 // interface DataType {
 //     name: {
@@ -1274,7 +1273,7 @@ const columns = [
   {
     title: "Название",
     dataIndex: "short_name",
-    render: (text: string) => <a>{text}</a>,
+    render: (text: string) => <span>{text}</span>,
   },
   {
     title: "Дата начала",
