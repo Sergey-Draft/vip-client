@@ -10,11 +10,6 @@ import {
   HomeOutlined,
   WechatOutlined,
 } from "@ant-design/icons";
-<<<<<<< HEAD
-import { Col, MenuProps, Row } from "antd";
-import { Breadcrumb, Layout, Menu, Avatar } from "antd";
-import { Button } from "antd";
-=======
 import {
   Col,
   Divider,
@@ -26,7 +21,6 @@ import {
   Avatar,
   Button,
 } from "antd";
->>>>>>> 4cbb3472213e842d7893bd7e534f948ebc2fe532
 import {
   Navigate,
   NavLink,
@@ -34,13 +28,9 @@ import {
   Routes,
   useNavigate,
 } from "react-router-dom";
-<<<<<<< HEAD
-import Groups from "./components/Groups";
-=======
 
 import Groups from "./components/Groups";
 import Statistics from "./components/Statistics";
->>>>>>> 4cbb3472213e842d7893bd7e534f948ebc2fe532
 import Massmail from "./components/Mail";
 import Login from "./components/LoginForm/Login";
 import isUserLoggedIn from "./helpers/isUserLoggedIn";
