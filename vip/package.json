@@ -5,6 +5,7 @@
   "private": true,
   "dependencies": {
     "@ant-design/charts": "^1.4.2",
+    "@ant-design/icons": "^4.8.0",
     "@testing-library/jest-dom": "^5.14.1",
     "@testing-library/react": "^13.0.0",
     "@testing-library/user-event": "^13.2.1",
@@ -16,6 +17,7 @@
     "@typescript-eslint/parser": "^5.0.0",
     "antd": "^5.0.0",
     "antv": "^0.2.2",
+    "axios": "^1.2.0",
     "eslint-config-airbnb-typescript": "^17.0.0",
     "node-sass": "6",
     "react": "^18.2.0",

@@ -3,12 +3,13 @@ import { LockOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, Checkbox, Form, Input, Modal } from "antd";
 import "./LoginForm.scss";
 import { useNavigate } from "react-router-dom";
+import loginAPI from "../../api/loginAPI";
 
 type LoginPropType = {
   isModalOpen: boolean;
 };
 
-const Login: React.FC<LoginPropType> = ({ isModalOpen }) => {
+const LoginForm: React.FC<LoginPropType> = ({ isModalOpen }) => {
   const navigate = useNavigate();
   // modal actions
   console.log(isModalOpen);
@@ -43,6 +44,26 @@ const Login: React.FC<LoginPropType> = ({ isModalOpen }) => {
       "acrm-vip-user-password",
       JSON.stringify(values.password)
     );
+
+    const data = {
+      email: "ekaterinak@tachyon-analytics.com",
+      password: "123",
+    };
+
+    loginAPI.login(data).then((data2) => console.log(data2.data.result));
+
+    // const options = {
+    //   method: "POST",
+    //   headers: {
+    //     "Content-Type": "application/json;charset=utf-8",
+    //   },
+    //   body: JSON.stringify(data),
+    // };
+
+    // fetch("https://acit.by/auth_email", options)
+    //   .then((response) => console.log(response))
+    //   .catch((error) => console.log(error));
+
     navigate("/");
   };
 
@@ -58,7 +79,11 @@ const Login: React.FC<LoginPropType> = ({ isModalOpen }) => {
         <Form
           name="normal_login"
           className="login-form"
-          initialValues={{ remember: true }}
+          initialValues={{
+            remember: true,
+            username: "ekaterinak@tachyon-analytics.com",
+            password: "123",
+          }}
           onFinish={onFinish}
         >
           <Form.Item
@@ -98,7 +123,7 @@ const Login: React.FC<LoginPropType> = ({ isModalOpen }) => {
             >
               Log in
             </Button>
-            Or <a href="">register now!</a>
+            {/* Or <a href="">register now!</a> */}
           </Form.Item>
         </Form>
       </div>
@@ -106,4 +131,4 @@ const Login: React.FC<LoginPropType> = ({ isModalOpen }) => {
   );
 };
 
-export default Login;
+export default LoginForm;

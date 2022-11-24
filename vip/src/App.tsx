@@ -2,7 +2,6 @@
 import React, { useState } from "react";
 import {
   OrderedListOutlined,
-  FileOutlined,
   SettingOutlined,
   TeamOutlined,
   UserOutlined,
@@ -12,7 +11,6 @@ import {
 } from "@ant-design/icons";
 import {
   Col,
-  Divider,
   MenuProps,
   Row,
   Breadcrumb,
@@ -30,11 +28,11 @@ import {
 } from "react-router-dom";
 
 import Groups from "./components/Groups";
-import Statistics from "./components/Statistics";
 import Massmail from "./components/Mail";
-import Login from "./components/LoginForm/Login";
 import isUserLoggedIn from "./helpers/isUserLoggedIn";
 import DaashBoard from "./components/DaashBoard";
+import LoginForm from "./components/LoginForm/LoginForm";
+import Players from "./components/Players/Players";
 
 const { Header, Content, Footer, Sider } = Layout;
 
@@ -58,29 +56,30 @@ function getItem(
 
 const items: MenuItem[] = [
   getItem(<NavLink to="/">Dashboard</NavLink>, "1", <HomeOutlined />),
+  getItem(<NavLink to="/app/players">Players</NavLink>, "2", <TeamOutlined />),
   getItem(
     <NavLink to="/app/groups">Reports</NavLink>,
-    "2",
+    "3",
     <OrderedListOutlined />
   ),
   getItem(
     <NavLink to="/app/statistics">Messages</NavLink>,
-    "3",
+    "4",
     <MailOutlined />
   ),
   getItem("User", "sub1", <UserOutlined />, [
-    getItem("Tom", "4"),
-    getItem("Bill", "5"),
-    getItem("Alex", "6"),
+    getItem("Tom", "5"),
+    getItem("Bill", "6"),
+    getItem("Alex", "7"),
   ]),
   getItem("Team", "sub2", <TeamOutlined />, [
-    getItem("Team 1", "7"),
-    getItem("Team 2", "8"),
+    getItem("Team 1", "8"),
+    getItem("Team 2", "9"),
   ]),
-  getItem("Support", "9", <WechatOutlined />, undefined, {
+  getItem("Support", "10", <WechatOutlined />, undefined, {
     marginTop: "40px",
   }),
-  getItem("Settings", "10", <SettingOutlined />),
+  getItem("Settings", "11", <SettingOutlined />),
 ];
 
 // const itemsSettings: MenuItem[] = [
@@ -114,9 +113,9 @@ const App: React.FC = () => {
       >
         <div className="logo" />
         <Menu
-          defaultOpenKeys={["1"]}
+          // defaultOpenKeys={["1"]}
           theme="dark"
-          defaultSelectedKeys={["1"]}
+          // defaultSelectedKeys={["1"]}
           mode="inline"
           items={items}
         />
@@ -145,7 +144,9 @@ const App: React.FC = () => {
                     size={40}
                   >
                     {" "}
-                    {JSON.parse(localStorage.getItem("acrm-vip-user") || "")}
+                    {JSON.parse(localStorage.getItem("acrm-vip-user") || "")
+                      ?.slice(0, 1)
+                      .toUpperCase()}
                   </Avatar>
                   <Button type="link" onClick={handleLogout}>
                     Logout
@@ -169,9 +170,9 @@ const App: React.FC = () => {
             <Route path="/app//*" element={<DaashBoard />} />
             <Route
               path="/app/login"
-              element={<Login isModalOpen={openLogin} />}
+              element={<LoginForm isModalOpen={openLogin} />}
             />
-
+            <Route path="/app/players" element={<Players />} />
             <Route path="/app/groups" element={<Groups />} />
             <Route path="/app/statistics" element={<Massmail />} />
           </Routes>

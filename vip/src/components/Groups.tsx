@@ -1,21 +1,30 @@
+/* eslint-disable consistent-return */
+import React from "react";
 import { Table, Tag } from "antd";
-// import type { ColumnsType, TablePaginationConfig } from "antd/es/table";
+import type { ColumnsType, TablePaginationConfig } from "antd/es/table";
 // import type { FilterValue, SorterResult } from "antd/es/table/interface";
 // import React, { useEffect, useState } from "react";
 
-// interface DataType {
-//     name: {
-//       first: string;
-//       last: string;
-//     };
-//     gender: string;
-//     email: string;
-//     login: {
-//       uuid: string;
-//     };
-//   }
+interface DataType {
+  id: React.Key;
+  start_date: string;
+  short_name: string;
+  location: string;
+  course: string;
+  teacher: string[];
+  students: {
+    id: React.Key;
+    name: string;
+  }[];
+  students_count: string;
+  camp: boolean;
+  day_of_the_week: string[];
+  training_day: string[];
+  price_per_week: string;
+  weeks: string;
+}
 
-export const data = [
+export const data: DataType[] = [
   {
     id: "1078813839",
     start_date: "2022-09-18",
@@ -1264,35 +1273,297 @@ export const data = [
   },
 ];
 
-const columns = [
+export const courseValues = [
+  {
+    value: "5",
+    label: "STEM Art",
+  },
+  {
+    value: "6",
+    label: "STEM Kids 1",
+  },
+  {
+    value: "7",
+    label: "STEM Kids 2",
+  },
+  {
+    value: "8",
+    label: "STEM START IT",
+  },
+  {
+    value: "51",
+    label: "IT - школа Junior",
+  },
+  {
+    value: "52",
+    label: "IT - школа Senior",
+  },
+  {
+    value: "53",
+    label: "IT Лицей",
+  },
+  {
+    value: "54",
+    label: "Online",
+  },
+  {
+    value: "56",
+    label: "Академия английского языка(GO!SPEAK) Speaking Club with Natives",
+  },
+  {
+    value: "57",
+    label: "Физмат 8 кл",
+  },
+  {
+    value: "6700",
+    label: "Академия английского языка(GO!SPEAK!) уровень А0",
+  },
+  {
+    value: "6701",
+    label: "Академия английского языка(GO!SPEAK!) уровень А1",
+  },
+  {
+    value: "6703",
+    label: "Академия английского языка(GO!SPEAK!) уровень А2",
+  },
+  {
+    value: "6704",
+    label: "Индивидуальные занятия(Физика)",
+  },
+  {
+    value: "6705",
+    label: "Индивидуальные занятия(Математика)",
+  },
+  {
+    value: "6706",
+    label: "Индивидуальные занятия(Русский язык)",
+  },
+  {
+    value: "6707",
+    label: "Индивидуальные занятия(Белорусский язык)",
+  },
+  {
+    value: "6708",
+    label: "Индивидуальные занятия(Химия)",
+  },
+  {
+    value: "6709",
+    label: "Индивидуальные занятия(Английский язык)",
+  },
+  {
+    value: "6710",
+    label: "Индивидуальные занятия(Биология)",
+  },
+  {
+    value: "6711",
+    label: "Индивидуальные занятия(География)",
+  },
+  {
+    value: "6712",
+    label: "Индивидуальные занятия(IT)",
+  },
+  {
+    value: "6722",
+    label: "Индивидуальные занятия(Польский язык)",
+  },
+  {
+    value: "6723",
+    label: "Индивидуальные занятия(Логопед)",
+  },
+  {
+    value: "6801",
+    label: "БАТУМИ IT - школа Senior",
+  },
+  {
+    value: "6802",
+    label: "БАТУМИ STEM Art",
+  },
+  {
+    value: "6803",
+    label: "БАТУМИ STEM Kids 1",
+  },
+  {
+    value: "6804",
+    label: "БАТУМИ STEM Kids 2",
+  },
+  {
+    value: "6805",
+    label: "БАТУМИ STEM START IT",
+  },
+  {
+    value: "6806",
+    label: "Батуми. Детский клуб-Половина дня (1я)",
+  },
+  {
+    value: "6807",
+    label: "Батуми. Детский клуб-aдаптация",
+  },
+  {
+    value: "6808",
+    label: "Батуми. Детский клуб-Стандарт",
+  },
+  {
+    value: "6809",
+    label: "Батуми. Детский клуб-Половина дня (2я)",
+  },
+  {
+    value: "10001",
+    label: "Stemlab School 1st grade",
+  },
+  {
+    value: "10002",
+    label: "Stemlab School 2nd grade",
+  },
+  {
+    value: "10003",
+    label: "Stemlab School 3rd grade",
+  },
+  {
+    value: "10004",
+    label: "Stemlab School 4th grade",
+  },
+  {
+    value: "9",
+    label: "Летний лагерь 2022",
+  },
+  {
+    value: "10",
+    label: "Летний лагерь 2022 - 2 смена(анг)",
+  },
+  {
+    value: "11",
+    label: "Летний лагерь 2022 - 1 смена (анг)",
+  },
+  {
+    value: "12",
+    label: "Летний лагерь 2022 - 1 и 4 смена (IT)",
+  },
+  {
+    value: "15",
+    label: "Осенний лагерь 2021",
+  },
+  {
+    value: "17",
+    label: "Весенний лагерь 2022",
+  },
+  {
+    value: "26",
+    label: "Зимний лагерь 6-11",
+  },
+  {
+    value: "44",
+    label: "Зимний лагерь 8-11",
+  },
+  {
+    value: "6713",
+    label: "Летний лагерь 2022 - 2 и 5 смена (IT)",
+  },
+  {
+    value: "6714",
+    label: "Летний лагерь 2022 - 3 и 6 смена (IT)",
+  },
+  {
+    value: "61614",
+    label: "Летний лагерь 2022- смена 3(анг)",
+  },
+  {
+    value: "64614",
+    label: "Летний лагерь 2022- смена 6(анг)",
+  },
+  {
+    value: "65614",
+    label: "Летний лагерь 2022- смена 6(анг)",
+  },
+  {
+    value: "66114",
+    label: "Летний лагерь 2022- смена 5(анг)",
+  },
+  {
+    value: "66214",
+    label: "Летний лагерь 2022- смена 4(анг)",
+  },
+  {
+    value: "203131",
+    label: "Батуми. Летний лагерь 2022(2 смена)",
+  },
+  {
+    value: "267371",
+    label: "Выездной лагерь",
+  },
+  {
+    value: "6235623",
+    label: "Осенний лагерь 2022",
+  },
+  {
+    value: "20013131",
+    label: "Батуми. Летний лагерь 2022(5 смена)",
+  },
+  {
+    value: "21223131",
+    label: "Батуми. Летний лагерь 2022(6 смена)",
+  },
+  {
+    value: "21311131",
+    label: "Батуми. Летний лагерь 2022(3 смена)",
+  },
+  {
+    value: "23313131",
+    label: "Батуми. Летний лагерь 2022(4 смена)",
+  },
+];
+
+const columns: ColumnsType<DataType> = [
   {
     title: "ИД",
     dataIndex: "id",
     sorter: true,
+    fixed: "left",
   },
   {
     title: "Название",
     dataIndex: "short_name",
-    render: (text: string) => <span>{text}</span>,
+    render: (text: string) => <span key={text.length}>{text}</span>,
+    filters: [
+      {
+        text: "Минск",
+        value: "Минск",
+      },
+    ],
   },
   {
     title: "Дата начала",
     dataIndex: "start_date",
   },
+  Table.EXPAND_COLUMN,
+  {
+    title: "Ученики шт",
+    dataIndex: "students_count",
+  },
+  {
+    title: "курс",
+    dataIndex: "course",
+    render: (course: string) =>
+      // eslint-disable-next-line consistent-return
+      // eslint-disable-next-line array-callback-return
+      courseValues.map((item) => {
+        if (item.value === course) return item.label;
+      }),
+  },
+  {
+    title: "Сезон",
+    dataIndex: "camp",
+    render: (camp: string[]) => (camp ? "Летний лагерь" : "Школа"),
+  },
   {
     title: "Дни недели",
     dataIndex: "day_of_the_week",
     render: (day_of_the_week: string[]) => {
-      let color = day_of_the_week.length > 1 ? "geekblue" : "green";
-      return (
-        <>
-          {day_of_the_week?.map((tag) => (
-            <Tag color={color} key={tag}>
-              {tag}
-            </Tag>
-          ))}
-        </>
-      );
+      const color = day_of_the_week.length > 1 ? "geekblue" : "green";
+      return day_of_the_week?.map((tag) => (
+        <Tag color={color} key={tag}>
+          {tag}
+        </Tag>
+      ));
     },
   },
 ];
@@ -1301,8 +1572,45 @@ const onChange = (sorter: any) => {
   console.log("params", sorter);
 };
 
+// rowSelection object indicates the need for row selection
+const rowSelection = {
+  onChange: (selectedRowKeys: React.Key[], selectedRows: DataType[]) => {
+    console.log(
+      `selectedRowKeys: ${selectedRowKeys}`,
+      "selectedRows: ",
+      selectedRows
+    );
+  },
+  // getCheckboxProps: (record: DataType) => ({
+  //   disabled: record.course === "Disabled User",
+  //   name: record.course,
+  // }),
+};
+
 const Groups: React.FC = () => (
-  <Table columns={columns} dataSource={data} onChange={onChange}></Table>
+  <Table
+    rowSelection={{
+      type: "checkbox",
+      ...rowSelection,
+    }}
+    columns={columns}
+    dataSource={data}
+    expandable={{
+      expandedRowRender: (record) =>
+        record.students.map((student) => (
+          <ul>
+            <li>{student.name}</li>
+          </ul>
+        )),
+      // rowExpandable: (record) => record.name !== 'Not Expandable',
+    }}
+    onChange={onChange}
+    scroll={{ y: "70vh" }}
+    rowKey="id"
+    pagination={false}
+    // bordered
+    size="middle"
+  />
 );
 
 export default Groups;
