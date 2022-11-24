@@ -123,16 +123,18 @@ const App: React.FC = () => {
       <Layout className="site-layout">
         <Header
           className="site-layout-background"
-          style={{ padding: 0, alignItems: "center" }}
+          style={{
+            padding: 0, alignItems: "center", boxShadow: "0px 6px 16px -3px rgba(34, 60, 80, 0.28)"
+          }}
         >
           <Row>
-            <Col span={20}>
+            <Col span={15}>
               <NavLink to="/">
                 {" "}
                 <Button type="link">Home</Button>{" "}
               </NavLink>
             </Col>
-            <Col span={4} style={{ textAlign: "end" }}>
+            <Col span={9} style={{ textAlign: "end" }}>
               {isUserLoggedIn() ? (
                 <>
                   <Avatar
@@ -167,7 +169,7 @@ const App: React.FC = () => {
           </Breadcrumb>
           <Routes>
             <Route path="/" element={<Navigate to="/app" />} />
-            <Route path="/app//*" element={<DaashBoard />} />
+            {/* <Route path="/app//*" element={<DaashBoard />} /> */}
             <Route
               path="/app/login"
               element={<LoginForm isModalOpen={openLogin} />}
@@ -181,7 +183,7 @@ const App: React.FC = () => {
           VIP project <Button type="link">Primary Button</Button>{" "}
         </Footer>
       </Layout>
-    </Layout>
+    </Layout >
   );
 };
 

@@ -3,6 +3,7 @@ import { LockOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, Checkbox, Form, Input, Modal } from "antd";
 import "./LoginForm.scss";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 import loginAPI from "../../api/loginAPI";
 
 type LoginPropType = {
@@ -50,7 +51,24 @@ const LoginForm: React.FC<LoginPropType> = ({ isModalOpen }) => {
       password: "123",
     };
 
-    loginAPI.login(data).then((data2) => console.log(data2.data.result));
+    const body = `{
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "auth_email",
+      "params": {
+          "email": "ekaterinak@tachyon-analytics.com",
+          "password": "123"
+      }
+    }`;
+
+    axios.post("https://acit.by/auth_email", JSON.stringify({
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "auth_email",
+      "params": data
+    })).then((data2) => console.log(data2.data.result));
+
+
 
     // const options = {
     //   method: "POST",

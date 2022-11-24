@@ -1,6 +1,6 @@
 /* eslint-disable consistent-return */
 import React from "react";
-import { Table, Tag } from "antd";
+import { Select, Table, Tag } from "antd";
 import type { ColumnsType, TablePaginationConfig } from "antd/es/table";
 // import type { FilterValue, SorterResult } from "antd/es/table/interface";
 // import React, { useEffect, useState } from "react";
@@ -28,6 +28,10 @@ const Players: React.FC = () => {
       bs: string;
     };
   }
+
+  const handleChange = (value: string) => {
+    console.log(`selected ${value}`);
+  };
 
   const [data, setData] = React.useState<DataType[]>([]);
 
@@ -91,6 +95,26 @@ const Players: React.FC = () => {
           </Tag>
         );
       },
+    },
+    {
+      title: "select",
+      render: (record) => (
+        <Select
+          defaultValue="lucy"
+          style={{ width: 120 }}
+          onChange={handleChange}
+          options={[
+            {
+              value: 'jack',
+              label: 'Jack',
+            },
+            {
+              value: 'lucy',
+              label: 'Lucy',
+            },
+          ]}
+        />
+      )
     },
   ];
 
