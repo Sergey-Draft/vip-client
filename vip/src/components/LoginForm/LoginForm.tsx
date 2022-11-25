@@ -62,12 +62,12 @@ const LoginForm: React.FC<LoginPropType> = ({ isModalOpen }) => {
 
     axios
       .post(
-        "https://acit.by/players",
+        "https://acit.by/auth_email",
         JSON.stringify({
           jsonrpc: "2.0",
           id: 2,
-          method: "players",
-          params: {},
+          method: "auth_email",
+          params: data,
         })
       )
       .then((data2) => console.log(data2.data.result));
