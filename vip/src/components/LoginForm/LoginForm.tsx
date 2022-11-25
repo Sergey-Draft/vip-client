@@ -144,12 +144,7 @@ const LoginForm: React.FC<LoginPropType> = ({ isModalOpen }) => {
             >
               Log in
             </Button>
-<<<<<<< HEAD:vip/src/components/LoginForm/LoginForm.tsx
             {/* Or <a href="">register now!</a> */}
-=======
-            Or{" "}
-            <a href="https://ant.design/docs/react/introduce">register now!</a>
->>>>>>> 0520d7ea3c0f21ae1df90fea081e5f1024f9244a:vip/src/components/LoginForm/Login.tsx
           </Form.Item>
         </Form>
       </div>
