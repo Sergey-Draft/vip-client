@@ -1,7 +1,7 @@
 /* eslint-disable consistent-return */
 import React from "react";
 import { Table, Tag } from "antd";
-import type { ColumnsType, TablePaginationConfig } from "antd/es/table";
+import type { ColumnsType } from "antd/es/table";
 // import type { FilterValue, SorterResult } from "antd/es/table/interface";
 // import React, { useEffect, useState } from "react";
 

@@ -82,11 +82,6 @@ const items: MenuItem[] = [
   getItem("Settings", "11", <SettingOutlined />),
 ];
 
-// const itemsSettings: MenuItem[] = [
-//   getItem("Support", "9", <WechatOutlined />),
-//   getItem("Settings", "10", <SettingOutlined />),
-// ];
-
 const App: React.FC = () => {
   const navigate = useNavigate();
   const [collapsed, setCollapsed] = useState(false);
@@ -124,7 +119,9 @@ const App: React.FC = () => {
         <Header
           className="site-layout-background"
           style={{
-            padding: 0, alignItems: "center", boxShadow: "0px 6px 16px -3px rgba(34, 60, 80, 0.28)"
+            padding: 0,
+            alignItems: "center",
+            boxShadow: "0px 6px 16px -3px rgba(34, 60, 80, 0.28)",
           }}
         >
           <Row>
@@ -183,7 +180,7 @@ const App: React.FC = () => {
           VIP project <Button type="link">Primary Button</Button>{" "}
         </Footer>
       </Layout>
-    </Layout >
+    </Layout>
   );
 };
 

@@ -1,7 +1,7 @@
 /* eslint-disable consistent-return */
 import React from "react";
 import { Select, Table, Tag } from "antd";
-import type { ColumnsType, TablePaginationConfig } from "antd/es/table";
+import type { ColumnsType } from "antd/es/table";
 // import type { FilterValue, SorterResult } from "antd/es/table/interface";
 // import React, { useEffect, useState } from "react";
 
@@ -55,33 +55,16 @@ const Players: React.FC = () => {
       title: "Имя",
       dataIndex: "username",
       render: (text: string) => <span key={text.length}>{text}</span>,
-      // filters: [
-      //   {
-      //     text: "Минск",
-      //     value: "Минск",
-      //   },
-      // ],
     },
     {
       title: "Email",
       dataIndex: "email",
     },
-
-    // {
-    //   title: "курс",
-    //   dataIndex: "course",
-    //   render: (course: string) =>
-    //     // eslint-disable-next-line consistent-return
-    //     // eslint-disable-next-line array-callback-return
-    //     courseValues.map((item) => {
-    //       if (item.value === course) return item.label;
-    //     }),
-    // },
     Table.EXPAND_COLUMN,
     {
       title: "Локация",
       dataIndex: "address",
-      render: (address: any) => address.city,
+      render: (address) => address.city,
     },
     {
       title: "Статус",
@@ -98,23 +81,23 @@ const Players: React.FC = () => {
     },
     {
       title: "select",
-      render: (record) => (
+      render: () => (
         <Select
           defaultValue="lucy"
           style={{ width: 120 }}
           onChange={handleChange}
           options={[
             {
-              value: 'jack',
-              label: 'Jack',
+              value: "jack",
+              label: "Jack",
             },
             {
-              value: 'lucy',
-              label: 'Lucy',
+              value: "lucy",
+              label: "Lucy",
             },
           ]}
         />
-      )
+      ),
     },
   ];
 
