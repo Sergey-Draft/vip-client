@@ -1559,11 +1559,23 @@ const columns: ColumnsType<DataType> = [
     dataIndex: "day_of_the_week",
     render: (day_of_the_week: string[]) => {
       const color = day_of_the_week.length > 1 ? "geekblue" : "green";
+<<<<<<< HEAD
       return day_of_the_week?.map((tag) => (
         <Tag color={color} key={tag}>
           {tag}
         </Tag>
       ));
+=======
+      return (
+        <>
+          {day_of_the_week?.map((tag) => (
+            <Tag color={color} key={tag}>
+              {tag}
+            </Tag>
+          ))}
+        </>
+      );
+>>>>>>> 0520d7ea3c0f21ae1df90fea081e5f1024f9244a
     },
   },
 ];
@@ -1588,6 +1600,7 @@ const rowSelection = {
 };
 
 const Groups: React.FC = () => (
+<<<<<<< HEAD
   <Table
     rowSelection={{
       type: "checkbox",
@@ -1611,6 +1624,9 @@ const Groups: React.FC = () => (
     // bordered
     size="middle"
   />
+=======
+  <Table columns={columns} dataSource={data} onChange={onChange} />
+>>>>>>> 0520d7ea3c0f21ae1df90fea081e5f1024f9244a
 );
 
 export default Groups;
