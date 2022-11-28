@@ -56,7 +56,19 @@ function getItem(
 
 const items: MenuItem[] = [
   getItem(<NavLink to="/">Dashboard</NavLink>, "1", <HomeOutlined />),
-  getItem(<NavLink to="/app/players">Players</NavLink>, "2", <TeamOutlined />),
+  // getItem(<NavLink to="/app/players">Players</NavLink>, "2", <TeamOutlined />),
+  getItem("All players", "sub1", <TeamOutlined />, [
+    getItem(
+      <NavLink to="/app/players">Players</NavLink>,
+      "2",
+      <TeamOutlined />
+    ),
+    getItem(
+      <NavLink to="/app/players-manager">Manager players</NavLink>,
+      "21",
+      <TeamOutlined />
+    ),
+  ]),
   getItem(
     <NavLink to="/app/groups">Reports</NavLink>,
     "3",
