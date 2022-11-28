@@ -1,21 +1,34 @@
 /* eslint-disable consistent-return */
 import React from "react";
-import { FormInstance, Select, Table, Tag } from "antd";
-import type { ColumnsType, TableProps } from "antd/es/table";
+import "./Players.scss";
+import { Button, Select, Space, Table, Tag } from "antd";
+import type { ColumnsType, TableProps, ColumnType } from "antd/es/table";
+import type { InputRef } from "antd";
 import axios from "axios";
 import Input from "antd/es/input/Input";
-import { EditOutlined } from "@ant-design/icons";
+import { EditOutlined, SearchOutlined, SendOutlined } from "@ant-design/icons";
 import Modal from "antd/es/modal/Modal";
+import moment from "moment";
+import type { FilterConfirmProps } from "antd/es/table/interface";
+import Highlighter from "react-highlight-words";
 // import type { FilterValue, SorterResult } from "antd/es/table/interface";
 // import React, { useEffect, useState } from "react";
 
-const Players: React.FC = () => {
+interface PlayersTypes {
+  users: any;
+}
+
+const Players: React.FC<PlayersTypes> = ({ users }) => {
   interface DataType {
-    status: string;
+    manager: string;
     id: React.Key;
     date: string;
     deposit: number;
   }
+
+  type DataIndex = keyof DataType;
+
+  console.log("users", users);
 
   const fakeData = [
     { date: "2022-11-24 09:11:29.445", id: 4443762, deposit: 275.0 },
@@ -202,6 +215,354 @@ const Players: React.FC = () => {
     { date: "2022-11-24 18:50:13.157", id: 4346294, deposit: 1500.0 },
   ];
 
+  const fakeUsers = [
+    {
+      value: "21",
+      label: "administrator",
+    },
+    {
+      value: "40",
+      label: "Татьяна Николаевна",
+    },
+    {
+      value: "43",
+      label: "guest",
+    },
+    {
+      value: "7007",
+      label: "Борбат Александр Анатольевич",
+    },
+    {
+      value: "7009",
+      label: "Сенько Елена Петровна",
+    },
+    {
+      value: "7010",
+      label: "Лякишева Антонина Викторовна",
+    },
+    {
+      value: "7011",
+      label: "Левина Елена Алексеевна",
+    },
+    {
+      value: "7013",
+      label: "Дербинский Ростислав Юрьевич",
+    },
+    {
+      value: "7015",
+      label: "Снытко Алексей Викторович",
+    },
+    {
+      value: "7018",
+      label: "Леоник Юлия Сергеевна",
+    },
+    {
+      value: "7019",
+      label: "Пех Анастасия Витальевна",
+    },
+    {
+      value: "7021",
+      label: "Грушевская Элеонора Владимировна",
+    },
+    {
+      value: "7024",
+      label: "Астахов Евгений Вячеславович",
+    },
+    {
+      value: "7025",
+      label: "Ковалевский Виктор Викторович",
+    },
+    {
+      value: "7030",
+      label: "Кубряк Татьяна Валентиновна",
+    },
+    {
+      value: "7031",
+      label: "Шапович Евгений Геннадьевич",
+    },
+    {
+      value: "7032",
+      label: "Калько Алексей Игоревич",
+    },
+    {
+      value: "7039",
+      label: "Кислый Денис Сергеевич",
+    },
+    {
+      value: "7044",
+      label: "Лапич Мария Юрьевна",
+    },
+    {
+      value: "7045",
+      label: "Ломако Ольга Дмитриевна",
+    },
+    {
+      value: "7046",
+      label: "Маркетолог",
+    },
+    {
+      value: "7047",
+      label: "Отдел продаж",
+    },
+    {
+      value: "7048",
+      label: "Бершадская Нина Петровна",
+    },
+    {
+      value: "7049",
+      label: "Моргунова Софья Сергеевна",
+    },
+    {
+      value: "7050",
+      label: "Ермалицкая Ксения Фёдоровна",
+    },
+    {
+      value: "7051",
+      label: "Романенко Ирина Ивановна",
+    },
+    {
+      value: "7052",
+      label: "Усс Яна Чеславовна",
+    },
+    {
+      value: "7053",
+      label: "Бочаров Евгений Андреевич",
+    },
+    {
+      value: "7054",
+      label: "Коноплева Татьяна Владимировна",
+    },
+    {
+      value: "7055",
+      label: "Комаров Станислав Олегович",
+    },
+    {
+      value: "7056",
+      label: "Мікола (Марыя) Бандарук",
+    },
+    {
+      value: "7059",
+      label: "Сейдишвили Лия Сулеймановна",
+    },
+    {
+      value: "7060",
+      label: "Aslanyan Evelina",
+    },
+    {
+      value: "7061",
+      label: "Банецкая Дарья Александровна",
+    },
+    {
+      value: "7062",
+      label: "Стульба Олег Петрович",
+    },
+    {
+      value: "7064",
+      label: "Ненюк Дмитрий Сергеевич",
+    },
+    {
+      value: "7066",
+      label: "Сикирина Елена Евгеньевна ",
+    },
+    {
+      value: "7067",
+      label: "Бердычевец Ольга Геннадьевна",
+    },
+    {
+      value: "7068",
+      label: "Заневский Артем Александрович",
+    },
+    {
+      value: "133321",
+      label: "Максим Александрович Белов",
+    },
+    {
+      value: "213542",
+      label: "Юля тест",
+    },
+    {
+      value: "747474",
+      label: "fake",
+    },
+    {
+      value: "1546634",
+      label: "Sergey",
+    },
+    {
+      value: "3231112",
+      label: "Турновская Вероника Феликсовна",
+    },
+    {
+      value: "12111112",
+      label: "Kate Tachyon",
+    },
+    {
+      value: "18348218",
+      label: "Julia",
+    },
+    {
+      value: "52033873",
+      label: "IZO",
+    },
+    {
+      value: "61740517",
+      label: "Mira",
+    },
+    {
+      value: "471389001",
+      label: "Vero",
+    },
+    {
+      value: "486800763",
+      label: "Концелидзе Лия Исметовна",
+    },
+    {
+      value: "763836336",
+      label: "Misha",
+    },
+    {
+      value: "819153449",
+      label: "Julia",
+    },
+    {
+      value: "1307374674",
+      label: "Olga",
+    },
+    {
+      value: "1394254867",
+      label: "Vero",
+    },
+    {
+      value: "1462376528",
+      label: "Vero",
+    },
+    {
+      value: "1712067583",
+      label: "Mira",
+    },
+    {
+      value: "2144360909",
+      label: "Julia",
+    },
+  ];
+
+  // ----------------- filter ------------------------
+
+  const [searchText, setSearchText] = React.useState("");
+  const [searchedColumn, setSearchedColumn] = React.useState("");
+  const searchInput = React.useRef<InputRef>(null);
+
+  const handleSearch = (
+    selectedKeys: string[],
+    confirm: (param?: FilterConfirmProps) => void,
+    dataIndex: DataIndex
+  ) => {
+    confirm();
+    setSearchText(selectedKeys[0]);
+    setSearchedColumn(dataIndex);
+  };
+
+  const handleReset = (clearFilters: () => void) => {
+    clearFilters();
+    setSearchText("");
+  };
+
+  const getColumnSearchProps = (
+    dataIndex: DataIndex
+  ): ColumnType<DataType> => ({
+    // eslint-disable-next-line react/no-unstable-nested-components
+    filterDropdown: ({
+      setSelectedKeys,
+      selectedKeys,
+      confirm,
+      clearFilters,
+      close,
+    }) => (
+      // eslint-disable-next-line jsx-a11y/no-static-element-interactions
+      <div style={{ padding: 8 }} onKeyDown={(e) => e.stopPropagation()}>
+        <Input
+          ref={searchInput}
+          placeholder={`Search ${dataIndex}`}
+          value={selectedKeys[0]}
+          onChange={(e) =>
+            setSelectedKeys(e.target.value ? [e.target.value] : [])
+          }
+          onPressEnter={() =>
+            handleSearch(selectedKeys as string[], confirm, dataIndex)
+          }
+          style={{ marginBottom: 8, display: "block" }}
+        />
+        <Space>
+          <Button
+            type="primary"
+            onClick={() =>
+              handleSearch(selectedKeys as string[], confirm, dataIndex)
+            }
+            icon={<SearchOutlined />}
+            size="small"
+            style={{ width: 90 }}
+          >
+            Search
+          </Button>
+          <Button
+            onClick={() => clearFilters && handleReset(clearFilters)}
+            size="small"
+            style={{ width: 90 }}
+          >
+            Reset
+          </Button>
+          <Button
+            type="link"
+            size="small"
+            onClick={() => {
+              confirm({ closeDropdown: false });
+              setSearchText((selectedKeys as string[])[0]);
+              setSearchedColumn(dataIndex);
+            }}
+          >
+            Filter
+          </Button>
+          <Button
+            type="link"
+            size="small"
+            onClick={() => {
+              close();
+            }}
+          >
+            close
+          </Button>
+        </Space>
+      </div>
+    ),
+    // eslint-disable-next-line react/no-unstable-nested-components
+    filterIcon: (filtered: boolean) => (
+      <SearchOutlined style={{ color: filtered ? "#1890ff" : undefined }} />
+    ),
+    onFilter: (value, record) =>
+      record[dataIndex]
+        ?.toString()
+        ?.toLowerCase()
+        ?.includes((value as string).toLowerCase()),
+    onFilterDropdownOpenChange: (visible) => {
+      if (visible) {
+        setTimeout(() => searchInput.current?.select(), 100);
+      }
+    },
+    render: (text) =>
+      searchedColumn === dataIndex ? (
+        <Highlighter
+          highlightStyle={{ backgroundColor: "#ffc069", padding: 0 }}
+          searchWords={[searchText]}
+          autoEscape
+          textToHighlight={text ? text.toString() : ""}
+        />
+      ) : (
+        text
+      ),
+  });
+
+  // ----------------- filter -----------------------
+
   const [managerName, setManager] = React.useState("");
   const [editingPlayer, setEdititngPlayer] = React.useState<DataType>(
     {} as DataType
@@ -217,6 +578,8 @@ const Players: React.FC = () => {
   const [tableLoading, setLoading] = React.useState<boolean>(false);
   const [isEditing, setIsEditing] = React.useState<boolean>(false);
 
+  const [rowKeys, setRowKeys] = React.useState([]);
+
   const [value, setValue] = React.useState(null as unknown as number);
 
   const onEditManager = (record: DataType) => {
@@ -227,8 +590,9 @@ const Players: React.FC = () => {
 
   const FilterByNameInput = (
     <Input
-      placeholder="Search"
+      placeholder="filtering by deposit above the specified value"
       value={value}
+      style={{ display: "flex", width: "35%" }}
       onChange={(e) => {
         const currValue = e.target.value as unknown as number;
         console.log(e.target.value);
@@ -244,40 +608,23 @@ const Players: React.FC = () => {
   );
 
   React.useEffect(() => {
-    // fetch("https://jsonplaceholder.typicode.com/users")
-    //   .then((response) => response.json())
-    //   .then((json) => {
-    //     console.log(json);
-    //     setData(json);
-    //   });
     setLoading(true);
     axios
-      .post(
-        "https://acit.by/players",
-        JSON.stringify({
-          jsonrpc: "2.0",
-          id: 2,
-          method: "players",
-          params: {},
-        })
-      )
+      .get("https://acit.by/players")
       .then((json) => {
         console.log(json);
 
-        const summ = (json.data.result || fakeData).reduce(
-          (acc: any, entry: any) => {
-            const { id } = entry;
-            const same = acc.find((element: { id: any }) => element.id === id);
+        const summ = (json.data || fakeData).reduce((acc: any, entry: any) => {
+          const { id } = entry;
+          const same = acc.find((element: { id: any }) => element.id === id);
 
-            if (same !== undefined) {
-              same.deposit += entry.deposit;
-              same.date = entry.date;
-            } else acc.push(entry);
+          if (same !== undefined) {
+            same.deposit += entry.deposit;
+            same.date = entry.date;
+          } else acc.push(entry);
 
-            return acc;
-          },
-          []
-        );
+          return acc;
+        }, []);
         setTableData(summ);
         setIncomingData(summ);
         setLoading(false);
@@ -303,105 +650,96 @@ const Players: React.FC = () => {
 
   const columns: ColumnsType<DataType> = [
     {
-      title: "ID",
-      dataIndex: "id",
-      sorter: true,
-      fixed: "left",
-    },
-    {
-      title: "Replenishment date",
-      dataIndex: "date",
-    },
-    {
-      title: "Deposit",
-      width: "fit-content",
-      dataIndex: "deposit",
-      sorter: (a, b) => a.deposit - b.deposit,
-      defaultSortOrder: "descend",
-      // sortDirections: ["descend"],
-      filters: [
+      // eslint-disable-next-line no-useless-concat
+      title: (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "space-between",
+          }}
+        >
+          {FilterByNameInput}
+          <Button
+            icon={<SendOutlined />}
+            type="primary"
+            onClick={() => {
+              alert("send to server");
+            }}
+          >
+            Send
+          </Button>
+        </div>
+      ),
+      width: "30%",
+      children: [
         {
-          text: "1000",
-          value: 1000,
+          title: "ID",
+          dataIndex: "id",
+          sorter: (a: any, b: any) => a.id - b.id,
+          defaultSortOrder: "descend",
+          ...getColumnSearchProps("id"),
         },
         {
-          text: "3000",
-          value: 3000,
+          title: "Deposit date",
+          dataIndex: "date",
+          // render: (record) => moment(record.date).fromNow(),
+          // sorter: (a: any, b: any) => a.date.slice(0, 10) - b.date.slice(0, 10),
+          sorter: (a: any, b: any) =>
+            // const currentDate = new Date(date).getTime();
+            new Date(a.date).getTime() - new Date(b.date).getTime(),
+          defaultSortOrder: "descend",
+          render: (record) =>
+            // const dateSorted = new Date(record).getTime();
+            // new Date(record).getTime(),
+            moment(record.slice(0, 19)).fromNow(),
+        },
+        {
+          title: "Deposit",
+          width: "fit-content",
+          dataIndex: "deposit",
+          sorter: (a, b) => a.deposit - b.deposit,
+          defaultSortOrder: "descend",
+          ...getColumnSearchProps("deposit"),
+          // onFilter: (values, record) => record.deposit > values,
+          // filterSearch: true,
+        },
+        {
+          title: "Manager",
+          sorter: (a: any, b: any) => a!.manager - b!.manager,
+          defaultSortOrder: "descend",
+          ...getColumnSearchProps("manager"),
+          render: (record) => {
+            if (record.manager) {
+              const managerLabel = users.map(
+                // eslint-disable-next-line array-callback-return
+                (item: { value: string; label: string }) => {
+                  if (item.value === record.manager) {
+                    return item.label;
+                  }
+                }
+              );
+              return <div className="manager_assigned">{managerLabel}</div>;
+            }
+            return (
+              <div className="manager_not_assigned" color="#f50">
+                none
+              </div>
+            );
+          },
+        },
+        {
+          title: "Actions",
+          render: (record) => (
+            <EditOutlined
+              onClick={() => {
+                onEditManager(record);
+              }}
+            />
+          ),
         },
       ],
-      onFilter: (values, record) => record.deposit > values,
-      filterSearch: true,
     },
-    {
-      title: FilterByNameInput,
-      dataIndex: "id",
-      key: "1",
-    },
-    {
-      title: "manager",
-      render: (record) => {
-        if (record.status) return <Tag>{record.status}</Tag>;
-        return <Tag>none</Tag>;
-      },
-    },
-    {
-      title: "actions",
-      render: (record) => (
-        <EditOutlined
-          onClick={() => {
-            onEditManager(record);
-          }}
-        />
-      ),
-    },
-    // {
-    //   title: "Имя",
-    //   dataIndex: "username",
-    //   render: (text: string) => <span key={text.length}>{text}</span>,
-    // },
-    // {
-    //   title: "Email",
-    //   dataIndex: "email",
-    // },
-    // Table.EXPAND_COLUMN,
-    // {
-    //   title: "Локация",
-    //   dataIndex: "address",
-    //   render: (address) => address.city,
-    // },
-    // {
-    //   title: "Статус",
-    //   dataIndex: "website",
-    //   render: (website: string) => {
-    //     const color = website.length % 2 ? "red" : "green";
-    //     const status = website.length % 2 ? "Banned" : "Full accsess";
-    //     return (
-    //       <Tag color={color} key={website.length}>
-    //         {status}
-    //       </Tag>
-    //     );
-    //   },
-    // },
-    // {
-    //   title: "select",
-    //   render: () => (
-    //     <Select
-    //       defaultValue="lucy"
-    //       style={{ width: 120 }}
-    //       onChange={handleChange}
-    //       options={[
-    //         {
-    //           value: "jack",
-    //           label: "Jack",
-    //         },
-    //         {
-    //           value: "lucy",
-    //           label: "Lucy",
-    //         },
-    //       ]}
-    //     />
-    //   ),
-    // },
   ];
 
   const onChange: TableProps<DataType>["onChange"] = (
@@ -421,6 +759,8 @@ const Players: React.FC = () => {
         "selectedRows: ",
         selectedRows
       );
+      setRowKeys(selectedRowKeys as any);
+      console.log(rowKeys);
     },
     // getCheckboxProps: (record: DataType) => ({
     //   disabled: record.course === "Disabled User",
@@ -443,50 +783,54 @@ const Players: React.FC = () => {
         // }}
         loading={tableLoading}
         onChange={onChange}
-        scroll={{ y: "70vh" }}
+        // scroll={{ y: "60vh" }}
         rowKey="id"
         // pagination={false}
         // bordered
         size="middle"
       />
       <Modal
-        title="Edit Player Manager"
-        visible={isEditing}
+        title="Select Player Manager"
+        open={isEditing}
         okText="Save"
         onCancel={() => {
           setIsEditing(false);
         }}
         onOk={() => {
           setTableData((pre: any) =>
-            pre.map((student: DataType) => {
-              if (student.id === editingPlayer.id) {
+            pre.map((player: DataType) => {
+              if (player.id === editingPlayer.id) {
                 console.log(editingPlayer);
                 // eslint-disable-next-line @typescript-eslint/no-unused-expressions
                 // eslint-disable-next-line no-param-reassign
-                student.status = managerName;
-                console.log(student);
+                player.manager = managerName;
+                console.log(player);
               }
-              return student;
+              return player;
             })
           );
+          if (rowKeys.length > 0) {
+            rowKeys.map((key) =>
+              // eslint-disable-next-line array-callback-return
+              tableData.map((row) => {
+                if (key === row.id) {
+                  // eslint-disable-next-line no-param-reassign
+                  row.manager = managerName;
+                }
+              })
+            );
+          }
           setIsEditing(false);
+          setManager("");
         }}
       >
         <Select
-          defaultValue="lucy"
-          style={{ width: 120 }}
+          placeholder="select Manager"
+          allowClear
+          style={{ width: "300px" }}
           value={managerName}
           onChange={handleChange}
-          options={[
-            {
-              value: "jack",
-              label: "Jack",
-            },
-            {
-              value: "lucy",
-              label: "Lucy",
-            },
-          ]}
+          options={users}
         />
       </Modal>
     </>

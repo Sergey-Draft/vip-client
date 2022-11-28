@@ -24,9 +24,11 @@ import {
   NavLink,
   Route,
   Routes,
+  useLocation,
   useNavigate,
 } from "react-router-dom";
 
+import axios from "axios";
 import Groups from "./components/Groups";
 import Massmail from "./components/Mail";
 import isUserLoggedIn from "./helpers/isUserLoggedIn";
@@ -84,8 +86,10 @@ const items: MenuItem[] = [
 
 const App: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
   const [openLogin, setOpenLogin] = useState(false);
+  const [entitiesUsers, setEntities] = useState([]);
 
   const handleLogout: React.MouseEventHandler<HTMLButtonElement> = () => {
     localStorage.removeItem("acrm-vip-user");
@@ -98,6 +102,14 @@ const App: React.FC = () => {
     console.log("hello");
     navigate("/app/login");
   };
+
+  React.useEffect(() => {
+    axios.get("https://acit.by/entities-types/get").then((data) => {
+      setEntities(data.data.users);
+      console.log(data.data.users);
+      console.log(location);
+    });
+  }, []);
 
   return (
     <Layout style={{ minHeight: "100vh" }}>
@@ -161,8 +173,8 @@ const App: React.FC = () => {
         </Header>
         <Content style={{ margin: "0 16px" }}>
           <Breadcrumb style={{ margin: "16px 0" }}>
-            <Breadcrumb.Item>User</Breadcrumb.Item>
-            <Breadcrumb.Item>Bill</Breadcrumb.Item>
+            <Breadcrumb.Item>Home</Breadcrumb.Item>
+            <Breadcrumb.Item>{location.pathname.slice(5)}</Breadcrumb.Item>
           </Breadcrumb>
           <Routes>
             <Route path="/" element={<Navigate to="/app" />} />
@@ -171,7 +183,10 @@ const App: React.FC = () => {
               path="/app/login"
               element={<LoginForm isModalOpen={openLogin} />}
             />
-            <Route path="/app/players" element={<Players />} />
+            <Route
+              path="/app/players"
+              element={<Players users={entitiesUsers} />}
+            />
             <Route path="/app/groups" element={<Groups />} />
             <Route path="/app/statistics" element={<Massmail />} />
           </Routes>

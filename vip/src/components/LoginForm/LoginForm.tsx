@@ -48,10 +48,10 @@ const LoginForm: React.FC<LoginPropType> = ({ isModalOpen }) => {
 
     // ------------------------ JSON RPC tests ------------------------
 
-    const data = {
-      email: "ekaterinak@tachyon-analytics.com",
-      password: "123",
-    };
+    const data = `{
+      "email": "ekaterinak@tachyon-analytics.com",
+      "password": "123",
+    }`;
 
     const body = `{
       "jsonrpc": "2.0",
@@ -60,17 +60,10 @@ const LoginForm: React.FC<LoginPropType> = ({ isModalOpen }) => {
       "params": ${data}
     }`;
 
-    axios
-      .post(
-        "https://acit.by/players",
-        JSON.stringify({
-          jsonrpc: "2.0",
-          id: 2,
-          method: "players",
-          params: {},
-        })
-      )
-      .then((data2) => console.log(data2.data.result));
+    axios.post("https://acit.by/auth_email", data);
+    // loginAPI
+    //   .login(JSON.stringify(data))
+    //   .then((data2) => console.log(data2.data));
 
     // const options = {
     //   method: "POST",
