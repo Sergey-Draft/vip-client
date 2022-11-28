@@ -1,8 +1,7 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 /* eslint-disable import/no-cycle */
 /* eslint-disable import/prefer-default-export */
-import { combineReducers, AnyAction } from "redux";
-import { ThunkDispatch } from "redux-thunk";
+import { combineReducers } from "redux";
 import { store } from "../store";
 import { userReducer } from "./userReducer";
 

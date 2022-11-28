@@ -16,7 +16,7 @@ const UserList: React.FC = () => {
 
   useEffect(() => {
     dispatch(fetchUsers());
-  }, []);
+  }, [dispatch]);
 
   if (loading) {
     return <div>Loading...</div>;
