@@ -1,6 +1,5 @@
 import React from "react";
 import { Input } from "antd";
-import UserList from "./UserList/UserList";
 
 const { TextArea } = Input;
 
@@ -10,7 +9,6 @@ const Massmail: React.FC = () => (
     <br />
     <br />
     <TextArea rows={4} placeholder="maxLength is 6" maxLength={6} />
-    <UserList />
   </>
 );
 

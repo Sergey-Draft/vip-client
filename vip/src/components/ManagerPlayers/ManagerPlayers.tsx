@@ -1,8 +1,160 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { Select, Table, Tag, Typography } from "antd";
+import { useDispatch } from "react-redux";
+import { AnyAction } from "redux";
+import { ThunkDispatch } from "redux-thunk";
+import { ColumnsType } from "antd/es/table";
+import { useTypedSelector } from "../../hooks/useTypedSelector";
+import { AppStateType } from "../../redux/store";
+import { fetchUsers } from "../../redux/action-creators/user";
 
 const ManagerPlayers: React.FC = () => {
-  console.log();
-  return <div>Hello!</div>;
+  interface DataType {
+    id: React.Key;
+    username: string;
+    email: string;
+    address: {
+      street: string;
+      suite: string;
+      city: string;
+      zipcode: string;
+      geo: {
+        lat: string;
+        lng: string;
+      };
+      phone: string;
+      website: string;
+    };
+    company: {
+      name: string;
+      catchPhrase: string;
+      bs: string;
+    };
+  }
+
+  const { Title } = Typography;
+
+  const { users, error, loading } = useTypedSelector(
+    (state) => state.userReducer
+  );
+  const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchUsers());
+  }, [dispatch]);
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return <div>{error}</div>;
+  }
+
+  const handleChange = (value: string) => {
+    console.log(`selected ${value}`);
+  };
+
+  const columns: ColumnsType<DataType> = [
+    {
+      title: "ID",
+      dataIndex: "id",
+      sorter: true,
+      fixed: "left",
+    },
+    {
+      title: "Name",
+      dataIndex: "name",
+      render: (text: string) => <span key={text.length}>{text}</span>,
+    },
+    {
+      title: "Username",
+      dataIndex: "username",
+      render: (text: string) => <span key={text.length}>{text}</span>,
+    },
+    {
+      title: "Email",
+      dataIndex: "email",
+    },
+    Table.EXPAND_COLUMN,
+    {
+      title: "Address",
+      dataIndex: "address",
+      render: (address) => address.city,
+    },
+    {
+      title: "Status",
+      dataIndex: "website",
+      render: (website: string) => {
+        const color = website.length % 2 ? "#6967e7" : "green";
+        const status = website.length % 2 ? "In progress" : "VIP";
+        return (
+          <Tag color={color} key={website.length}>
+            {status}
+          </Tag>
+        );
+      },
+    },
+    {
+      title: "Select",
+      render: () => (
+        <Select
+          defaultValue="lucy"
+          style={{ width: 120 }}
+          onChange={handleChange}
+          options={[
+            {
+              value: "jack",
+              label: "Jack",
+            },
+            {
+              value: "lucy",
+              label: "Lucy",
+            },
+          ]}
+        />
+      ),
+    },
+  ];
+
+  const onChange = (sorter: any) => {
+    console.log("params", sorter);
+  };
+
+  // rowSelection object indicates the need for row selection
+  const rowSelection = {
+    onChange: (selectedRowKeys: React.Key[], selectedRows: DataType[]) => {
+      console.log(
+        `selectedRowKeys: ${selectedRowKeys}`,
+        "selectedRows: ",
+        selectedRows
+      );
+    },
+  };
+
+  return (
+    <>
+      <Title level={2}>Manager Alex and his players</Title>
+      <Table
+        rowSelection={{
+          type: "checkbox",
+          ...rowSelection,
+        }}
+        columns={columns}
+        dataSource={users}
+        expandable={{
+          expandedRowRender: (record) => record.company.name,
+          // rowExpandable: (record) => record.name !== 'Not Expandable',
+        }}
+        onChange={onChange}
+        scroll={{ y: "70vh" }}
+        rowKey="id"
+        pagination={false}
+        // bordered
+        size="middle"
+      />
+    </>
+  );
 };
 
 export default ManagerPlayers;
