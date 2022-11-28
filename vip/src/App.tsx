@@ -33,6 +33,7 @@ import isUserLoggedIn from "./helpers/isUserLoggedIn";
 import DaashBoard from "./components/DaashBoard";
 import LoginForm from "./components/LoginForm/LoginForm";
 import Players from "./components/Players/Players";
+import ManagerPlayers from "./components/ManagerPlayers/ManagerPlayers";
 
 const { Header, Content, Footer, Sider } = Layout;
 
@@ -184,6 +185,7 @@ const App: React.FC = () => {
               element={<LoginForm isModalOpen={openLogin} />}
             />
             <Route path="/app/players" element={<Players />} />
+            <Route path="/app/players-manager" element={<ManagerPlayers />} />
             <Route path="/app/groups" element={<Groups />} />
             <Route path="/app/statistics" element={<Massmail />} />
           </Routes>
