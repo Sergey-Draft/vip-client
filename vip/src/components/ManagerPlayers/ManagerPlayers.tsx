@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Select, Table, Tag, Typography } from "antd";
+import { Button, Select, Table, Tag, Typography } from "antd";
 import { useDispatch } from "react-redux";
 import { AnyAction } from "redux";
 import { ThunkDispatch } from "redux-thunk";
@@ -96,7 +96,7 @@ const ManagerPlayers: React.FC = () => {
       },
     },
     {
-      title: "Select",
+      title: "Assign a host",
       render: () => (
         <Select
           defaultValue="lucy"
@@ -114,6 +114,10 @@ const ManagerPlayers: React.FC = () => {
           ]}
         />
       ),
+    },
+    {
+      title: "Send message",
+      render: () => <Button type="primary">Send message</Button>,
     },
   ];
 
