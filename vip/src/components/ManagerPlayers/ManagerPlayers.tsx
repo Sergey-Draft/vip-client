@@ -1,9 +1,10 @@
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Button, Select, Table, Tag, Typography } from "antd";
 import { useDispatch } from "react-redux";
 import { AnyAction } from "redux";
 import { ThunkDispatch } from "redux-thunk";
 import { ColumnsType } from "antd/es/table";
+import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { AppStateType } from "../../redux/store";
 import { fetchUsers } from "../../redux/action-creators/user";
@@ -37,6 +38,8 @@ const ManagerPlayers: React.FC = () => {
   const { users, error, loading } = useTypedSelector(
     (state) => state.userReducer
   );
+  const [data, setData] = useState(users);
+
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   useEffect(() => {
@@ -53,6 +56,10 @@ const ManagerPlayers: React.FC = () => {
 
   const handleChange = (value: string) => {
     console.log(`selected ${value}`);
+  };
+
+  const onDeletePlayer = (record) => {
+    setData((prev) => prev.filter((players) => players.id !== record.id));
   };
 
   const columns: ColumnsType<DataType> = [
@@ -118,6 +125,18 @@ const ManagerPlayers: React.FC = () => {
     {
       title: "Send message",
       render: () => <Button type="primary">Send message</Button>,
+    },
+    {
+      title: "Actions",
+      render: (record) => (
+        <>
+          <EditOutlined />
+          <DeleteOutlined
+            onClick={() => onDeletePlayer(record)}
+            style={{ color: "red", marginLeft: "10px" }}
+          />
+        </>
+      ),
     },
   ];
 
