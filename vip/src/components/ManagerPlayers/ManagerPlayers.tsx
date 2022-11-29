@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import {
   Button,
+  Input,
   Modal,
   Popconfirm,
   Select,
@@ -53,6 +54,7 @@ const ManagerPlayers: React.FC = () => {
 
   const [data, setData] = useState<DataType[]>([]);
   const [isEditing, setIsEditing] = useState<boolean>(false);
+  const [editingPlayer, setEditingPlayer] = useState<string | null>(null);
 
   useEffect(() => {
     dispatch(fetchUsers());
@@ -78,8 +80,9 @@ const ManagerPlayers: React.FC = () => {
     setData((prev) => prev.filter((players) => players.id !== record.id));
   };
 
-  const onEditPlayer = (record: { id: number }) => {
+  const onEditPlayer = (record: any) => {
     setIsEditing(true);
+    setEditingPlayer({ ...record });
   };
 
   const columns: ColumnsType<DataType> = [
@@ -185,6 +188,11 @@ const ManagerPlayers: React.FC = () => {
     },
   };
 
+  const resetEditing = () => {
+    setIsEditing(false);
+    setEditingPlayer(null);
+  };
+
   return (
     <>
       <Title level={2}>Manager Alex and his players</Title>
@@ -193,7 +201,7 @@ const ManagerPlayers: React.FC = () => {
           type: "checkbox",
           ...rowSelection,
         }}
-        loading={data.length === 0}
+        // loading={data.length === 0}
         columns={columns}
         dataSource={data}
         expandable={{
@@ -211,13 +219,67 @@ const ManagerPlayers: React.FC = () => {
         title="Edit Player"
         open={isEditing}
         onCancel={() => {
-          setIsEditing(false);
+          resetEditing();
         }}
         okText="Save changes"
         onOk={() => {
-          setIsEditing(false);
+          setData((prev) =>
+            prev.map((player) => {
+              if (player.id === editingPlayer.id) {
+                return editingPlayer;
+              }
+              return player;
+            })
+          );
+          resetEditing();
         }}
-      />
+      >
+        <Input
+          value={editingPlayer?.name}
+          onChange={(e) => {
+            setEditingPlayer((prev) => ({
+              ...prev,
+              name: e.target.value,
+            }));
+          }}
+        />
+        <Input
+          value={editingPlayer?.username}
+          onChange={(e) => {
+            setEditingPlayer((prev) => ({
+              ...prev,
+              username: e.target.value,
+            }));
+          }}
+        />
+        <Input
+          value={editingPlayer?.email}
+          onChange={(e) => {
+            setEditingPlayer((prev) => ({
+              ...prev,
+              email: e.target.value,
+            }));
+          }}
+        />
+        <Input
+          value={editingPlayer?.address}
+          onChange={(e) => {
+            setEditingPlayer((prev) => ({
+              ...prev,
+              address: e.target.value,
+            }));
+          }}
+        />
+        <Input
+          value={editingPlayer?.status}
+          onChange={(e) => {
+            setEditingPlayer((prev) => ({
+              ...prev,
+              status: e.target.value,
+            }));
+          }}
+        />
+      </Modal>
     </>
   );
 };
