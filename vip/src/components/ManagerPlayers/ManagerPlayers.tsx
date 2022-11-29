@@ -1,6 +1,14 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import React, { useState, useEffect } from "react";
-import { Button, Popconfirm, Select, Table, Tag, Typography } from "antd";
+import {
+  Button,
+  Modal,
+  Popconfirm,
+  Select,
+  Table,
+  Tag,
+  Typography,
+} from "antd";
 import { useDispatch } from "react-redux";
 import { AnyAction } from "redux";
 import { ThunkDispatch } from "redux-thunk";
@@ -44,6 +52,7 @@ const ManagerPlayers: React.FC = () => {
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const [data, setData] = useState<DataType[]>([]);
+  const [isEditing, setIsEditing] = useState<boolean>(false);
 
   useEffect(() => {
     dispatch(fetchUsers());
@@ -67,6 +76,10 @@ const ManagerPlayers: React.FC = () => {
 
   const onDeletePlayer = (record: { id: number }) => {
     setData((prev) => prev.filter((players) => players.id !== record.id));
+  };
+
+  const onEditPlayer = (record: { id: number }) => {
+    setIsEditing(true);
   };
 
   const columns: ColumnsType<DataType> = [
@@ -141,7 +154,11 @@ const ManagerPlayers: React.FC = () => {
       title: "Actions",
       render: (record) => (
         <>
-          <EditOutlined />
+          <EditOutlined
+            onClick={() => {
+              onEditPlayer(record);
+            }}
+          />
           <Popconfirm
             title="Sure to delete?"
             onConfirm={() => onDeletePlayer(record)}
@@ -189,6 +206,17 @@ const ManagerPlayers: React.FC = () => {
         pagination={false}
         // bordered
         size="middle"
+      />
+      <Modal
+        title="Edit Player"
+        open={isEditing}
+        onCancel={() => {
+          setIsEditing(false);
+        }}
+        okText="Save changes"
+        onOk={() => {
+          setIsEditing(false);
+        }}
       />
     </>
   );
