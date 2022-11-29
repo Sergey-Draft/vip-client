@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useState, useEffect } from "react";
 import { Button, Select, Table, Tag, Typography } from "antd";
 import { useDispatch } from "react-redux";
@@ -13,6 +14,7 @@ const ManagerPlayers: React.FC = () => {
   interface DataType {
     id: React.Key;
     username: string;
+    name: string;
     email: string;
     address: {
       street: string;
@@ -38,13 +40,20 @@ const ManagerPlayers: React.FC = () => {
   const { users, error, loading } = useTypedSelector(
     (state) => state.userReducer
   );
-  const [data, setData] = useState(users);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
+  const [data, setData] = useState<DataType[]>([]);
+  console.log("users", users);
+  console.log("data", data);
+
   useEffect(() => {
     dispatch(fetchUsers());
-  }, [dispatch]);
+  }, []);
+
+  useEffect(() => {
+    setData(users);
+  }, [users]);
 
   if (loading) {
     return <div>Loading...</div>;
@@ -58,8 +67,11 @@ const ManagerPlayers: React.FC = () => {
     console.log(`selected ${value}`);
   };
 
-  const onDeletePlayer = (record) => {
+  const onDeletePlayer = (record: { id: number }) => {
     setData((prev) => prev.filter((players) => players.id !== record.id));
+    // const deleteUser = users.filter((players) => players.id !== record.id);
+    // console.log("deleteUser", deleteUser);
+    // setData(deleteUser);
   };
 
   const columns: ColumnsType<DataType> = [
@@ -163,8 +175,9 @@ const ManagerPlayers: React.FC = () => {
           type: "checkbox",
           ...rowSelection,
         }}
+        loading={data.length === 0}
         columns={columns}
-        dataSource={users}
+        dataSource={data}
         expandable={{
           expandedRowRender: (record) => record.company.name,
           // rowExpandable: (record) => record.name !== 'Not Expandable',
