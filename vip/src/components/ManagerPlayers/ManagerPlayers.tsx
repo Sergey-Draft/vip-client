@@ -44,8 +44,6 @@ const ManagerPlayers: React.FC = () => {
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const [data, setData] = useState<DataType[]>([]);
-  console.log("users", users);
-  console.log("data", data);
 
   useEffect(() => {
     dispatch(fetchUsers());
@@ -69,9 +67,6 @@ const ManagerPlayers: React.FC = () => {
 
   const onDeletePlayer = (record: { id: number }) => {
     setData((prev) => prev.filter((players) => players.id !== record.id));
-    // const deleteUser = users.filter((players) => players.id !== record.id);
-    // console.log("deleteUser", deleteUser);
-    // setData(deleteUser);
   };
 
   const columns: ColumnsType<DataType> = [
