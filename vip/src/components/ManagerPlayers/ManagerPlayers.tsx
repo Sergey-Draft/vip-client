@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import React, { useState, useEffect } from "react";
-import { Button, Select, Table, Tag, Typography } from "antd";
+import { Button, Popconfirm, Select, Table, Tag, Typography } from "antd";
 import { useDispatch } from "react-redux";
 import { AnyAction } from "redux";
 import { ThunkDispatch } from "redux-thunk";
@@ -131,17 +131,23 @@ const ManagerPlayers: React.FC = () => {
     },
     {
       title: "Send message",
-      render: () => <Button type="primary">Send message</Button>,
+      render: () => (
+        <Button type="primary" size="small">
+          Send e-mail
+        </Button>
+      ),
     },
     {
       title: "Actions",
       render: (record) => (
         <>
           <EditOutlined />
-          <DeleteOutlined
-            onClick={() => onDeletePlayer(record)}
-            style={{ color: "red", marginLeft: "10px" }}
-          />
+          <Popconfirm
+            title="Sure to delete?"
+            onConfirm={() => onDeletePlayer(record)}
+          >
+            <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} />
+          </Popconfirm>
         </>
       ),
     },
