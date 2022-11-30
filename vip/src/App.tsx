@@ -35,6 +35,7 @@ import isUserLoggedIn from "./helpers/isUserLoggedIn";
 import DaashBoard from "./components/DaashBoard";
 import LoginForm from "./components/LoginForm/LoginForm";
 import Players from "./components/Players/Players";
+import ManagerPlayers from "./components/ManagerPlayers/ManagerPlayers";
 
 const { Header, Content, Footer, Sider } = Layout;
 
@@ -58,7 +59,19 @@ function getItem(
 
 const items: MenuItem[] = [
   getItem(<NavLink to="/">Dashboard</NavLink>, "1", <HomeOutlined />),
-  getItem(<NavLink to="/app/players">Players</NavLink>, "2", <TeamOutlined />),
+  // getItem(<NavLink to="/app/players">Players</NavLink>, "2", <TeamOutlined />),
+  getItem("All players", "sub1", <TeamOutlined />, [
+    getItem(
+      <NavLink to="/app/players">Players</NavLink>,
+      "2",
+      <TeamOutlined />
+    ),
+    getItem(
+      <NavLink to="/app/players-manager">Manager players</NavLink>,
+      "21",
+      <TeamOutlined />
+    ),
+  ]),
   getItem(
     <NavLink to="/app/groups">Reports</NavLink>,
     "3",
@@ -69,12 +82,12 @@ const items: MenuItem[] = [
     "4",
     <MailOutlined />
   ),
-  getItem("User", "sub1", <UserOutlined />, [
+  getItem("User", "sub2", <UserOutlined />, [
     getItem("Tom", "5"),
     getItem("Bill", "6"),
     getItem("Alex", "7"),
   ]),
-  getItem("Team", "sub2", <TeamOutlined />, [
+  getItem("Team", "sub3", <TeamOutlined />, [
     getItem("Team 1", "8"),
     getItem("Team 2", "9"),
   ]),
@@ -186,6 +199,7 @@ const App: React.FC = () => {
               path="/app/players"
               element={<Players users={entitiesUsers} />}
             />
+            <Route path="/app/players-manager" element={<ManagerPlayers />} />
             <Route path="/app/groups" element={<Groups />} />
             <Route path="/app/statistics" element={<Massmail />} />
           </Routes>
