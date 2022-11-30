@@ -8,7 +8,7 @@ interface DashboardTypes {
 const DaashBoard: React.FC<DashboardTypes> = ({users}) => (
   <div>
     <h3>Hello, Ant design</h3>
-    {/* <Statistics users = {users} /> */}
+    <Statistics users = {users} />
   </div>
 );
 

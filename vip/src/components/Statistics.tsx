@@ -8,8 +8,6 @@ interface StatisticsTypes {
 }
 
 const Statistics: React.FC<StatisticsTypes> = ({users}) => {
-
-
   const [playersData, setData] = React.useState([])
   // const data = [
   //   { year: '1991', value: 3 },
