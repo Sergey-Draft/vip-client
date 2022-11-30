@@ -5,9 +5,9 @@ import {
   Input,
   Modal,
   Popconfirm,
-  Select,
+  // Select,
   Table,
-  Tag,
+  // Tag,
   Typography,
 } from "antd";
 import { useDispatch } from "react-redux";
@@ -96,9 +96,9 @@ const ManagerPlayers: React.FC = () => {
     return <div>{error}</div>;
   }
 
-  const handleChange = (value: string) => {
-    console.log(`selected ${value}`);
-  };
+  // const handleChange = (value: string) => {
+  //   console.log(`selected ${value}`);
+  // };
 
   const onDeletePlayer = (record: { id: number }) => {
     setData((prev) => prev.filter((players) => players.id !== record.id));
