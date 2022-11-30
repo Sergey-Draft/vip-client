@@ -8,6 +8,7 @@ import {
   MailOutlined,
   HomeOutlined,
   WechatOutlined,
+  DatabaseOutlined,
 } from "@ant-design/icons";
 import {
   Col,
@@ -95,7 +96,7 @@ const items: MenuItem[] = [
   getItem(
     <NavLink to="/app/connection">Connection</NavLink>,
     "10",
-    <OrderedListOutlined />
+    <DatabaseOutlined />
   ),
   getItem("Support", "11", <WechatOutlined />, undefined, {
     marginTop: "40px",
