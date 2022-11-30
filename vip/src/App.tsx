@@ -33,9 +33,9 @@ import Groups from "./components/Groups";
 import Massmail from "./components/Mail";
 import isUserLoggedIn from "./helpers/isUserLoggedIn";
 import DaashBoard from "./components/DaashBoard";
-import LoginForm from "./components/LoginForm/LoginForm";
 import Players from "./components/Players/Players";
 import ManagerPlayers from "./components/ManagerPlayers/ManagerPlayers";
+import LoginForm from "./components/LoginForm/LoginForm";
 
 const { Header, Content, Footer, Sider } = Layout;
 
