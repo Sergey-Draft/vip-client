@@ -36,6 +36,7 @@ import DaashBoard from "./components/DaashBoard";
 import Players from "./components/Players/Players";
 import ManagerPlayers from "./components/ManagerPlayers/ManagerPlayers";
 import LoginForm from "./components/LoginForm/LoginForm";
+import Connection from "./components/Connection/Connection";
 
 const { Header, Content, Footer, Sider } = Layout;
 
@@ -91,10 +92,15 @@ const items: MenuItem[] = [
     getItem("Team 1", "8"),
     getItem("Team 2", "9"),
   ]),
-  getItem("Support", "10", <WechatOutlined />, undefined, {
+  getItem(
+    <NavLink to="/app/connection">Connection</NavLink>,
+    "10",
+    <OrderedListOutlined />
+  ),
+  getItem("Support", "11", <WechatOutlined />, undefined, {
     marginTop: "40px",
   }),
-  getItem("Settings", "11", <SettingOutlined />),
+  getItem("Settings", "12", <SettingOutlined />),
 ];
 
 const App: React.FC = () => {
@@ -190,7 +196,10 @@ const App: React.FC = () => {
           </Breadcrumb>
           <Routes>
             <Route path="/" element={<Navigate to="/app" />} />
-            <Route path="/app//*" element={<DaashBoard users={entitiesUsers}/>} />
+            <Route
+              path="/app//*"
+              element={<DaashBoard users={entitiesUsers} />}
+            />
             <Route
               path="/app/login"
               element={<LoginForm isModalOpen={openLogin} />}
@@ -202,6 +211,7 @@ const App: React.FC = () => {
             <Route path="/app/players-manager" element={<ManagerPlayers />} />
             <Route path="/app/groups" element={<Groups />} />
             <Route path="/app/statistics" element={<Massmail />} />
+            <Route path="/app/connection" element={<Connection />} />
           </Routes>
         </Content>
         <Footer style={{ textAlign: "center" }}>
