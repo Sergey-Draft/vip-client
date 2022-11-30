@@ -10,11 +10,11 @@ import {
   // Tag,
   Typography,
 } from "antd";
-import { useDispatch } from "react-redux";
-import { AnyAction } from "redux";
-import { ThunkDispatch } from "redux-thunk";
 import { ColumnsType } from "antd/es/table";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import { ThunkDispatch } from "redux-thunk";
+import { useDispatch } from "react-redux";
+import { AnyAction } from "redux";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { AppStateType } from "../../redux/store";
 import { fetchUsers } from "../../redux/action-creators/user";
