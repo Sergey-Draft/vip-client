@@ -446,7 +446,7 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
     },
   ];
 
-  // ----------------- filter ------------------------
+  // -------------------------------------------------- filter ------------------------
 
   const [searchText, setSearchText] = React.useState("");
   const [searchedColumn, setSearchedColumn] = React.useState("");
@@ -561,7 +561,7 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
       ),
   });
 
-  // ----------------- filter -----------------------
+  // -------------------------------------------- filter END -----------------------
 
   const [managerName, setManager] = React.useState("");
   const [editingPlayer, setEdititngPlayer] = React.useState<DataType>(
@@ -650,7 +650,6 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
 
   const columns: ColumnsType<DataType> = [
     {
-      // eslint-disable-next-line no-useless-concat
       title: (
         <div
           style={{
@@ -683,15 +682,10 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
         {
           title: "Deposit date",
           dataIndex: "date",
-          // render: (record) => moment(record.date).fromNow(),
-          // sorter: (a: any, b: any) => a.date.slice(0, 10) - b.date.slice(0, 10),
           sorter: (a: any, b: any) =>
-            // const currentDate = new Date(date).getTime();
             new Date(a.date).getTime() - new Date(b.date).getTime(),
           defaultSortOrder: "descend",
           render: (record) =>
-            // const dateSorted = new Date(record).getTime();
-            // new Date(record).getTime(),
             moment(record.slice(0, 19)).fromNow(),
         },
         {
@@ -701,8 +695,6 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
           sorter: (a, b) => a.deposit - b.deposit,
           defaultSortOrder: "descend",
           ...getColumnSearchProps("deposit"),
-          // onFilter: (values, record) => record.deposit > values,
-          // filterSearch: true,
         },
         {
           title: "Manager",
@@ -786,7 +778,7 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
         // scroll={{ y: "60vh" }}
         rowKey="id"
         // pagination={false}
-        // bordered
+        bordered
         size="middle"
       />
       <Modal
@@ -801,7 +793,6 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
             pre.map((player: DataType) => {
               if (player.id === editingPlayer.id) {
                 console.log(editingPlayer);
-                // eslint-disable-next-line @typescript-eslint/no-unused-expressions
                 // eslint-disable-next-line no-param-reassign
                 player.manager = managerName;
                 console.log(player);

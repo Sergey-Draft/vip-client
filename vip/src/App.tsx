@@ -107,7 +107,6 @@ const App: React.FC = () => {
     axios.get("https://acit.by/entities-types/get").then((data) => {
       setEntities(data.data.users);
       console.log(data.data.users);
-      console.log(location);
     });
   }, []);
 
@@ -178,7 +177,7 @@ const App: React.FC = () => {
           </Breadcrumb>
           <Routes>
             <Route path="/" element={<Navigate to="/app" />} />
-            {/* <Route path="/app//*" element={<DaashBoard />} /> */}
+            <Route path="/app//*" element={<DaashBoard users={entitiesUsers}/>} />
             <Route
               path="/app/login"
               element={<LoginForm isModalOpen={openLogin} />}

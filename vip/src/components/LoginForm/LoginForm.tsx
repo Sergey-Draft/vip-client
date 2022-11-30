@@ -3,8 +3,7 @@ import { LockOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, Checkbox, Form, Input, Modal } from "antd";
 import "./LoginForm.scss";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
-import loginAPI from "../../api/loginAPI";
+import loginAPI from "../../api/login";
 
 type LoginPropType = {
   isModalOpen: boolean;
@@ -13,17 +12,16 @@ type LoginPropType = {
 const LoginForm: React.FC<LoginPropType> = ({ isModalOpen }) => {
   const navigate = useNavigate();
   // modal actions
-  console.log(isModalOpen);
   const [open, setOpen] = React.useState(true);
   const [confirmLoading, setConfirmLoading] = React.useState(false);
-  const [modalText, setModalText] = React.useState("Content of the modal");
+  // const [modalText, setModalText] = React.useState("Content of the modal");
 
   const showModal = () => {
     setOpen(true);
   };
 
   const handleOk = () => {
-    setModalText("The modal will be closed after two seconds");
+    // setModalText("The modal will be closed after two seconds");
     setConfirmLoading(true);
     setTimeout(() => {
       setOpen(false);
@@ -46,38 +44,13 @@ const LoginForm: React.FC<LoginPropType> = ({ isModalOpen }) => {
       JSON.stringify(values.password)
     );
 
-    // ------------------------ JSON RPC tests ------------------------
+    const data = {
+      email: "ekaterinak@tachyon-analytics.com",
+      password: "123"
+    };
 
-    const data = `{
-      "email": "ekaterinak@tachyon-analytics.com",
-      "password": "123",
-    }`;
-
-    const body = `{
-      "jsonrpc": "2.0",
-      "id": 2,
-      "method": "auth_email",
-      "params": ${data}
-    }`;
-
-    axios.post("https://acit.by/auth_email", data);
-    // loginAPI
-    //   .login(JSON.stringify(data))
-    //   .then((data2) => console.log(data2.data));
-
-    // const options = {
-    //   method: "POST",
-    //   headers: {
-    //     "Content-Type": "application/json;charset=utf-8",
-    //   },
-    //   body: JSON.stringify(data),
-    // };
-
-    // fetch("https://acit.by/auth_email", options)
-    //   .then((response) => console.log(response))
-    //   .catch((error) => console.log(error));
-
-    // ------------------------ JSON RPC tests ------------------------
+     loginAPI.login(data)
+     .then((data2) => console.log(data2.data));
     navigate("/");
   };
 

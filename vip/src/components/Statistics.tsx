@@ -1,8 +1,16 @@
 import { Line } from "@ant-design/charts";
+import axios from "axios";
 import React from "react";
 import { data } from "./Groups";
 
-const Statistics: React.FC = () => {
+interface StatisticsTypes {
+  users : object[]
+}
+
+const Statistics: React.FC<StatisticsTypes> = ({users}) => {
+
+
+  const [playersData, setData] = React.useState([])
   // const data = [
   //   { year: '1991', value: 3 },
   //   { year: '1992', value: 4 },
@@ -14,6 +22,31 @@ const Statistics: React.FC = () => {
   //   { year: '1998', value: 9 },
   //   { year: '1999', value: 13 },
   // ];
+
+
+  React.useEffect(() => {
+    axios
+      .get("https://acit.by/players")
+      .then((json) => {
+
+        const summ = json.data.reduce((acc: any, entry: any) => {
+          const { id } = entry;
+          const same = acc.find((element: { id: any }) => element.id === id);
+
+          if (same !== undefined) {
+            same.deposit += entry.deposit;
+            same.date = entry.date;
+          } else acc.push(entry);
+
+          return acc;
+        }, []);
+        const dayschanged = summ.map((item: {date: string} )=> new Date(item.date).getDay().toString())
+        setData(dayschanged);
+        console.log(playersData)
+      }
+    
+      )
+  }, []);
 
   const config = {
     data,
