@@ -116,16 +116,16 @@ const ManagerPlayers: React.FC = () => {
       sorter: true,
       fixed: "left",
     },
-    {
-      title: "Name",
-      dataIndex: "name",
-      render: (text: string) => <span key={text.length}>{text}</span>,
-    },
-    {
-      title: "Username",
-      dataIndex: "username",
-      render: (text: string) => <span key={text.length}>{text}</span>,
-    },
+    // {
+    //   title: "Name",
+    //   dataIndex: "name",
+    //   render: (text: string) => <span key={text.length}>{text}</span>,
+    // },
+    // {
+    //   title: "Username",
+    //   dataIndex: "username",
+    //   render: (text: string) => <span key={text.length}>{text}</span>,
+    // },
     {
       title: "Email",
       dataIndex: "email",
@@ -136,38 +136,42 @@ const ManagerPlayers: React.FC = () => {
       dataIndex: "address",
       render: (address) => address.city,
     },
+    // {
+    //   title: "Status",
+    //   dataIndex: "website",
+    //   render: (website: string) => {
+    //     const color = website.length % 2 ? "#6967e7" : "green";
+    //     const status = website.length % 2 ? "In progress" : "VIP";
+    //     return (
+    //       <Tag color={color} key={website.length}>
+    //         {status}
+    //       </Tag>
+    //     );
+    //   },
+    // },
+    // {
+    //   title: "Assign a host",
+    //   render: () => (
+    //     <Select
+    //       defaultValue="lucy"
+    //       style={{ width: 120 }}
+    //       onChange={handleChange}
+    //       options={[
+    //         {
+    //           value: "jack",
+    //           label: "Jack",
+    //         },
+    //         {
+    //           value: "lucy",
+    //           label: "Lucy",
+    //         },
+    //       ]}
+    //     />
+    //   ),
+    // },
     {
-      title: "Status",
-      dataIndex: "website",
-      render: (website: string) => {
-        const color = website.length % 2 ? "#6967e7" : "green";
-        const status = website.length % 2 ? "In progress" : "VIP";
-        return (
-          <Tag color={color} key={website.length}>
-            {status}
-          </Tag>
-        );
-      },
-    },
-    {
-      title: "Assign a host",
-      render: () => (
-        <Select
-          defaultValue="lucy"
-          style={{ width: 120 }}
-          onChange={handleChange}
-          options={[
-            {
-              value: "jack",
-              label: "Jack",
-            },
-            {
-              value: "lucy",
-              label: "Lucy",
-            },
-          ]}
-        />
-      ),
+      title: "Comment",
+      dataIndex: "name",
     },
     {
       title: "Send message",
@@ -267,7 +271,7 @@ const ManagerPlayers: React.FC = () => {
             }));
           }}
         />
-        <Input
+        {/* <Input
           value={editingPlayer?.username}
           onChange={(e) => {
             setEditingPlayer((prev) => ({
@@ -284,7 +288,7 @@ const ManagerPlayers: React.FC = () => {
               email: e.target.value,
             }));
           }}
-        />
+        /> */}
       </Modal>
     </>
   );
