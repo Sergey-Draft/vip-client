@@ -21,7 +21,7 @@ import { fetchUsers } from "../../redux/action-creators/user";
 
 const ManagerPlayers: React.FC = () => {
   interface DataType {
-    id: React.Key;
+    id: React.Key | undefined;
     username: string;
     name: string;
     email: string;
@@ -44,6 +44,30 @@ const ManagerPlayers: React.FC = () => {
     };
   }
 
+  const initialDataType = {
+    id: "",
+    username: "",
+    name: "",
+    email: "",
+    address: {
+      street: "",
+      suite: "",
+      city: "",
+      zipcode: "",
+      geo: {
+        lat: "",
+        lng: "",
+      },
+      phone: "",
+      website: "",
+    },
+    company: {
+      name: "",
+      catchPhrase: "",
+      bs: "",
+    },
+  };
+
   const { Title } = Typography;
 
   const { users, error, loading } = useTypedSelector(
@@ -54,7 +78,7 @@ const ManagerPlayers: React.FC = () => {
 
   const [data, setData] = useState<DataType[]>([]);
   const [isEditing, setIsEditing] = useState<boolean>(false);
-  const [editingPlayer, setEditingPlayer] = useState<string | null>(null);
+  const [editingPlayer, setEditingPlayer] = useState<DataType>(initialDataType);
 
   useEffect(() => {
     dispatch(fetchUsers());
@@ -190,7 +214,7 @@ const ManagerPlayers: React.FC = () => {
 
   const resetEditing = () => {
     setIsEditing(false);
-    setEditingPlayer(null);
+    setEditingPlayer(initialDataType);
   };
 
   return (
@@ -201,7 +225,7 @@ const ManagerPlayers: React.FC = () => {
           type: "checkbox",
           ...rowSelection,
         }}
-        // loading={data.length === 0}
+        loading={data.length === 0}
         columns={columns}
         dataSource={data}
         expandable={{
@@ -225,7 +249,7 @@ const ManagerPlayers: React.FC = () => {
         onOk={() => {
           setData((prev) =>
             prev.map((player) => {
-              if (player.id === editingPlayer.id) {
+              if (player.id === editingPlayer?.id) {
                 return editingPlayer;
               }
               return player;
@@ -258,24 +282,6 @@ const ManagerPlayers: React.FC = () => {
             setEditingPlayer((prev) => ({
               ...prev,
               email: e.target.value,
-            }));
-          }}
-        />
-        <Input
-          value={editingPlayer?.address}
-          onChange={(e) => {
-            setEditingPlayer((prev) => ({
-              ...prev,
-              address: e.target.value,
-            }));
-          }}
-        />
-        <Input
-          value={editingPlayer?.status}
-          onChange={(e) => {
-            setEditingPlayer((prev) => ({
-              ...prev,
-              status: e.target.value,
             }));
           }}
         />
