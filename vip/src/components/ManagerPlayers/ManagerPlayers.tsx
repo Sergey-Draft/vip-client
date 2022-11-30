@@ -244,7 +244,7 @@ const ManagerPlayers: React.FC = () => {
         size="middle"
       />
       <Modal
-        title="Edit Player"
+        title="Add comment"
         open={isEditing}
         onCancel={() => {
           resetEditing();
