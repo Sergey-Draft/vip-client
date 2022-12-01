@@ -6,6 +6,7 @@ import { ColumnsType } from "antd/es/table";
 import "./Connections.scss";
 import clickHouse from "../../assets/icons/clickhouse.svg";
 import intercom from "../../assets/icons/intercom.svg";
+import ModalClickHouse from "../ModalClickHouse/ModalClickHouse";
 
 interface ListConnectionsType {
   id: string;
@@ -33,6 +34,7 @@ const listConnections = [
 
 const Connections = () => {
   const [isVisibleDatabase, setIsVisibleDatabase] = useState<boolean>(false);
+  const [showModal, setShowModal] = useState(false);
 
   const columns: ColumnsType<ListConnectionsType> = [
     {
@@ -47,6 +49,10 @@ const Connections = () => {
 
   const handleClick = () => {
     setIsVisibleDatabase(true);
+  };
+
+  const handleModalClick = () => {
+    setShowModal(true);
   };
 
   return (
@@ -80,30 +86,39 @@ const Connections = () => {
         </div>
       )}
       {isVisibleDatabase && (
-        <div>
-          <Title level={4} style={{ margin: "10px" }}>
-            Select your database
-          </Title>
-          <Title level={5} style={{ margin: "10px" }}>
-            Create new database connection. Find your database driver in the
-            list below
-          </Title>
+        <>
+          <div>
+            <Title level={4} style={{ margin: "10px" }}>
+              Select your database
+            </Title>
+            <Title level={5} style={{ margin: "10px" }}>
+              Create new database connection. Find your database driver in the
+              list below
+            </Title>
 
-          <button type="button" className="button__connections">
-            <div style={{ width: "60px", height: "60px" }}>
-              <img
-                src={clickHouse}
-                style={{ width: "100%" }}
-                alt="ClickHouse"
-              />
-            </div>
-          </button>
-          <button type="button" className="button__connections">
-            <div style={{ width: "60px", height: "60px", marginLeft: "30px" }}>
-              <img src={intercom} style={{ width: "100%" }} alt="Intercom" />
-            </div>
-          </button>
-        </div>
+            <button
+              type="button"
+              className="button__connections"
+              onClick={handleModalClick}
+            >
+              <div style={{ width: "60px", height: "60px" }}>
+                <img
+                  src={clickHouse}
+                  style={{ width: "100%" }}
+                  alt="ClickHouse"
+                />
+              </div>
+            </button>
+            <button type="button" className="button__connections">
+              <div
+                style={{ width: "60px", height: "60px", marginLeft: "30px" }}
+              >
+                <img src={intercom} style={{ width: "100%" }} alt="Intercom" />
+              </div>
+            </button>
+          </div>
+          {showModal && <ModalClickHouse />}
+        </>
       )}
     </>
   );
