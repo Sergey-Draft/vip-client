@@ -3,7 +3,7 @@
 import React from "react";
 import { Select } from "antd";
 
-const SelectComponent = ({ onChange }) => {
+const SelectComponent = () => {
   const handleChange = (value: string) => {
     console.log(`SELECT COMPONENT`);
     // console.log(`selected ${value}`);
