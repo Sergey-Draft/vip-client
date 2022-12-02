@@ -6,6 +6,8 @@ import { ColumnsType } from "antd/es/table";
 import "./Connections.scss";
 import clickHouse from "../../assets/icons/clickhouse.svg";
 import intercom from "../../assets/icons/intercom.svg";
+import jivosite from "../../assets/icons/jivosite.webp";
+import bigquery from "../../assets/icons/bigquery.svg";
 import ModalClickHouse from "../ModalClickHouse/ModalClickHouse";
 
 interface ListConnectionsType {
@@ -114,6 +116,20 @@ const Connections = () => {
                 style={{ width: "60px", height: "60px", marginLeft: "30px" }}
               >
                 <img src={intercom} style={{ width: "100%" }} alt="Intercom" />
+              </div>
+            </button>
+            <button type="button" className="button__connections">
+              <div
+                style={{ width: "60px", height: "60px", marginLeft: "30px" }}
+              >
+                <img src={jivosite} style={{ width: "100%" }} alt="Jivosite" />
+              </div>
+            </button>
+            <button type="button" className="button__connections">
+              <div
+                style={{ width: "60px", height: "60px", marginLeft: "30px" }}
+              >
+                <img src={bigquery} style={{ width: "100%" }} alt="Jivosite" />
               </div>
             </button>
           </div>
