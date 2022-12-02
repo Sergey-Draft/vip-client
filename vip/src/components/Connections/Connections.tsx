@@ -9,11 +9,13 @@ import intercom from "../../assets/icons/intercom.svg";
 import jivosite from "../../assets/icons/jivosite.webp";
 import bigquery from "../../assets/icons/bigquery.svg";
 import ModalClickHouse from "../ModalClickHouse/ModalClickHouse";
+import ButtonIcon from "../Button/Button";
 
 interface ListConnectionsType {
   id: string;
   database: string;
   name: string;
+  icon: any;
 }
 
 const listConnections = [
@@ -21,16 +23,25 @@ const listConnections = [
     id: "1",
     database: "Clickhouse",
     name: "Main database",
+    icon: clickHouse,
   },
   {
     id: "2",
-    database: "Jivosite",
+    database: "Bigquery",
     name: "xxx",
+    icon: bigquery,
   },
   {
     id: "3",
+    database: "Jivosite",
+    name: "yyy",
+    icon: jivosite,
+  },
+  {
+    id: "4",
     database: "Intercom",
     name: "yyy",
+    icon: intercom,
   },
 ];
 
@@ -98,40 +109,27 @@ const Connections = () => {
               list below
             </Title>
 
-            <button
-              type="button"
-              className="button__connections"
+            <ButtonIcon
               onClick={handleModalClick}
+              className="button__connections"
             >
-              <div style={{ width: "60px", height: "60px" }}>
-                <img
-                  src={clickHouse}
-                  style={{ width: "100%" }}
-                  alt="ClickHouse"
-                />
-              </div>
-            </button>
-            <button type="button" className="button__connections">
               <div
-                style={{ width: "60px", height: "60px", marginLeft: "30px" }}
+                style={{
+                  width: "60px",
+                  height: "60px",
+                  display: "flex",
+                }}
               >
-                <img src={intercom} style={{ width: "100%" }} alt="Intercom" />
+                {listConnections.map((item) => (
+                  <img
+                    key={item.id}
+                    src={item.icon}
+                    style={{ width: "100%", marginLeft: "20px" }}
+                    alt={item.database}
+                  />
+                ))}
               </div>
-            </button>
-            <button type="button" className="button__connections">
-              <div
-                style={{ width: "60px", height: "60px", marginLeft: "30px" }}
-              >
-                <img src={jivosite} style={{ width: "100%" }} alt="Jivosite" />
-              </div>
-            </button>
-            <button type="button" className="button__connections">
-              <div
-                style={{ width: "60px", height: "60px", marginLeft: "30px" }}
-              >
-                <img src={bigquery} style={{ width: "100%" }} alt="Jivosite" />
-              </div>
-            </button>
+            </ButtonIcon>
           </div>
           {showModal && <ModalClickHouse />}
         </>
