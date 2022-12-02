@@ -8,6 +8,7 @@ import {
   MailOutlined,
   HomeOutlined,
   WechatOutlined,
+  DatabaseOutlined,
 } from "@ant-design/icons";
 import {
   Col,
@@ -35,8 +36,8 @@ import isUserLoggedIn from "./helpers/isUserLoggedIn";
 import Players from "./components/Players/Players";
 import ManagerPlayers from "./components/ManagerPlayers/ManagerPlayers";
 import LoginForm from "./components/LoginForm/LoginForm";
-import Connection from "./components/Connection/Connection";
 import Dashboard from "./components/Dashboard";
+import Connections from "./components/Connections/Connections";
 
 const { Header, Content, Footer, Sider } = Layout;
 
@@ -68,7 +69,7 @@ const items: MenuItem[] = [
       <TeamOutlined />
     ),
     getItem(
-      <NavLink to="/app/players-manager">My Players</NavLink>,
+      <NavLink to="/app/players-manager">Hosted</NavLink>,
       "21",
       <TeamOutlined />
     ),
@@ -93,9 +94,9 @@ const items: MenuItem[] = [
     getItem("Team 2", "9"),
   ]),
   getItem(
-    <NavLink to="/app/connection">Connection</NavLink>,
+    <NavLink to="/app/connections">Connections</NavLink>,
     "10",
-    <OrderedListOutlined />
+    <DatabaseOutlined />
   ),
   getItem("Support", "11", <WechatOutlined />, undefined, {
     marginTop: "40px",
@@ -215,7 +216,7 @@ const App: React.FC = () => {
             <Route path="/app/players-manager" element={<ManagerPlayers />} />
             <Route path="/app/groups" element={<Groups />} />
             <Route path="/app/statistics" element={<Massmail />} />
-            <Route path="/app/connection" element={<Connection />} />
+            <Route path="/app/connections" element={<Connections />} />
           </Routes>
         </Content>
         <Footer style={{ textAlign: "center" }}>
