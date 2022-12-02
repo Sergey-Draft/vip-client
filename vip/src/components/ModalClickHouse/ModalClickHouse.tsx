@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { Button, Modal } from "antd";
+import Title from "antd/es/typography/Title";
+import FormClickHouse from "../FormClickHouse/FormClickHouse";
 
 const ModalClickHouse = () => {
   const [isModalOpen, setIsModalOpen] = useState(true);
@@ -22,14 +24,16 @@ const ModalClickHouse = () => {
         Open Modal
       </Button> */}
       <Modal
-        title="Basic Modal"
+        // title="Connect to a database"
         open={isModalOpen}
         onOk={handleOk}
         onCancel={handleCancel}
       >
-        <p>Some contents...</p>
-        <p>Some contents...</p>
-        <p>Some contents...</p>
+        <Title level={4} style={{ textAlign: "center" }}>
+          Connect to a database
+        </Title>
+        <Title level={5}>Clickhouse connection settings</Title>
+        <FormClickHouse />
       </Modal>
     </>
   );
