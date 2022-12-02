@@ -40,7 +40,7 @@ const listConnections = [
   {
     id: "4",
     database: "Intercom",
-    name: "yyy",
+    name: "zzz",
     icon: intercom,
   },
 ];
