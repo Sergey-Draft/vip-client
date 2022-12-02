@@ -32,11 +32,11 @@ import axios from "axios";
 import Groups from "./components/Groups";
 import Massmail from "./components/Mail";
 import isUserLoggedIn from "./helpers/isUserLoggedIn";
-import DaashBoard from "./components/DaashBoard";
 import Players from "./components/Players/Players";
 import ManagerPlayers from "./components/ManagerPlayers/ManagerPlayers";
 import LoginForm from "./components/LoginForm/LoginForm";
 import Connection from "./components/Connection/Connection";
+import Dashboard from "./components/Dashboard";
 
 const { Header, Content, Footer, Sider } = Layout;
 
@@ -59,7 +59,7 @@ function getItem(
 }
 
 const items: MenuItem[] = [
-  getItem(<NavLink to="/">Dashboard</NavLink>, "1", <HomeOutlined />),
+  getItem(<NavLink to="app/dashboard">Dashboard</NavLink>, "1", <HomeOutlined />),
   // getItem(<NavLink to="/app/players">Players</NavLink>, "2", <TeamOutlined />),
   getItem("Players", "sub1", <TeamOutlined />, [
     getItem(
@@ -123,7 +123,7 @@ const App: React.FC = () => {
   };
 
   React.useEffect(() => {
-    axios.get("https://acit.by/entities-types/get").then((data) => {
+    axios.get("https://acit.by/api/v1/entities_types/get", { withCredentials: true }).then((data) => {
       setEntities(data.data.users);
       console.log(data.data.users);
     });
@@ -197,8 +197,12 @@ const App: React.FC = () => {
           <Routes>
             <Route path="/" element={<Navigate to="/app" />} />
             <Route
-              path="/app//*"
-              element={<DaashBoard users={entitiesUsers} />}
+              path="/app/dashboard/:id"
+              element={<Dashboard users={entitiesUsers} />}
+            />
+                        <Route
+              path="/app/dashboard"
+              element={<Dashboard users={entitiesUsers} />}
             />
             <Route
               path="/app/login"
