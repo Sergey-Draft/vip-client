@@ -28,6 +28,14 @@ const ModalClickHouse = () => {
         open={isModalOpen}
         onOk={handleOk}
         onCancel={handleCancel}
+        footer={[
+          <Button key="back" onClick={handleCancel}>
+            Cancel
+          </Button>,
+          <Button key="submit" type="primary" onClick={handleOk}>
+            Next
+          </Button>,
+        ]}
       >
         <Title level={4} style={{ textAlign: "center" }}>
           Connect to a database
