@@ -69,7 +69,7 @@ const items: MenuItem[] = [
       <TeamOutlined />
     ),
     getItem(
-      <NavLink to="/app/players-manager">My Players</NavLink>,
+      <NavLink to="/app/players-manager">Hosted</NavLink>,
       "21",
       <TeamOutlined />
     ),
