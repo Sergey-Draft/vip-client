@@ -12,14 +12,11 @@ const ButtonIcon: React.FC<ButtonIconProps> = ({
   onClick,
   children,
   className,
-}) => {
-  console.log();
-  return (
-    <button type="button" className={className} onClick={onClick}>
-      {children}
-    </button>
-  );
-};
+}) => (
+  <button type="button" className={className} onClick={onClick}>
+    {children}
+  </button>
+);
 
 ButtonIcon.defaultProps = {
   type: "button",
