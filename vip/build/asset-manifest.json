@@ -1,11 +1,15 @@
 {
   "files": {
-    "main.css": "/static/css/main.a1bed4c7.css",
-    "main.js": "/static/js/main.b0b656d1.js",
-    "index.html": "/index.html"
+    "main.css": "/static/css/main.c7216dd5.css",
+    "main.js": "/static/js/main.209bfdc9.js",
+    "static/media/jivosite.webp": "/static/media/jivosite.cd7771c063eaeb07fe2a.webp",
+    "static/media/bigquery.svg": "/static/media/bigquery.720c13170015478ead0aa99ae8476081.svg",
+    "static/media/intercom.svg": "/static/media/intercom.47d99792d2081a3047427ddabbf9307d.svg",
+    "index.html": "/index.html",
+    "static/media/clickhouse.svg": "/static/media/clickhouse.57b884c9a1785bb3cb13d4e4a34d39d9.svg"
   },
   "entrypoints": [
-    "static/css/main.a1bed4c7.css",
-    "static/js/main.b0b656d1.js"
+    "static/css/main.c7216dd5.css",
+    "static/js/main.209bfdc9.js"
   ]
 }
