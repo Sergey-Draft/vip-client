@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 /* eslint-disable import/no-cycle */
 /* eslint-disable import/prefer-default-export */
-import { AnyAction, applyMiddleware, createStore } from "redux";
+import { AnyAction, applyMiddleware, createStore, compose } from "redux";
 import thunk, { ThunkDispatch } from "redux-thunk";
 import { rootReducer } from "../reducers";
 
