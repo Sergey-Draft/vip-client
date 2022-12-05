@@ -1,16 +1,7 @@
 {
   "files": {
-<<<<<<< HEAD
-    "main.css": "/static/css/main.11e60be6.css",
-    "main.js": "/static/js/main.5a866fa8.js",
-=======
     "main.css": "/static/css/main.c7216dd5.css",
-<<<<<<< HEAD
-    "main.js": "/static/js/main.209bfdc9.js",
->>>>>>> 30ed6807477152614cc3c5865debbe48616a6ed5
-=======
     "main.js": "/static/js/main.3a2ea792.js",
->>>>>>> 3d79b1dcb1e938c1507787f0a7a2579752d73bc6
     "static/media/jivosite.webp": "/static/media/jivosite.cd7771c063eaeb07fe2a.webp",
     "static/media/bigquery.svg": "/static/media/bigquery.720c13170015478ead0aa99ae8476081.svg",
     "static/media/intercom.svg": "/static/media/intercom.47d99792d2081a3047427ddabbf9307d.svg",
@@ -18,16 +9,7 @@
     "static/media/clickhouse.svg": "/static/media/clickhouse.57b884c9a1785bb3cb13d4e4a34d39d9.svg"
   },
   "entrypoints": [
-<<<<<<< HEAD
-    "static/css/main.11e60be6.css",
-    "static/js/main.5a866fa8.js"
-=======
     "static/css/main.c7216dd5.css",
-<<<<<<< HEAD
-    "static/js/main.209bfdc9.js"
->>>>>>> 30ed6807477152614cc3c5865debbe48616a6ed5
-=======
     "static/js/main.3a2ea792.js"
->>>>>>> 3d79b1dcb1e938c1507787f0a7a2579752d73bc6
   ]
 }
