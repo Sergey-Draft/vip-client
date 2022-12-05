@@ -10,6 +10,7 @@ import jivosite from "../../assets/icons/jivosite.webp";
 import bigquery from "../../assets/icons/bigquery.svg";
 import ModalClickHouse from "../ModalClickHouse/ModalClickHouse";
 import ButtonIcon from "../Button/Button";
+import ModalQuery from "../ModalQuery/ModalQuery";
 
 interface ListConnectionsType {
   id: string;
@@ -70,6 +71,7 @@ const listQueries = [
 const Connections = () => {
   const [isVisibleDatabase, setIsVisibleDatabase] = useState<boolean>(false);
   const [showModal, setShowModal] = useState(false);
+  const [showModalQuery, setShowModalQuery] = useState(false);
 
   const columns: ColumnsType<ListConnectionsType> = [
     {
@@ -103,6 +105,10 @@ const Connections = () => {
 
   const handleModalClick = () => {
     setShowModal(true);
+  };
+
+  const handleOpenModalClick = () => {
+    setShowModalQuery(true);
   };
 
   return (
@@ -180,6 +186,13 @@ const Connections = () => {
         pagination={false}
         size="middle"
       />
+      <Title level={4} style={{ margin: "10px" }}>
+        New connection
+      </Title>
+      <Button type="primary" onClick={handleOpenModalClick}>
+        Add
+      </Button>
+      {showModalQuery && <ModalQuery />}
     </>
   );
 };

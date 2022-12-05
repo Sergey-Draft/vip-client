@@ -5,7 +5,7 @@ import FormClickHouse from "../FormClickHouse/FormClickHouse";
 
 const ModalQuery = () => {
   console.log();
-  retun(
+  return (
     <Modal
       // title="Connect to a database"
       open={isModalOpen}
