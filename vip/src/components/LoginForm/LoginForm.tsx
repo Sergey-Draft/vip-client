@@ -3,6 +3,7 @@ import { LockOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, Checkbox, Form, Input, Modal } from "antd";
 import "./LoginForm.scss";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 import loginAPI from "../../api/login";
 
 type LoginPropType = {
@@ -49,9 +50,34 @@ const LoginForm: React.FC<LoginPropType> = ({ isModalOpen }) => {
       password: "123"
     };
 
-     loginAPI.login(data)
-     .then((data2) => console.log(data2.data));
-    navigate("/");
+// fetch('https://acit.by/auth_email', {
+//   method: 'POST',
+//   headers: {
+//     'Content-Type': 'application/json',
+//   },
+//   credentials: "include",
+//   body: JSON.stringify(data),
+// })
+//   .then((response) => response)
+//   .then((data2) => {
+//     console.log('Success:', data2);
+//   })
+//   .catch((error) => {
+//     console.error('Error:', error);
+//   });
+
+    // https://cors-anywhere.herokuapp.com/
+
+      axios.post("https://acit.by/api/v1/auth_email", data, {withCredentials: true} )
+        .then((response) => {
+            console.log(response);
+        })
+        .catch((error) => {
+          console.log(error);
+        })
+
+
+    navigate("/app/dashboard");
   };
 
   return (
