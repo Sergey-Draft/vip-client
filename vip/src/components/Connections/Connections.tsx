@@ -18,6 +18,13 @@ interface ListConnectionsType {
   icon: any;
 }
 
+interface ListQueriesType {
+  id: string;
+  connectionName: string;
+  function: string;
+  date: string;
+}
+
 const listConnections = [
   {
     id: "1",
@@ -45,6 +52,21 @@ const listConnections = [
   },
 ];
 
+const listQueries = [
+  {
+    id: "1",
+    connectionName: "Xxx",
+    function: "Outliers",
+    date: "2022-11-10 12:20",
+  },
+  {
+    id: "2",
+    connectionName: "Yyy",
+    function: "KPI",
+    date: "2022-10-10 12:22",
+  },
+];
+
 const Connections = () => {
   const [isVisibleDatabase, setIsVisibleDatabase] = useState<boolean>(false);
   const [showModal, setShowModal] = useState(false);
@@ -57,6 +79,21 @@ const Connections = () => {
     {
       title: "Connector type",
       dataIndex: "database",
+    },
+  ];
+
+  const columnsQuery: ColumnsType<ListQueriesType> = [
+    {
+      title: "Connection name",
+      dataIndex: "connectionName",
+    },
+    {
+      title: "Function",
+      dataIndex: "function",
+    },
+    {
+      title: "Date of the last successful operation",
+      dataIndex: "date",
     },
   ];
 
@@ -134,6 +171,15 @@ const Connections = () => {
           {showModal && <ModalClickHouse />}
         </>
       )}
+      <Title level={4}>Datasources table</Title>
+      <Table
+        columns={columnsQuery}
+        dataSource={listQueries}
+        scroll={{ y: "70vh" }}
+        rowKey="id"
+        pagination={false}
+        size="middle"
+      />
     </>
   );
 };
