@@ -1,5 +1,6 @@
+/* eslint-disable no-alert */
 import React from "react";
-import { Button, Checkbox, Form, Input } from "antd";
+import { Button, Form, Input } from "antd";
 
 const FormClickHouse = () => {
   const onFinish = (values: any) => {
@@ -8,6 +9,7 @@ const FormClickHouse = () => {
   };
 
   const onFinishFailed = (errorInfo: any) => {
+    alert("Enter all inputs");
     console.log("Failed:", errorInfo);
   };
 
@@ -68,21 +70,8 @@ const FormClickHouse = () => {
       >
         <Input.Password />
       </Form.Item>
-
-      {/* <Form.Item
-        name="remember"
-        valuePropName="checked"
-        wrapperCol={{ offset: 8, span: 16 }}
-      >
-        <Checkbox>Remember me</Checkbox>
-      </Form.Item> */}
-
       <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
-        <Button
-          type="primary"
-          htmlType="submit"
-          //   onClick={() => alert("Connection success")}
-        >
+        <Button type="primary" htmlType="submit">
           Test connection
         </Button>
       </Form.Item>
