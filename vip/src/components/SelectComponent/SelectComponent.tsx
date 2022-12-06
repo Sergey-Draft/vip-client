@@ -3,6 +3,8 @@
 import React from "react";
 import { Select } from "antd";
 
+import "./SelectComponent.scss";
+
 interface OptionsType {
   value: string;
   label: string;
@@ -11,12 +13,14 @@ interface SelectComponentType {
   options: OptionsType[];
   defaultValue: string;
   onChange: (value: string) => void;
+  className?: string;
 }
 
 const SelectComponent = ({
   options,
   defaultValue,
   onChange,
+  className,
 }: SelectComponentType) => (
   <Select
     defaultValue={defaultValue}
@@ -25,5 +29,9 @@ const SelectComponent = ({
     options={options}
   />
 );
+
+SelectComponent.defaultProps = {
+  className: "select",
+};
 
 export default SelectComponent;

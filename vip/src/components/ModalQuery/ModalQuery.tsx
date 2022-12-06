@@ -33,6 +33,10 @@ const optionsFunction = [
 const ModalClickHouse = () => {
   const [isModalOpen, setIsModalOpen] = useState(true);
   const [inputValue, setInputValue] = useState("");
+  const [selectName, setSelectName] = useState<string>("");
+  const [selectFunction, setSelectFunction] = useState<string>("");
+
+  console.log("INPUTS", selectName, selectFunction);
 
   const { TextArea } = Input;
 
@@ -53,9 +57,24 @@ const ModalClickHouse = () => {
     setInputValue(event.target.value);
   };
 
-  const handleSelectChange = (value: string) => {
-    console.log(`selected ${value}`);
+  const handleSelectNameChange = (value: string) => {
+    setSelectName(value);
+    // console.log(`selected ${value}`);
     // onChange(`selected ${value}`);
+  };
+
+  const handleSelectFunctionChange = (value: string) => {
+    setSelectFunction(value);
+    // console.log(`selected ${value}`);
+    // onChange(`selected ${value}`);
+  };
+
+  const handleCheckQuery = () => {
+    console.log("test query", {
+      sqlQuery: inputValue,
+      connectionName: selectName,
+      connectionFunction: selectFunction,
+    });
   };
 
   return (
@@ -63,7 +82,11 @@ const ModalClickHouse = () => {
       open={isModalOpen}
       onOk={handleOk}
       onCancel={handleCancel}
+      width={800}
       footer={[
+        <Button key="send" onClick={handleCheckQuery}>
+          Test query
+        </Button>,
         <Button key="back" onClick={handleCancel}>
           Cancel
         </Button>,
@@ -75,23 +98,31 @@ const ModalClickHouse = () => {
       <Title level={4} style={{ textAlign: "center" }}>
         Connect to a database
       </Title>
-      <div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: "20px",
+        }}
+      >
         <SelectComponent
           options={optionsName}
           defaultValue="Connection name"
-          onChange={handleSelectChange}
+          onChange={handleSelectNameChange}
         />
         <SelectComponent
           options={optionsFunction}
           defaultValue="Function"
-          onChange={handleSelectChange}
+          onChange={handleSelectFunctionChange}
+          className="select"
         />
       </div>
       <div>
         <Title level={5}>Players list query</Title>
 
         <TextArea
-          rows={4}
+          rows={6}
           placeholder="SQL Query:"
           onChange={handleInputChange}
           name={inputValue}
@@ -102,60 +133,3 @@ const ModalClickHouse = () => {
 };
 
 export default ModalClickHouse;
-
-// import { Button, Input, Modal } from "antd";
-// import Title from "antd/es/typography/Title";
-// import React from "react";
-// import FormClickHouse from "../FormClickHouse/FormClickHouse";
-
-// const ModalQuery = () => {
-//   console.log();
-//   return (
-//     <Modal
-//       // title="Connect to a database"
-//       open={isModalOpen}
-//       onOk={handleOk}
-//       onCancel={handleCancel}
-//       footer={
-//         !isSecondModalOpen
-//           ? [
-//               <Button key="back" onClick={handleCancel}>
-//                 Cancel
-//               </Button>,
-//               <Button key="submit" type="primary" onClick={handleOk}>
-//                 Ok
-//               </Button>,
-//             ]
-//           : [
-//               <Button key="back" onClick={handleCancel}>
-//                 Cancel
-//               </Button>,
-//               <Button key="submit" type="primary" onClick={handleFinish}>
-//                 Finish
-//               </Button>,
-//             ]
-//       }
-//     >
-//       <Title level={4} style={{ textAlign: "center" }}>
-//         Connect to a database
-//       </Title>
-//       {!isSecondModalOpen ? (
-//         <div>
-//           <Title level={5}>Clickhouse connection settings</Title>
-//           <FormClickHouse />
-//         </div>
-//       ) : (
-//         <div>
-//           <Title level={5}>Players list query</Title>
-//           <Input
-//             placeholder="SQL Query:"
-//             onChange={handleInputChange}
-//             name={inputValue}
-//           />
-//         </div>
-//       )}
-//     </Modal>
-//   );
-// };
-
-// export default ModalQuery;
