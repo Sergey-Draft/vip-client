@@ -36,8 +36,6 @@ const ModalClickHouse = () => {
   const [selectName, setSelectName] = useState<string>("");
   const [selectFunction, setSelectFunction] = useState<string>("");
 
-  console.log("INPUTS", selectName, selectFunction);
-
   const { TextArea } = Input;
 
   const handleOk = () => {
@@ -59,14 +57,10 @@ const ModalClickHouse = () => {
 
   const handleSelectNameChange = (value: string) => {
     setSelectName(value);
-    // console.log(`selected ${value}`);
-    // onChange(`selected ${value}`);
   };
 
   const handleSelectFunctionChange = (value: string) => {
     setSelectFunction(value);
-    // console.log(`selected ${value}`);
-    // onChange(`selected ${value}`);
   };
 
   const handleCheckQuery = () => {
@@ -84,15 +78,27 @@ const ModalClickHouse = () => {
       onCancel={handleCancel}
       width={800}
       footer={[
-        <Button key="send" onClick={handleCheckQuery}>
-          Test query
-        </Button>,
-        <Button key="back" onClick={handleCancel}>
-          Cancel
-        </Button>,
-        <Button key="submit" type="primary" onClick={handleFinish}>
-          Save
-        </Button>,
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <Button key="send" type="primary" onClick={handleCheckQuery}>
+            Test query
+          </Button>
+
+          <div>
+            <Button key="back" onClick={handleCancel}>
+              Cancel
+            </Button>
+
+            <Button key="submit" type="primary" onClick={handleFinish}>
+              Save
+            </Button>
+          </div>
+        </div>,
       ]}
     >
       <Title level={4} style={{ textAlign: "center" }}>
