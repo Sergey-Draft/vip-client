@@ -174,7 +174,6 @@ const Connections = () => {
               </div>
             </ButtonIcon>
           </div>
-          {/* <ModalClickHouse visible={showModal} /> */}
           {showModal && <ModalClickHouse />}
         </>
       )}
