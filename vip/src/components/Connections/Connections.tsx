@@ -104,7 +104,7 @@ const Connections = () => {
   };
 
   const handleModalClick = () => {
-    setShowModal(true);
+    setShowModal((prev) => !prev);
   };
 
   const handleOpenModalClick = () => {
@@ -174,6 +174,7 @@ const Connections = () => {
               </div>
             </ButtonIcon>
           </div>
+          {/* <ModalClickHouse visible={showModal} /> */}
           {showModal && <ModalClickHouse />}
         </>
       )}

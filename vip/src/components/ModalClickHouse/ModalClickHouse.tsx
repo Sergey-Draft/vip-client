@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import React, { useState } from "react";
 import { Button, Modal } from "antd";
 import Title from "antd/es/typography/Title";
