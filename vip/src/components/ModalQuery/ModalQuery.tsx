@@ -32,7 +32,6 @@ const optionsFunction = [
 
 const ModalClickHouse = () => {
   const [isModalOpen, setIsModalOpen] = useState(true);
-  //   const [isSecondModalOpen, setIsSecondModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
 
   const { TextArea } = Input;
@@ -54,6 +53,11 @@ const ModalClickHouse = () => {
     setInputValue(event.target.value);
   };
 
+  const handleSelectChange = (value: string) => {
+    console.log(`selected ${value}`);
+    // onChange(`selected ${value}`);
+  };
+
   return (
     <Modal
       open={isModalOpen}
@@ -72,8 +76,16 @@ const ModalClickHouse = () => {
         Connect to a database
       </Title>
       <div>
-        <SelectComponent options={optionsName} defaultValue="Connection name" />
-        <SelectComponent options={optionsFunction} defaultValue="Function" />
+        <SelectComponent
+          options={optionsName}
+          defaultValue="Connection name"
+          onChange={handleSelectChange}
+        />
+        <SelectComponent
+          options={optionsFunction}
+          defaultValue="Function"
+          onChange={handleSelectChange}
+        />
       </div>
       <div>
         <Title level={5}>Players list query</Title>
@@ -84,11 +96,6 @@ const ModalClickHouse = () => {
           onChange={handleInputChange}
           name={inputValue}
         />
-        {/* <Input
-            placeholder="SQL Query:"
-            onChange={handleInputChange}
-            name={inputValue}
-          /> */}
       </div>
     </Modal>
   );

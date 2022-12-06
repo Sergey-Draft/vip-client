@@ -10,23 +10,20 @@ interface OptionsType {
 interface SelectComponentType {
   options: OptionsType[];
   defaultValue: string;
+  onChange: (value: string) => void;
 }
 
-const SelectComponent = ({ options, defaultValue }: SelectComponentType) => {
-  const handleChange = (value: string) => {
-    console.log(`SELECT COMPONENT`);
-    // console.log(`selected ${value}`);
-    // onChange(`selected ${value}`);
-  };
-
-  return (
-    <Select
-      defaultValue={defaultValue}
-      style={{ width: 200 }}
-      onChange={handleChange}
-      options={options}
-    />
-  );
-};
+const SelectComponent = ({
+  options,
+  defaultValue,
+  onChange,
+}: SelectComponentType) => (
+  <Select
+    defaultValue={defaultValue}
+    style={{ width: 200 }}
+    onChange={onChange}
+    options={options}
+  />
+);
 
 export default SelectComponent;
