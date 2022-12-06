@@ -1,5 +1,5 @@
 import { Dispatch } from "react";
-import axios from "../../configs/axiosConfigDefault";
+import axios from "axios";
 import { UserAction, UserActionTypes } from "../types/user";
 
 /* eslint-disable import/prefer-default-export */
@@ -15,6 +15,6 @@ export const fetchUsers = () => async (dispatch: Dispatch<UserAction>) => {
       payload: response.data,
     });
   } catch (e) {
-    dispatch({ type: UserActionTypes.FETCH_USERS_ERROR, payload: "Error" });
+    dispatch({ type: UserActionTypes.FETCH_USERS_ERROR, payload: "Error loading users" });
   }
 };
