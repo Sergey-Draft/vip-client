@@ -2,6 +2,33 @@ import React, { useState } from "react";
 import { Button, Input, Modal } from "antd";
 import Title from "antd/es/typography/Title";
 import FormClickHouse from "../FormClickHouse/FormClickHouse";
+import SelectComponent from "../SelectComponent/SelectComponent";
+
+const optionsName = [
+  {
+    value: "xxx",
+    label: "xxx",
+  },
+  {
+    value: "yyy",
+    label: "yyy",
+  },
+  {
+    value: "zzz",
+    label: "zzz",
+  },
+];
+
+const optionsFunction = [
+  {
+    value: "Outliers",
+    label: "Outliers",
+  },
+  {
+    value: "Hosted players",
+    label: "Hosted players",
+  },
+];
 
 const ModalClickHouse = () => {
   const [isModalOpen, setIsModalOpen] = useState(true);
@@ -44,6 +71,10 @@ const ModalClickHouse = () => {
       <Title level={4} style={{ textAlign: "center" }}>
         Connect to a database
       </Title>
+      <div>
+        <SelectComponent options={optionsName} defaultValue="Connection name" />
+        <SelectComponent options={optionsFunction} defaultValue="Function" />
+      </div>
       <div>
         <Title level={5}>Players list query</Title>
 

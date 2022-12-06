@@ -3,7 +3,16 @@
 import React from "react";
 import { Select } from "antd";
 
-const SelectComponent = () => {
+interface OptionsType {
+  value: string;
+  label: string;
+}
+interface SelectComponentType {
+  options: OptionsType[];
+  defaultValue: string;
+}
+
+const SelectComponent = ({ options, defaultValue }: SelectComponentType) => {
   const handleChange = (value: string) => {
     console.log(`SELECT COMPONENT`);
     // console.log(`selected ${value}`);
@@ -12,23 +21,10 @@ const SelectComponent = () => {
 
   return (
     <Select
-      defaultValue="choose database"
+      defaultValue={defaultValue}
       style={{ width: 200 }}
       onChange={handleChange}
-      options={[
-        {
-          value: "clickHouse",
-          label: "ClickHouse",
-        },
-        {
-          value: "mariaDB",
-          label: "MariaDB",
-        },
-        {
-          value: "Yiminghe",
-          label: "yiminghe",
-        },
-      ]}
+      options={options}
     />
   );
 };
