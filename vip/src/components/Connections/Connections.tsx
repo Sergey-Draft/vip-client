@@ -187,12 +187,21 @@ const Connections = () => {
         pagination={false}
         size="middle"
       />
-      <Title level={4} style={{ margin: "10px" }}>
-        New connection
-      </Title>
-      <Button type="primary" onClick={handleOpenModalClick}>
-        Add
-      </Button>
+      <div
+        style={{
+          marginTop: "20px",
+          display: "flex",
+          justifyContent: "flex-start",
+          alignItems: "center",
+        }}
+      >
+        <Title level={4} style={{ margin: "10px" }}>
+          New connection
+        </Title>
+        <Button type="primary" onClick={handleOpenModalClick}>
+          Add
+        </Button>
+      </div>
       {showModalQuery && <ModalQuery />}
     </>
   );
