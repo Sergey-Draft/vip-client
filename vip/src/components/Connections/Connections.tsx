@@ -108,7 +108,7 @@ const Connections = () => {
   };
 
   const handleOpenModalClick = () => {
-    setShowModalQuery(true);
+    setShowModalQuery((prev) => !prev);
   };
 
   return (
