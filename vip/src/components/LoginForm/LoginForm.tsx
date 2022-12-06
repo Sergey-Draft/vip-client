@@ -7,10 +7,10 @@ import axios from "axios";
 import loginAPI from "../../api/login";
 
 type LoginPropType = {
-  isModalOpen: boolean;
+  isModalOpen?: boolean;
 };
 
-const LoginForm: React.FC<LoginPropType> = ({ isModalOpen }) => {
+const LoginForm: React.FC<LoginPropType> = () => {
   const navigate = useNavigate();
   // modal actions
   const [open, setOpen] = React.useState(true);
@@ -66,6 +66,28 @@ const LoginForm: React.FC<LoginPropType> = ({ isModalOpen }) => {
 //     console.error('Error:', error);
 //   });
 
+//   fetch('https://acit.by/players',
+//   {credentials: "include"
+// })
+//   .then((response) => response)
+//   .then((data2) => {
+//     console.log('Success:', data2);
+//   })
+//   .catch((error) => {
+//     console.error('Error:', error);
+//   });
+
+//   fetch('https://acit.by/manager_players',
+//   {credentials: "include"
+// })
+//   .then((response) => response)
+//   .then((data2) => {
+//     console.log('Success:', data2);
+//   })
+//   .catch((error) => {
+//     console.error('Error:', error);
+//   });
+
     // https://cors-anywhere.herokuapp.com/
 
       axios.post("https://acit.by/api/v1/auth_email", data, {withCredentials: true} )
@@ -76,12 +98,13 @@ const LoginForm: React.FC<LoginPropType> = ({ isModalOpen }) => {
           console.log(error);
         })
 
-
-    navigate("/app/dashboard");
+    navigate("/app");
   };
 
   return (
+    <div className="login-page" >
     <Modal
+    maskStyle ={{backgroundColor: "#fff"}}
       title="Title"
       open={open}
       onOk={handleOk}
@@ -141,6 +164,7 @@ const LoginForm: React.FC<LoginPropType> = ({ isModalOpen }) => {
         </Form>
       </div>
     </Modal>
+    </div>
   );
 };
 

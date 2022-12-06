@@ -19,6 +19,7 @@ import {
   Menu,
   Avatar,
   Button,
+  Spin,
 } from "antd";
 import {
   Navigate,
@@ -30,14 +31,21 @@ import {
 } from "react-router-dom";
 
 import axios from "axios";
+import { useDispatch } from "react-redux";
+import { ThunkDispatch } from "redux-thunk";
+import { AnyAction } from "redux";
 import Groups from "./components/Groups";
 import Massmail from "./components/Mail";
-import isUserLoggedIn from "./helpers/isUserLoggedIn";
 import Players from "./components/Players/Players";
 import ManagerPlayers from "./components/ManagerPlayers/ManagerPlayers";
 import LoginForm from "./components/LoginForm/LoginForm";
 import Dashboard from "./components/Dashboard";
 import Connections from "./components/Connections/Connections";
+import { fetchEntities } from "./redux/action-creators/entities";
+import { AppStateType } from "./redux/store";
+import isLoggedIn from "./helpers/isLoggedIn";
+import { useTypedSelector } from "./hooks/useTypedSelector";
+import { EntitiesActionTypes } from "./redux/types/entities";
 
 const { Header, Content, Footer, Sider } = Layout;
 
@@ -104,12 +112,17 @@ const items: MenuItem[] = [
   getItem("Settings", "12", <SettingOutlined />),
 ];
 
+
 const App: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
   const [openLogin, setOpenLogin] = useState(false);
+  const { managers, loading, error} = useTypedSelector(state => state.uniqueTypes)
+
   const [entitiesUsers, setEntities] = useState([]);
+
+  const dispatch: ThunkDispatch<AppStateType, never, AnyAction>= useDispatch()
 
   const handleLogout: React.MouseEventHandler<HTMLButtonElement> = () => {
     localStorage.removeItem("acrm-vip-user");
@@ -124,11 +137,27 @@ const App: React.FC = () => {
   };
 
   React.useEffect(() => {
-    axios.get("https://acit.by/api/v1/entities_types/get", { withCredentials: true }).then((data) => {
-      setEntities(data.data.users);
-      console.log(data.data.users);
-    });
-  }, []);
+    if(!isLoggedIn()) {
+      navigate("/app/login")
+      console.log('FFFFFFFFFFFFFFFFF')
+    }
+  },[])
+
+  React.useEffect(() => {
+    if (isLoggedIn()) {
+      dispatch(fetchEntities())
+    }
+    
+  }, [isLoggedIn()]);
+
+  if(loading) {
+    return <div style={{height: "100vh", width: "100vw", display: "flex", alignItems: "center", justifyContent: "center"}} ><Spin size="large" /></div> 
+  }
+  // if(error) {
+  //   return <h1>{error} <Button onClick={() => navigate(0)  } >Reload</Button> </h1>
+
+  // }
+
 
   return (
     <Layout style={{ minHeight: "100vh" }}>
@@ -163,7 +192,7 @@ const App: React.FC = () => {
               </NavLink>
             </Col>
             <Col span={9} style={{ textAlign: "end" }}>
-              {isUserLoggedIn() ? (
+              {isLoggedIn() ? (
                 <>
                   <Avatar
                     style={{
@@ -199,11 +228,11 @@ const App: React.FC = () => {
             <Route path="/" element={<Navigate to="/app" />} />
             <Route
               path="/app/dashboard/:id"
-              element={<Dashboard users={entitiesUsers} />}
+              element={<Dashboard users={managers} />}
             />
                         <Route
               path="/app/dashboard"
-              element={<Dashboard users={entitiesUsers} />}
+              element={<Dashboard users={managers} />}
             />
             <Route
               path="/app/login"
@@ -211,7 +240,7 @@ const App: React.FC = () => {
             />
             <Route
               path="/app/players"
-              element={<Players users={entitiesUsers} />}
+              element={<Players users={managers} />}
             />
             <Route path="/app/players-manager" element={<ManagerPlayers />} />
             <Route path="/app/groups" element={<Groups />} />

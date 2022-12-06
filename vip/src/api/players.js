@@ -1,6 +1,6 @@
-import axios from '../configs/axiosConfigDefault';
+import {instance} from '../configs/axiosConfigDefault';
 
 export default {
-    getAllPlayers: () => axios.get("/players"),
-    getManagers: () => axios.get("/entities-types/get")
+    getPlayers: () => instance.get('players'),
+    getHosted: () => instance.get('users')
 };

@@ -4,9 +4,14 @@
 import { combineReducers } from "redux";
 import { store } from "../store";
 import { userReducer } from "./userReducer";
+import { uniqueTypesReducer } from "./uniqueTypesReducer";
+import { playersReducer } from "./playersReducer";
 
 export const rootReducer = combineReducers({
   userReducer,
+  uniqueTypes:uniqueTypesReducer,
+  players: playersReducer,
+
 });
 
 // export type RootState = ReturnType<typeof rootReducer>;
