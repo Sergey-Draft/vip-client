@@ -16,7 +16,6 @@ const ModalClickHouse = () => {
 
   return (
     <Modal
-      // title="Connect to a database"
       open={isModalOpen}
       onOk={handleOk}
       onCancel={handleCancel}

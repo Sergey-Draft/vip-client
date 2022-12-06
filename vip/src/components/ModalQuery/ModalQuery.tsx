@@ -31,10 +31,15 @@ const optionsFunction = [
 ];
 
 const ModalClickHouse = () => {
-  const [isModalOpen, setIsModalOpen] = useState(true);
-  const [inputValue, setInputValue] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
+  const [inputValue, setInputValue] = useState<string>("");
   const [selectName, setSelectName] = useState<string>("");
   const [selectFunction, setSelectFunction] = useState<string>("");
+
+  const [toggle, setToggle] = useState<boolean>(false);
+  const handleToggle = () => {
+    setToggle(!toggle);
+  };
 
   const { TextArea } = Input;
 
@@ -79,6 +84,7 @@ const ModalClickHouse = () => {
       width={800}
       footer={[
         <div
+          key="1"
           style={{
             display: "flex",
             justifyContent: "space-between",
