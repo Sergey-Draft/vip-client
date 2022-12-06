@@ -1,0 +1,30 @@
+export interface ConnectionsState {
+  connections: any[];
+  loading: boolean;
+  error: null | string;
+}
+
+export enum ConnectionsActionTypes {
+  FETCH_CONNECTIONS = "FETCH_CONNECTIONS",
+  FETCH_CONNECTIONS_SUCCESS = "FETCH_CONNECTIONS_SUCCESS",
+  FETCH_CONNECTIONS_ERROR = "FETCH_CONNECTIONS_ERROR",
+}
+
+interface FetchConnectionsAction {
+  type: ConnectionsActionTypes.FETCH_CONNECTIONS;
+}
+
+interface FetchConnectionsSuccessAction {
+  type: ConnectionsActionTypes.FETCH_CONNECTIONS_SUCCESS;
+  payload: any[];
+}
+
+interface FetchConnectionsErrorAction {
+  type: ConnectionsActionTypes.FETCH_CONNECTIONS_ERROR;
+  payload: string;
+}
+
+export type ConnectionsAction =
+  | FetchConnectionsAction
+  | FetchConnectionsSuccessAction
+  | FetchConnectionsErrorAction;

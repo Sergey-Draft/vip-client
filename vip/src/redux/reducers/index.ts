@@ -6,12 +6,13 @@ import { store } from "../store";
 import { userReducer } from "./userReducer";
 import { uniqueTypesReducer } from "./uniqueTypesReducer";
 import { playersReducer } from "./playersReducer";
+import { connectionsReducer } from "./connectionsReducer";
 
 export const rootReducer = combineReducers({
   userReducer,
-  uniqueTypes:uniqueTypesReducer,
+  uniqueTypes: uniqueTypesReducer,
   players: playersReducer,
-
+  connectionsReducer,
 });
 
 // export type RootState = ReturnType<typeof rootReducer>;
