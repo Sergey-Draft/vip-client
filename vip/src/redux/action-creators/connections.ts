@@ -25,3 +25,15 @@ export const fetchConnections =
       });
     }
   };
+
+export const sendConnections =
+  () => async (dispatch: Dispatch<ConnectionsAction>) => {
+    try {
+      dispatch({ type: ConnectionsActionTypes.SEND_CONNECTIONS });
+    } catch (e) {
+      dispatch({
+        type: ConnectionsActionTypes.FETCH_CONNECTIONS_ERROR,
+        payload: "Error loading connections",
+      });
+    }
+  };

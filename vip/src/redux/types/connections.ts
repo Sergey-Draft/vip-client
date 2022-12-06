@@ -8,6 +8,7 @@ export enum ConnectionsActionTypes {
   FETCH_CONNECTIONS = "FETCH_CONNECTIONS",
   FETCH_CONNECTIONS_SUCCESS = "FETCH_CONNECTIONS_SUCCESS",
   FETCH_CONNECTIONS_ERROR = "FETCH_CONNECTIONS_ERROR",
+  SEND_CONNECTIONS = "SEND_CONNECTIONS",
 }
 
 interface FetchConnectionsAction {
@@ -24,7 +25,12 @@ interface FetchConnectionsErrorAction {
   payload: string;
 }
 
+interface SendConnectionsAction {
+  type: ConnectionsActionTypes.SEND_CONNECTIONS;
+}
+
 export type ConnectionsAction =
   | FetchConnectionsAction
   | FetchConnectionsSuccessAction
-  | FetchConnectionsErrorAction;
+  | FetchConnectionsErrorAction
+  | SendConnectionsAction;

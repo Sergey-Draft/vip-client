@@ -24,6 +24,8 @@ export const connectionsReducer = (
       return { loading: false, error: null, connections: action.payload };
     case ConnectionsActionTypes.FETCH_CONNECTIONS_ERROR:
       return { loading: true, error: action.payload, connections: [] };
+    case ConnectionsActionTypes.SEND_CONNECTIONS:
+      return { loading: true, error: null, connections: [] };
     default:
       return state;
   }
