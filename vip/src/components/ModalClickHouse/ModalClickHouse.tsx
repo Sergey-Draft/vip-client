@@ -11,28 +11,25 @@ import { sendConnections } from "../../redux/action-creators/connections";
 
 const ModalClickHouse = () => {
   const [isModalOpen, setIsModalOpen] = useState(true);
+  const [formData, setFormData] = useState<null | Record<string, unknown>>(
+    null
+  );
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const handleOk = () => {
     setIsModalOpen(false);
-    const result = {
-      save_connection: {
-        connector: "clickhouse",
-        connection_name: "bla bla",
-        host: "31.25.33",
-        port: "8123",
-        database: "players_bla",
-        user: "ludmila_ll",
-        password: "lkjh23k4hk23jbgei7236-234rn-lk32",
-      },
-    };
-    dispatch(sendConnections(result));
-    console.log("SEND TO SERVER", result);
+
+    dispatch(sendConnections(formData));
+    console.log("SEND TO SERVER", formData);
   };
 
   const handleCancel = () => {
     setIsModalOpen(false);
+  };
+
+  const dataConnection = (data) => {
+    setFormData(data);
   };
 
   return (
@@ -55,7 +52,7 @@ const ModalClickHouse = () => {
 
       <div>
         <Title level={5}>Clickhouse connection settings</Title>
-        <FormClickHouse />
+        <FormClickHouse dataConnection={dataConnection} />
       </div>
     </Modal>
   );

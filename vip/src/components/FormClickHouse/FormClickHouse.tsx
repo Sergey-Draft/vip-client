@@ -1,11 +1,19 @@
+/* eslint-disable react/prop-types */
 /* eslint-disable no-alert */
-import React from "react";
+import React, { useState } from "react";
 import { Button, Form, Input } from "antd";
 
-const FormClickHouse = () => {
+const FormClickHouse = ({ dataConnection }) => {
   const onFinish = (values: any) => {
-    console.log("Success:", values);
+    const result = {
+      save_connection: {
+        connector: "clickhouse",
+        ...values,
+      },
+    };
+    console.log("Success:", result);
     alert("Success connection");
+    dataConnection(result);
   };
 
   const onFinishFailed = (errorInfo: any) => {
@@ -25,7 +33,7 @@ const FormClickHouse = () => {
     >
       <Form.Item
         label="Name"
-        name="name"
+        name="connection_name"
         rules={[{ required: true, message: "Please input name of database!" }]}
       >
         <Input />
@@ -57,7 +65,7 @@ const FormClickHouse = () => {
 
       <Form.Item
         label="Username"
-        name="username"
+        name="user"
         rules={[{ required: true, message: "Please input your username!" }]}
       >
         <Input />

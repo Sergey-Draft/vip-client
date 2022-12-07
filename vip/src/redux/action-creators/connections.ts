@@ -27,13 +27,13 @@ export const fetchConnections =
   };
 
 export const sendConnections =
-  (data) => async (dispatch: Dispatch<ConnectionsAction>) => {
+  (formData) => async (dispatch: Dispatch<ConnectionsAction>) => {
     try {
       dispatch({
         type: ConnectionsActionTypes.SEND_CONNECTIONS,
       });
-      const response = await connectionsApi.saveConnections(data);
-      console.log("data", data);
+      const response = await connectionsApi.saveConnections(formData);
+      console.log("formData CREATOR", formData);
       dispatch({
         type: ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS,
         payload: response.data,
