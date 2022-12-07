@@ -41,7 +41,12 @@ const ModalClickHouse = () => {
         <Button key="back" onClick={handleCancel}>
           Cancel
         </Button>,
-        <Button key="submit" type="primary" onClick={handleOk}>
+        <Button
+          key="submit"
+          type="primary"
+          onClick={handleOk}
+          disabled={!formData}
+        >
           Save
         </Button>,
       ]}
