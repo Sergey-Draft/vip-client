@@ -11,6 +11,7 @@ import bigquery from "../../assets/icons/bigquery.svg";
 import ModalClickHouse from "../ModalClickHouse/ModalClickHouse";
 import ButtonIcon from "../Button/Button";
 import ModalQuery from "../ModalQuery/ModalQuery";
+import { useTypedSelector } from "../../hooks/useTypedSelector";
 
 interface ListConnectionsType {
   id: string;
@@ -59,12 +60,14 @@ const listQueries = [
     connectionName: "Xxx",
     function: "Outliers",
     date: "2022-11-10 12:20",
+    status: "Error",
   },
   {
     id: "2",
     connectionName: "Yyy",
     function: "KPI",
     date: "2022-10-10 12:22",
+    status: "Ok",
   },
 ];
 
@@ -72,6 +75,12 @@ const Connections = () => {
   const [isVisibleDatabase, setIsVisibleDatabase] = useState<boolean>(false);
   const [showModal, setShowModal] = useState(false);
   const [showModalQuery, setShowModalQuery] = useState(false);
+
+  const { connections, error, loading } = useTypedSelector(
+    (state) => state.connectionsReducer
+  );
+
+  console.log("connections", connections);
 
   const columns: ColumnsType<ListConnectionsType> = [
     {
@@ -96,6 +105,10 @@ const Connections = () => {
     {
       title: "Date of the last successful operation",
       dataIndex: "date",
+    },
+    {
+      title: "Status of query",
+      dataIndex: "status",
     },
   ];
 

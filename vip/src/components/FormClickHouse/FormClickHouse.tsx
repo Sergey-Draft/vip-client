@@ -11,7 +11,7 @@ const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
   const onFinish = (values: any) => {
     const result = {
       save_connection: {
-        connector_name: "clickhouse",
+        connector_type: "clickhouse",
         ...values,
       },
     };
