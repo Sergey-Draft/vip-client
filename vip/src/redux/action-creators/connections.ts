@@ -27,9 +27,17 @@ export const fetchConnections =
   };
 
 export const sendConnections =
-  () => async (dispatch: Dispatch<ConnectionsAction>) => {
+  (data) => async (dispatch: Dispatch<ConnectionsAction>) => {
     try {
-      dispatch({ type: ConnectionsActionTypes.SEND_CONNECTIONS });
+      dispatch({
+        type: ConnectionsActionTypes.SEND_CONNECTIONS,
+      });
+      const response = await connectionsApi.saveConnections(data);
+      console.log("data", data);
+      dispatch({
+        type: ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS,
+        payload: response.data,
+      });
     } catch (e) {
       dispatch({
         type: ConnectionsActionTypes.FETCH_CONNECTIONS_ERROR,

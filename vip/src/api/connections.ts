@@ -2,6 +2,6 @@ import { instance } from "../configs/axiosConfigDefault";
 
 export default {
   getConnections: () => instance.get("get_connections"),
-  testConnections: () => instance.post("test_connection"),
-  saveConnections: () => instance.post("save_connection"),
+  testConnections: (data) => instance.post("test_connection", data),
+  saveConnections: (data) => instance.post("save_connection", data),
 };

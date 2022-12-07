@@ -19,13 +19,23 @@ export const connectionsReducer = (
 ): ConnectionsState => {
   switch (action.type) {
     case ConnectionsActionTypes.FETCH_CONNECTIONS:
-      return { loading: true, error: null, connections: [] };
+      return { ...state, loading: true, error: null, connections: [] };
     case ConnectionsActionTypes.FETCH_CONNECTIONS_SUCCESS:
-      return { loading: false, error: null, connections: action.payload };
+      return {
+        ...state,
+        loading: false,
+        error: null,
+        connections: action.payload,
+      };
     case ConnectionsActionTypes.FETCH_CONNECTIONS_ERROR:
-      return { loading: true, error: action.payload, connections: [] };
+      return {
+        ...state,
+        loading: true,
+        error: action.payload,
+        connections: [],
+      };
     case ConnectionsActionTypes.SEND_CONNECTIONS:
-      return { loading: true, error: null, connections: [] };
+      return { ...state };
     default:
       return state;
   }
