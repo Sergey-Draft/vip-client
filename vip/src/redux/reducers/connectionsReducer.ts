@@ -36,6 +36,11 @@ export const connectionsReducer = (
       };
     case ConnectionsActionTypes.SEND_CONNECTIONS:
       return { ...state };
+    case ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS:
+      return {
+        ...state,
+        connections: action.payload.save_connection,
+      };
     default:
       return state;
   }
