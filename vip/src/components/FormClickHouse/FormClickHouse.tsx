@@ -1,9 +1,13 @@
 /* eslint-disable react/prop-types */
 /* eslint-disable no-alert */
-import React, { useState } from "react";
+import React from "react";
 import { Button, Form, Input } from "antd";
 
-const FormClickHouse = ({ dataConnection }) => {
+interface FormClickHouseType {
+  dataConnection: (data: any) => void;
+}
+
+const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
   const onFinish = (values: any) => {
     const result = {
       save_connection: {

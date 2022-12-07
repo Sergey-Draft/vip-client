@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Dispatch } from "react";
 import axios from "axios";
 import {
@@ -27,7 +28,7 @@ export const fetchConnections =
   };
 
 export const sendConnections =
-  (formData) => async (dispatch: Dispatch<ConnectionsAction>) => {
+  (formData: any) => async (dispatch: Dispatch<ConnectionsAction>) => {
     try {
       dispatch({
         type: ConnectionsActionTypes.SEND_CONNECTIONS,

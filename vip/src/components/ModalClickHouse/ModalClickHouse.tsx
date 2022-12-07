@@ -28,7 +28,7 @@ const ModalClickHouse = () => {
     setIsModalOpen(false);
   };
 
-  const dataConnection = (data) => {
+  const dataConnection = (data: any) => {
     setFormData(data);
   };
 
@@ -42,7 +42,7 @@ const ModalClickHouse = () => {
           Cancel
         </Button>,
         <Button key="submit" type="primary" onClick={handleOk}>
-          Ok
+          Save
         </Button>,
       ]}
     >
