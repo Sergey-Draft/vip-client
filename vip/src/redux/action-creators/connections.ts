@@ -63,8 +63,8 @@ export const testQuery =
       //   formData
       // );
       const response = await connectionsApi.testQuery(dataQuery);
-      console.log("dataQuery CREATOR", dataQuery);
-      console.log("response", response);
+      console.log("dataTESTQuery CREATOR", dataQuery);
+      console.log("response TEST_QUERY", response);
       dispatch({
         type: ConnectionsActionTypes.TEST_QUERY_SUCCESS,
         payload: response.data,
@@ -88,8 +88,8 @@ export const saveQuery =
       //   formData
       // );
       const response = await connectionsApi.saveQuery(dataQuery);
-      console.log("dataQuery CREATOR", dataQuery);
-      console.log("response", response);
+      console.log("dataSAVEQuery CREATOR", dataQuery);
+      console.log("response SAVE_QUERY", response);
       dispatch({
         type: ConnectionsActionTypes.SAVE_QUERY_SUCCESS,
         payload: response.data,
