@@ -4,18 +4,26 @@ import { Button, Checkbox, Form, Input, Modal } from "antd";
 import "./LoginForm.scss";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import loginAPI from "../../api/login";
+import { useDispatch } from "react-redux";
+import { AnyAction } from "redux";
+import { ThunkDispatch } from "redux-thunk";
+import loginAPI from "../../api/loginApi";
+import { setAuthToken } from "../../configs/axiosConfigDefault";
+import { AppStateType } from "../../redux/store";
+import { fetchEntities } from "../../redux/action-creators/entities";
 
-type LoginPropType = {
-  isModalOpen?: boolean;
-};
+// type LoginPropType = {
+//   isModalOpen?: boolean;
+// };
 
-const LoginForm: React.FC<LoginPropType> = () => {
+const LoginForm: React.FC = () => {
   const navigate = useNavigate();
   // modal actions
   const [open, setOpen] = React.useState(true);
   const [confirmLoading, setConfirmLoading] = React.useState(false);
   // const [modalText, setModalText] = React.useState("Content of the modal");
+
+  const dispatch: ThunkDispatch<AppStateType, never, AnyAction>= useDispatch()
 
   const showModal = () => {
     setOpen(true);
@@ -37,6 +45,21 @@ const LoginForm: React.FC<LoginPropType> = () => {
     navigate("/");
   };
 
+
+  function setJwtTokenToStorage(token: any) {
+    localStorage.setItem("jwt", token)
+  }
+
+ function getJwtTokenFromStorage() {
+    return localStorage.getItem("jwt")
+}
+
+const setUserToStorage =() => {
+  
+}
+
+
+
   const onFinish = (values: any) => {
     console.log("Received values of form: ", values);
     localStorage.setItem("acrm-vip-user", JSON.stringify(values.username));
@@ -45,60 +68,34 @@ const LoginForm: React.FC<LoginPropType> = () => {
       JSON.stringify(values.password)
     );
 
-    const data = {
-      email: "ekaterinak@tachyon-analytics.com",
-      password: "123"
-    };
-
-// fetch('https://acit.by/auth_email', {
-//   method: 'POST',
-//   headers: {
-//     'Content-Type': 'application/json',
-//   },
-//   credentials: "include",
-//   body: JSON.stringify(data),
-// })
-//   .then((response) => response)
-//   .then((data2) => {
-//     console.log('Success:', data2);
-//   })
-//   .catch((error) => {
-//     console.error('Error:', error);
-//   });
-
-//   fetch('https://acit.by/players',
-//   {credentials: "include"
-// })
-//   .then((response) => response)
-//   .then((data2) => {
-//     console.log('Success:', data2);
-//   })
-//   .catch((error) => {
-//     console.error('Error:', error);
-//   });
-
-//   fetch('https://acit.by/manager_players',
-//   {credentials: "include"
-// })
-//   .then((response) => response)
-//   .then((data2) => {
-//     console.log('Success:', data2);
-//   })
-//   .catch((error) => {
-//     console.error('Error:', error);
-//   });
+    const loginPayload = new FormData();
+    loginPayload.append("username", "ekaterinak@tachyon-analytics.com")
+    loginPayload.append("password", "123")
+    
+    
+    // {
+    //   username: "ekaterinak@tachyon-analytics.com",
+    //   password: "123"
+    // };
 
     // https://cors-anywhere.herokuapp.com/
 
-      axios.post("https://acit.by/api/v1/auth_email", data, {withCredentials: true} )
-        .then((response) => {
-            console.log(response);
+    loginAPI.AuthMe( loginPayload )
+        .then((response: any) => {
+          console.log(response.data.access_token);
+          // console.log('from storage', JSON.parse(getJwtTokenFromStorage() || ""))
+          // eslint-disable-next-line @typescript-eslint/naming-convention
+          const token  = response.data.access_token;
+          setJwtTokenToStorage(token)
+          // console.log('from storage now', JSON.parse(getJwtTokenFromStorage() || ""))
+          setAuthToken(token)
+          // dispatch(fetchEntities())
+          navigate("/app");
         })
         .catch((error) => {
           console.log(error);
         })
-
-    navigate("/app");
+        
   };
 
   return (

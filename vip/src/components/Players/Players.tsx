@@ -19,6 +19,7 @@ import { fakeData } from "../../api/fakeData";
 import { fetchPlayers } from "../../redux/action-creators/players";
 import { AppStateType } from "../../redux/store";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
+import { playersApi } from "../../api";
 // import type { FilterValue, SorterResult } from "antd/es/table/interface";
 // import React, { useEffect, useState } from "react";
 
@@ -255,15 +256,6 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
         setLoading(false);
       
   }, [loading]);
-
-  React.useEffect(() => {
-    setTimeout(()=> {
-      axios.get('https://acit.by/api/v1/manager_players', {withCredentials: true}).then((data) => {
-        console.log(data.data);
-      });
-    }, 0)
-
-  }, []);
 
   const columns: ColumnsType<DataType> = [
     {
