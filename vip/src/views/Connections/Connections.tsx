@@ -8,9 +8,9 @@ import clickHouse from "../../assets/icons/clickhouse.svg";
 import intercom from "../../assets/icons/intercom.svg";
 import jivosite from "../../assets/icons/jivosite.webp";
 import bigquery from "../../assets/icons/bigquery.svg";
-import ModalClickHouse from "../ModalClickHouse/ModalClickHouse";
-import ButtonIcon from "../Button/Button";
-import ModalQuery from "../ModalQuery/ModalQuery";
+import ModalClickHouse from "../../components/ModalClickHouse/ModalClickHouse";
+import ButtonIcon from "../../components/Button/Button";
+import ModalQuery from "../../components/ModalQuery/ModalQuery";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 
 interface ListConnectionsType {

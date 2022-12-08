@@ -106,7 +106,6 @@ const items: MenuItem[] = [
 
 const App: React.FC = () => {
   // check jwt token and set it to Axios
-  const [jwt, setJwt] = useState("");
   const token = localStorage.getItem("jwt");
   if (token) {
     setAuthToken(token);
@@ -120,29 +119,21 @@ const App: React.FC = () => {
     (state) => state.unique
   );
 
-  const [entitiesUsers, setEntities] = useState([]);
-
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const handleLogout: React.MouseEventHandler<HTMLButtonElement> = () => {
     localStorage.removeItem("acrm-vip-user");
     localStorage.removeItem("acrm-vip-user-password");
     localStorage.removeItem("jwt");
-    navigate("/app/login");
+    navigate("/");
   };
 
   const handleLogin: React.MouseEventHandler<HTMLButtonElement> = () => {
     setOpenLogin(true);
-    console.log("hello");
-    navigate("/app/login");
+    // console.log("hello", location.pathname);
+    navigate(0);
   };
 
-  React.useEffect(() => {
-    if (!isLoggedIn()) {
-      navigate("/app/login");
-      console.log("FFFFFFFFFFFFFFFFF");
-    }
-  }, []);
 
   React.useEffect(() => {
     if (isLoggedIn()) {

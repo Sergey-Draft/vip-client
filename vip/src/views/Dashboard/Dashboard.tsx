@@ -4,9 +4,9 @@ import './Dashboard.scss';
 import { useParams } from "react-router-dom";
 import CountUp from 'react-countup';
 import { DollarOutlined, PushpinOutlined, UserOutlined } from "@ant-design/icons";
-import PersonalChart from "./PersonalChart";
-import Statistics from "./Statistics";
-import { fakeData } from "../api/fakeData";
+import PersonalChart from "../../components/PersonalChart/PersonalChart";
+import Statistics from "../../components/Statistics/Statistics";
+import { fakeData } from "../../api/fakeData";
 
 interface DashboardTypes {
   users: object[]

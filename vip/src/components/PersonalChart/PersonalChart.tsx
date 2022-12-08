@@ -1,8 +1,8 @@
 import { Bar, Column, Line } from "@ant-design/charts";
 import axios from "axios";
 import React from "react";
-import { fakeData } from "../api/fakeData";
-import { data } from "./Groups";
+import { fakeData } from "../../api/fakeData";
+import { data } from "../Groups";
 
 interface PersonalChartTypes {
   users: object[];

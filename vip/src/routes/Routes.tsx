@@ -1,28 +1,30 @@
 import React from 'react'
 import {
-    Navigate,
-    NavLink,
     Route,
     Routes,
-    useLocation,
-    useNavigate,
   } from "react-router-dom";
-import Connections from '../components/Connections/Connections';
-import Dashboard from '../components/Dashboard';
+import Connections from '../views/Connections/Connections';
+import Dashboard from '../views/Dashboard/Dashboard';
 import Groups from '../components/Groups';
-import LoginForm from '../components/LoginForm/LoginForm';
+import LoginForm from '../views/LoginForm/LoginForm';
 import Massmail from '../components/Mail';
-import ManagerPlayers from '../components/ManagerPlayers/ManagerPlayers';
-import Players from '../components/Players/Players';
+import ManagerPlayers from '../views/ManagerPlayers/ManagerPlayers';
+import Players from '../views/Players/Players';
+import ProtectedRoutes from './ProtectedRoutes';
 
 
 interface AppRoutesType {
-    managers: any[]
+    managers: any;
 }
 
 const AppRoutes: React.FC<AppRoutesType> = ( {managers}) =>  (
         <Routes >
-        <Route path="/" element={<Navigate to="/app" />} />
+        <Route path="/" element={<LoginForm />} />
+        <Route element={<ProtectedRoutes />}>
+        <Route
+          path="/app"
+          element={<Dashboard users={managers} />}
+        />
         <Route
           path="/app/dashboard/:id"
           element={<Dashboard users={managers} />}
@@ -32,10 +34,6 @@ const AppRoutes: React.FC<AppRoutesType> = ( {managers}) =>  (
           element={<Dashboard users={managers} />}
         />
         <Route
-          path="/app/login"
-          element={<LoginForm />}
-        />
-        <Route
           path="/app/players"
           element={<Players users={managers} />}
         />
@@ -43,6 +41,7 @@ const AppRoutes: React.FC<AppRoutesType> = ( {managers}) =>  (
         <Route path="/app/groups" element={<Groups />} />
         <Route path="/app/statistics" element={<Massmail />} />
         <Route path="/app/connections" element={<Connections />} />
+        </Route>
         </Routes>
     )
 

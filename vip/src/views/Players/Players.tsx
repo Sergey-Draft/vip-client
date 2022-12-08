@@ -4,7 +4,6 @@ import "./Players.scss";
 import { Button, Select, Space, Spin, Table, Tag } from "antd";
 import type { ColumnsType, TableProps, ColumnType } from "antd/es/table";
 import type { InputRef } from "antd";
-import axios from "axios";
 import Input from "antd/es/input/Input";
 import { EditOutlined, SearchOutlined, SendOutlined } from "@ant-design/icons";
 import Modal from "antd/es/modal/Modal";
@@ -380,14 +379,14 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
           manager_id: data.manager
         })
       )
-      axios.post('https://acit.by/api/v1/set_manager', {
+      playersApi.setManagers({
         assignment: [...send]
-      }, { withCredentials: true })
+      })
     } else {
-      axios.post('https://acit.by/api/v1/set_manager',  {
+      playersApi.setManagers({
         assignment: [{"player_id": data.id,
         "manager_id": data.manager}]
-      }, { withCredentials: true })
+      })
     }
 
 
