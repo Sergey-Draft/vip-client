@@ -10,10 +10,8 @@ interface FormClickHouseType {
 const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
   const onFinish = (values: any) => {
     const result = {
-      save_connection: {
-        connector_type: "clickhouse",
-        ...values,
-      },
+      connector_type: "clickhouse",
+      ...values,
     };
     console.log("Success:", result);
     alert("Success connection");

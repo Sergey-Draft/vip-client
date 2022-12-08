@@ -1,9 +1,12 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Title from "antd/es/typography/Title";
 import { Button, Table, Tag } from "antd";
 import { ColumnsType } from "antd/es/table";
 
 import "./Connections.scss";
+import { ThunkDispatch } from "redux-thunk";
+import { AnyAction } from "redux";
+import { useDispatch } from "react-redux";
 import clickHouse from "../../assets/icons/clickhouse.svg";
 import intercom from "../../assets/icons/intercom.svg";
 import jivosite from "../../assets/icons/jivosite.webp";
@@ -12,6 +15,8 @@ import ModalClickHouse from "../ModalClickHouse/ModalClickHouse";
 import ButtonIcon from "../Button/Button";
 import ModalQuery from "../ModalQuery/ModalQuery";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
+import { AppStateType } from "../../redux/store";
+import { fetchConnections } from "../../redux/action-creators/connections";
 
 interface ListConnectionsType {
   id: string;
@@ -82,6 +87,12 @@ const Connections = () => {
   );
 
   console.log("connections", connections);
+
+  const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchConnections);
+  }, []);
 
   const columns: ColumnsType<ListConnectionsType> = [
     {
