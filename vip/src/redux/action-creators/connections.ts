@@ -33,11 +33,11 @@ export const sendConnections =
       dispatch({
         type: ConnectionsActionTypes.SEND_CONNECTIONS,
       });
-      const response = await axios.post(
-        "https://jsonplaceholder.typicode.com/posts",
-        formData
-      );
-      // const response = await connectionsApi.saveConnections(formData);
+      // const response = await axios.post(
+      //   "https://jsonplaceholder.typicode.com/posts",
+      //   formData
+      // );
+      const response = await connectionsApi.saveConnections(formData);
       console.log("formData CREATOR", formData);
       console.log("response", response);
       dispatch({
