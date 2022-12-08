@@ -5,7 +5,7 @@ import {
   ConnectionsAction,
   ConnectionsActionTypes,
 } from "../types/connections";
-import getConnections from "../../api/connections";
+import getConnections from "../../api/connectionsApi";
 import { connectionsApi } from "../../api";
 
 /* eslint-disable import/prefer-default-export */

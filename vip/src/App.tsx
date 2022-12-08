@@ -20,14 +20,9 @@ import {
   Avatar,
   Button,
   Spin,
-  ConfigProvider,
-   theme 
+  theme,
 } from "antd";
-import {
-  NavLink,
-  useLocation,
-  useNavigate,
-} from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 
 import { useDispatch } from "react-redux";
 import { ThunkDispatch } from "redux-thunk";
@@ -61,7 +56,11 @@ function getItem(
 }
 
 const items: MenuItem[] = [
-  getItem(<NavLink to="app/dashboard">Dashboard</NavLink>, "1", <HomeOutlined />),
+  getItem(
+    <NavLink to="app/dashboard">Dashboard</NavLink>,
+    "1",
+    <HomeOutlined />
+  ),
   // getItem(<NavLink to="/app/players">Players</NavLink>, "2", <TeamOutlined />),
   getItem("Players", "sub1", <TeamOutlined />, [
     getItem(
@@ -105,26 +104,25 @@ const items: MenuItem[] = [
   getItem("Settings", "12", <SettingOutlined />),
 ];
 
-
 const App: React.FC = () => {
-
-
-  // check jwt token and set it to Axios 
-  const [jwt, setJwt] =useState('')
- const token = localStorage.getItem("jwt");
- if (token) {
-     setAuthToken(token);
- }
+  // check jwt token and set it to Axios
+  const [jwt, setJwt] = useState("");
+  const token = localStorage.getItem("jwt");
+  if (token) {
+    setAuthToken(token);
+  }
 
   const navigate = useNavigate();
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
   const [openLogin, setOpenLogin] = useState(false);
-  const { managers, loading, error} = useTypedSelector(state => state.uniqueTypes)
+  const { managers, loading, error } = useTypedSelector(
+    (state) => state.unique
+  );
 
   const [entitiesUsers, setEntities] = useState([]);
 
-  const dispatch: ThunkDispatch<AppStateType, never, AnyAction>= useDispatch()
+  const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const handleLogout: React.MouseEventHandler<HTMLButtonElement> = () => {
     localStorage.removeItem("acrm-vip-user");
@@ -140,33 +138,39 @@ const App: React.FC = () => {
   };
 
   React.useEffect(() => {
-    if(!isLoggedIn()) {
-      navigate("/app/login")
-      console.log('FFFFFFFFFFFFFFFFF')
+    if (!isLoggedIn()) {
+      navigate("/app/login");
+      console.log("FFFFFFFFFFFFFFFFF");
     }
-  },[])
+  }, []);
 
   React.useEffect(() => {
-      if (isLoggedIn()) {
-        dispatch(fetchEntities())
-      }
+    if (isLoggedIn()) {
+      dispatch(fetchEntities());
+    }
   }, [isLoggedIn()]);
 
-  if(loading) {
-    return <div style={{height: "100vh", width: "100vw", display: "flex", alignItems: "center", justifyContent: "center"}} ><Spin size="large" /></div> 
+  if (loading) {
+    return (
+      <div
+        style={{
+          height: "100vh",
+          width: "100vw",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Spin size="large" />
+      </div>
+    );
   }
   // if(error) {
   //   return <h1>{error} <Button onClick={() => navigate(0)  } >Reload</Button> </h1>
 
   // }
 
-
   return (
-    <ConfigProvider
-    theme={{
-      algorithm: theme.darkAlgorithm,
-    }}
-  >
     <Layout style={{ minHeight: "100vh" }}>
       <Sider
         collapsible
@@ -231,14 +235,13 @@ const App: React.FC = () => {
             <Breadcrumb.Item>Home</Breadcrumb.Item>
             <Breadcrumb.Item>{location.pathname.slice(5)}</Breadcrumb.Item>
           </Breadcrumb>
-          <AppRoutes managers= {managers} />
+          <AppRoutes managers={managers} />
         </Content>
         <Footer style={{ textAlign: "center" }}>
           VIP project <Button type="link">Primary Button</Button>{" "}
         </Footer>
       </Layout>
     </Layout>
-    </ConfigProvider>
   );
 };
 

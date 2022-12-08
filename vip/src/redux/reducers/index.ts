@@ -9,10 +9,10 @@ import { playersReducer } from "./playersReducer";
 import { connectionsReducer } from "./connectionsReducer";
 
 export const rootReducer = combineReducers({
-  userReducer,
-  uniqueTypes: uniqueTypesReducer,
+  user: userReducer,
+  unique: uniqueTypesReducer,
   players: playersReducer,
-  connectionsReducer,
+  connections: connectionsReducer,
 });
 
 // export type RootState = ReturnType<typeof rootReducer>;

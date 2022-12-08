@@ -70,9 +70,7 @@ const ManagerPlayers: React.FC = () => {
 
   const { Title } = Typography;
 
-  const { users, error, loading } = useTypedSelector(
-    (state) => state.userReducer
-  );
+  const { users, error, loading } = useTypedSelector((state) => state.user);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 

@@ -78,7 +78,7 @@ const Connections = () => {
   const [showModalQuery, setShowModalQuery] = useState(false);
 
   const { connections, error, loading } = useTypedSelector(
-    (state) => state.connectionsReducer
+    (state) => state.connections
   );
 
   console.log("connections", connections);
