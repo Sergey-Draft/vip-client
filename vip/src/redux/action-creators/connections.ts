@@ -46,8 +46,58 @@ export const sendConnections =
       });
     } catch (e) {
       dispatch({
-        type: ConnectionsActionTypes.FETCH_CONNECTIONS_ERROR,
-        payload: "Error loading connections",
+        type: ConnectionsActionTypes.SEND_CONNECTIONS_ERROR,
+        payload: "Error in saving connections",
+      });
+    }
+  };
+
+export const testQuery =
+  (dataQuery: any) => async (dispatch: Dispatch<ConnectionsAction>) => {
+    try {
+      dispatch({
+        type: ConnectionsActionTypes.TEST_QUERY,
+      });
+      // const response = await axios.post(
+      //   "https://jsonplaceholder.typicode.com/posts",
+      //   formData
+      // );
+      const response = await connectionsApi.testQuery(dataQuery);
+      console.log("dataQuery CREATOR", dataQuery);
+      console.log("response", response);
+      dispatch({
+        type: ConnectionsActionTypes.TEST_QUERY_SUCCESS,
+        payload: response.data,
+      });
+    } catch (e) {
+      dispatch({
+        type: ConnectionsActionTypes.TEST_QUERY_ERROR,
+        payload: "Error in test query",
+      });
+    }
+  };
+
+export const saveQuery =
+  (dataQuery: any) => async (dispatch: Dispatch<ConnectionsAction>) => {
+    try {
+      dispatch({
+        type: ConnectionsActionTypes.SAVE_QUERY,
+      });
+      // const response = await axios.post(
+      //   "https://jsonplaceholder.typicode.com/posts",
+      //   formData
+      // );
+      const response = await connectionsApi.saveQuery(dataQuery);
+      console.log("dataQuery CREATOR", dataQuery);
+      console.log("response", response);
+      dispatch({
+        type: ConnectionsActionTypes.SAVE_QUERY_SUCCESS,
+        payload: response.data,
+      });
+    } catch (e) {
+      dispatch({
+        type: ConnectionsActionTypes.SAVE_QUERY_ERROR,
+        payload: "Error in saving query",
       });
     }
   };

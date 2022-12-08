@@ -10,6 +10,13 @@ export enum ConnectionsActionTypes {
   FETCH_CONNECTIONS_ERROR = "FETCH_CONNECTIONS_ERROR",
   SEND_CONNECTIONS = "SEND_CONNECTIONS",
   SEND_CONNECTIONS_SUCCESS = "SEND_CONNECTIONS_SUCCESS",
+  SEND_CONNECTIONS_ERROR = "SEND_CONNECTIONS_ERROR",
+  TEST_QUERY = "TEST_QUERY",
+  TEST_QUERY_SUCCESS = "TEST_QUERY_SUCCESS",
+  TEST_QUERY_ERROR = "TEST_QUERY_ERROR",
+  SAVE_QUERY = "SAVE_QUERY",
+  SAVE_QUERY_SUCCESS = "SAVE_QUERY_SUCCESS",
+  SAVE_QUERY_ERROR = "SAVE_QUERY_ERROR",
 }
 
 interface FetchConnectionsAction {
@@ -36,9 +43,51 @@ interface SendConnectionsSuccessAction {
   payload: any;
 }
 
+interface SendConnectionsErrorAction {
+  type: ConnectionsActionTypes.SEND_CONNECTIONS_ERROR;
+  payload: string;
+}
+
+interface SaveQueryAction {
+  type: ConnectionsActionTypes.SAVE_QUERY;
+  //   payload: any;
+}
+
+interface SaveQuerySuccessAction {
+  type: ConnectionsActionTypes.SAVE_QUERY_SUCCESS;
+  payload: any;
+}
+
+interface SaveQueryErrorAction {
+  type: ConnectionsActionTypes.SAVE_QUERY_ERROR;
+  payload: string;
+}
+
+interface TestQueryAction {
+  type: ConnectionsActionTypes.TEST_QUERY;
+  //   payload: any;
+}
+
+interface TestQuerySuccessAction {
+  type: ConnectionsActionTypes.TEST_QUERY_SUCCESS;
+  payload: any;
+}
+
+interface TestQueryErrorAction {
+  type: ConnectionsActionTypes.TEST_QUERY_ERROR;
+  payload: string;
+}
+
 export type ConnectionsAction =
   | FetchConnectionsAction
   | FetchConnectionsSuccessAction
   | FetchConnectionsErrorAction
   | SendConnectionsAction
-  | SendConnectionsSuccessAction;
+  | SendConnectionsSuccessAction
+  | SendConnectionsErrorAction
+  | SaveQueryAction
+  | SaveQuerySuccessAction
+  | SaveQueryErrorAction
+  | TestQueryAction
+  | TestQuerySuccessAction
+  | TestQueryErrorAction;
