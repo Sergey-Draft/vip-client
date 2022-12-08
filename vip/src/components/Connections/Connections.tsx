@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Title from "antd/es/typography/Title";
-import { Button, Table } from "antd";
+import { Button, Table, Tag } from "antd";
 import { ColumnsType } from "antd/es/table";
 
 import "./Connections.scss";
@@ -25,6 +25,7 @@ interface ListQueriesType {
   connectionName: string;
   function: string;
   date: string;
+  valid: boolean;
 }
 
 const listConnections = [
@@ -60,14 +61,14 @@ const listQueries = [
     connectionName: "Xxx",
     function: "Outliers",
     date: "2022-11-10 12:20",
-    status: "Error",
+    valid: true,
   },
   {
     id: "2",
     connectionName: "Yyy",
     function: "KPI",
     date: "2022-10-10 12:22",
-    status: "Ok",
+    valid: false,
   },
 ];
 
@@ -108,7 +109,22 @@ const Connections = () => {
     },
     {
       title: "Status of query",
-      dataIndex: "status",
+      dataIndex: "valid",
+      render: (record) => {
+        const color = record ? "green" : "red";
+        if (record) {
+          return (
+            <Tag color={color} key={color}>
+              Ok
+            </Tag>
+          );
+        }
+        return (
+          <Tag color={color} key={color}>
+            Error
+          </Tag>
+        );
+      },
     },
   ];
 
