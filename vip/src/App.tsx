@@ -20,32 +20,25 @@ import {
   Avatar,
   Button,
   Spin,
+  ConfigProvider,
+   theme 
 } from "antd";
 import {
-  Navigate,
   NavLink,
-  Route,
-  Routes,
   useLocation,
   useNavigate,
 } from "react-router-dom";
 
-import axios from "axios";
 import { useDispatch } from "react-redux";
 import { ThunkDispatch } from "redux-thunk";
 import { AnyAction } from "redux";
-import Groups from "./components/Groups";
-import Massmail from "./components/Mail";
-import Players from "./components/Players/Players";
-import ManagerPlayers from "./components/ManagerPlayers/ManagerPlayers";
-import LoginForm from "./components/LoginForm/LoginForm";
-import Dashboard from "./components/Dashboard";
-import Connections from "./components/Connections/Connections";
 import { fetchEntities } from "./redux/action-creators/entities";
 import { AppStateType } from "./redux/store";
 import isLoggedIn from "./helpers/isLoggedIn";
 import { useTypedSelector } from "./hooks/useTypedSelector";
 import { EntitiesActionTypes } from "./redux/types/entities";
+import AppRoutes from "./routes/Routes";
+import { setAuthToken } from "./configs/axiosConfigDefault";
 
 const { Header, Content, Footer, Sider } = Layout;
 
@@ -114,6 +107,15 @@ const items: MenuItem[] = [
 
 
 const App: React.FC = () => {
+
+
+  // check jwt token and set it to Axios 
+  const [jwt, setJwt] =useState('')
+ const token = localStorage.getItem("jwt");
+ if (token) {
+     setAuthToken(token);
+ }
+
   const navigate = useNavigate();
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
@@ -127,7 +129,8 @@ const App: React.FC = () => {
   const handleLogout: React.MouseEventHandler<HTMLButtonElement> = () => {
     localStorage.removeItem("acrm-vip-user");
     localStorage.removeItem("acrm-vip-user-password");
-    navigate(0);
+    localStorage.removeItem("jwt");
+    navigate("/app/login");
   };
 
   const handleLogin: React.MouseEventHandler<HTMLButtonElement> = () => {
@@ -144,10 +147,9 @@ const App: React.FC = () => {
   },[])
 
   React.useEffect(() => {
-    if (isLoggedIn()) {
-      dispatch(fetchEntities())
-    }
-    
+      if (isLoggedIn()) {
+        dispatch(fetchEntities())
+      }
   }, [isLoggedIn()]);
 
   if(loading) {
@@ -160,6 +162,11 @@ const App: React.FC = () => {
 
 
   return (
+    <ConfigProvider
+    theme={{
+      algorithm: theme.darkAlgorithm,
+    }}
+  >
     <Layout style={{ minHeight: "100vh" }}>
       <Sider
         collapsible
@@ -224,35 +231,14 @@ const App: React.FC = () => {
             <Breadcrumb.Item>Home</Breadcrumb.Item>
             <Breadcrumb.Item>{location.pathname.slice(5)}</Breadcrumb.Item>
           </Breadcrumb>
-          <Routes>
-            <Route path="/" element={<Navigate to="/app" />} />
-            <Route
-              path="/app/dashboard/:id"
-              element={<Dashboard users={managers} />}
-            />
-                        <Route
-              path="/app/dashboard"
-              element={<Dashboard users={managers} />}
-            />
-            <Route
-              path="/app/login"
-              element={<LoginForm isModalOpen={openLogin} />}
-            />
-            <Route
-              path="/app/players"
-              element={<Players users={managers} />}
-            />
-            <Route path="/app/players-manager" element={<ManagerPlayers />} />
-            <Route path="/app/groups" element={<Groups />} />
-            <Route path="/app/statistics" element={<Massmail />} />
-            <Route path="/app/connections" element={<Connections />} />
-          </Routes>
+          <AppRoutes managers= {managers} />
         </Content>
         <Footer style={{ textAlign: "center" }}>
           VIP project <Button type="link">Primary Button</Button>{" "}
         </Footer>
       </Layout>
     </Layout>
+    </ConfigProvider>
   );
 };
 

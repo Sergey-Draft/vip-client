@@ -1,17 +1,20 @@
+/* eslint-disable @typescript-eslint/dot-notation */
+// do not delete rule dot-notation for this file. Axios config not working
+
 import axios from 'axios';
 
+axios.defaults.baseURL = 'https://acit.by/api/v1/';
+// axios.defaults.headers.post["Content-Type"] = "application/x-www-form-urlencoded";
+axios.defaults.withCredentials = true;
 
 
-// axios default config
-// eslint-disable-next-line import/prefer-default-export
-export const instance = axios.create({
-    baseURL: 'https://acit.by/api/v1/',
-    withCredentials: true,
-    headers: {
-        "Content-Type": "application/json"
+export const setAuthToken = (token: any) => {
+    if (token) {
+        axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     }
-})
-
+    else
+        delete axios.defaults.headers.common["Authorization"];
+ }
 
 
 
@@ -23,3 +26,5 @@ axios.interceptors.response.use(
         return Promise.reject(error);
     }
 );
+
+export default axios;
