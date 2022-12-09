@@ -34,12 +34,24 @@ export const connectionsReducer = (
         error: action.payload,
         connections: [],
       };
+
+    case ConnectionsActionTypes.TEST_CONNECTIONS:
+      return { ...state };
+    case ConnectionsActionTypes.TEST_CONNECTIONS_SUCCESS:
+      return {
+        ...state,
+      };
+    case ConnectionsActionTypes.TEST_CONNECTIONS_ERROR:
+      return {
+        ...state,
+        loading: true,
+        error: action.payload,
+      };
     case ConnectionsActionTypes.SEND_CONNECTIONS:
       return { ...state };
     case ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS:
       return {
         ...state,
-        connections: action.payload.save_connection,
       };
     case ConnectionsActionTypes.SEND_CONNECTIONS_ERROR:
       return {

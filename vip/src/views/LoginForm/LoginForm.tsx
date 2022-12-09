@@ -23,7 +23,7 @@ const LoginForm: React.FC = () => {
   const [confirmLoading, setConfirmLoading] = React.useState(false);
   // const [modalText, setModalText] = React.useState("Content of the modal");
 
-  const dispatch: ThunkDispatch<AppStateType, never, AnyAction>= useDispatch()
+  const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const showModal = () => {
     setOpen(true);
@@ -45,20 +45,15 @@ const LoginForm: React.FC = () => {
     navigate("/");
   };
 
-
   function setJwtTokenToStorage(token: any) {
-    localStorage.setItem("jwt", token)
+    localStorage.setItem("jwt", token);
   }
 
- function getJwtTokenFromStorage() {
-    return localStorage.getItem("jwt")
-}
+  function getJwtTokenFromStorage() {
+    return localStorage.getItem("jwt");
+  }
 
-const setUserToStorage =() => {
-  
-}
-
-
+  const setUserToStorage = () => {};
 
   const onFinish = (values: any) => {
     console.log("Received values of form: ", values);
@@ -69,10 +64,9 @@ const setUserToStorage =() => {
     );
 
     const loginPayload = new FormData();
-    loginPayload.append("username", "ekaterinak@tachyon-analytics.com")
-    loginPayload.append("password", "123")
-    
-    
+    loginPayload.append("username", "ekaterinak@tachyon-analytics.com");
+    loginPayload.append("password", "123");
+
     // {
     //   username: "ekaterinak@tachyon-analytics.com",
     //   password: "123"
@@ -80,87 +74,91 @@ const setUserToStorage =() => {
 
     // https://cors-anywhere.herokuapp.com/
 
-    loginAPI.AuthMe( loginPayload )
-        .then((response: any) => {
-          console.log(response.data.access_token);
-          // console.log('from storage', JSON.parse(getJwtTokenFromStorage() || ""))
-          // eslint-disable-next-line @typescript-eslint/naming-convention
-          const token  = response.data.access_token;
-          setJwtTokenToStorage(token)
-          // console.log('from storage now', JSON.parse(getJwtTokenFromStorage() || ""))
-          setAuthToken(token)
-          // dispatch(fetchEntities())
-          navigate("/app");
-        })
-        .catch((error) => {
-          console.log(error);
-        })
-        
+    loginAPI
+      .AuthMe(loginPayload)
+      .then((response: any) => {
+        console.log(response.data.access_token);
+        // console.log('from storage', JSON.parse(getJwtTokenFromStorage() || ""))
+        // eslint-disable-next-line @typescript-eslint/naming-convention
+        const token = response.data.access_token;
+        setJwtTokenToStorage(token);
+        // console.log('from storage now', JSON.parse(getJwtTokenFromStorage() || ""))
+        setAuthToken(token);
+        // dispatch(fetchEntities())
+        navigate("/app");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
 
   return (
-    <div className="login-page" >
-    <Modal
-    maskStyle ={{backgroundColor: "#fff"}}
-      title="Title"
-      open={open}
-      onOk={handleOk}
-      confirmLoading={confirmLoading}
-      onCancel={handleCancel}
-    >
-      <div className="login__form">
-        <Form
-          name="normal_login"
-          className="login-form"
-          initialValues={{
-            remember: true,
-            username: "ekaterinak@tachyon-analytics.com",
-            password: "123",
-          }}
-          onFinish={onFinish}
-        >
-          <Form.Item
-            name="username"
-            rules={[{ required: true, message: "Please input your Username!" }]}
+    <div className="login-page">
+      <Modal
+        maskStyle={{ backgroundColor: "#fff" }}
+        title="Title"
+        open={open}
+        onOk={handleOk}
+        confirmLoading={confirmLoading}
+        onCancel={handleCancel}
+      >
+        <div className="login__form">
+          <Form
+            name="normal_login"
+            className="login-form"
+            initialValues={{
+              remember: true,
+              username: "ekaterinak@tachyon-analytics.com",
+              password: "123",
+            }}
+            onFinish={onFinish}
           >
-            <Input
-              prefix={<UserOutlined className="site-form-item-icon" />}
-              placeholder="Username"
-            />
-          </Form.Item>
-          <Form.Item
-            name="password"
-            rules={[{ required: true, message: "Please input your Password!" }]}
-          >
-            <Input
-              prefix={<LockOutlined className="site-form-item-icon" />}
-              type="password"
-              placeholder="Password"
-            />
-          </Form.Item>
-          <Form.Item>
-            <Form.Item name="remember" valuePropName="checked" noStyle>
-              <Checkbox>Remember me</Checkbox>
+            <Form.Item
+              name="username"
+              rules={[
+                { required: true, message: "Please input your Username!" },
+              ]}
+            >
+              <Input
+                prefix={<UserOutlined className="site-form-item-icon" />}
+                placeholder="Username"
+              />
             </Form.Item>
+            <Form.Item
+              name="password"
+              rules={[
+                { required: true, message: "Please input your Password!" },
+              ]}
+            >
+              <Input
+                prefix={<LockOutlined className="site-form-item-icon" />}
+                type="password"
+                placeholder="Password"
+              />
+            </Form.Item>
+            <Form.Item>
+              <Form.Item name="remember" valuePropName="checked" noStyle>
+                <Checkbox>Remember me</Checkbox>
+              </Form.Item>
 
-            {/* <a className="login-form-forgot" href="">
+              {/* <a className="login-form-forgot" href="">
             Forgot password
           </a> */}
-          </Form.Item>
+            </Form.Item>
 
-          <Form.Item>
-            <Button
-              type="primary"
-              htmlType="submit"
-              className="login-form-button"
-            >
-              Log in
-            </Button>
-            {/* Or <a href="">register now!</a> */}
-          </Form.Item>
-        </Form>
-      </div>
-    </Modal>
+            <Form.Item>
+              <Button
+                type="primary"
+                htmlType="submit"
+                className="login-form-button"
+              >
+                Log in
+              </Button>
+              {/* Or <a href="">register now!</a> */}
+            </Form.Item>
+          </Form>
+        </div>
+      </Modal>
     </div>
   );
 };
