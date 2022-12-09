@@ -39,7 +39,6 @@ export const connectionsReducer = (
     case ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS:
       return {
         ...state,
-        connections: action.payload.save_connection,
       };
     case ConnectionsActionTypes.SEND_CONNECTIONS_ERROR:
       return {

@@ -18,97 +18,132 @@ import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { AppStateType } from "../../redux/store";
 import { fetchConnections } from "../../redux/action-creators/connections";
 
-interface ListConnectionsType {
-  id: string;
-  database: string;
-  name: string;
-  icon: any;
+interface DataType {
+  connections: ListServerConnectionsType[];
+  datasources: ListServerQueriesType[];
 }
 
-interface ListQueriesType {
-  id: string;
-  connectionName: string;
+interface ListServerConnectionsType {
+  connection_id: string;
+  connection_name: string;
+  connector_type: string;
+}
+
+interface ListServerQueriesType {
+  connection_id: string;
+  connection_name: string;
   function: string;
   date: string;
+  function_id: string;
   valid: boolean;
 }
 
-const listConnections = [
-  {
-    id: "1",
-    database: "Clickhouse",
-    name: "Main database",
-    icon: clickHouse,
-  },
-  {
-    id: "2",
-    database: "Bigquery",
-    name: "xxx",
-    icon: bigquery,
-  },
-  {
-    id: "3",
-    database: "Jivosite",
-    name: "yyy",
-    icon: jivosite,
-  },
-  {
-    id: "4",
-    database: "Intercom",
-    name: "zzz",
-    icon: intercom,
-  },
+// interface ListConnectionsType {
+//   id: string;
+//   database: string;
+//   name: string;
+//   icon: any;
+// }
+
+// interface ListQueriesType {
+//   id: string;
+//   connectionName: string;
+//   function: string;
+//   date: string;
+//   valid: boolean;
+// }
+
+const listIcons = [
+  { icon: clickHouse },
+  { icon: bigquery },
+  { icon: jivosite },
+  { icon: intercom },
 ];
 
-const listQueries = [
-  {
-    id: "1",
-    connectionName: "Xxx",
-    function: "Outliers",
-    date: "2022-11-10 12:20",
-    valid: true,
-  },
-  {
-    id: "2",
-    connectionName: "Yyy",
-    function: "KPI",
-    date: "2022-10-10 12:22",
-    valid: false,
-  },
-];
+// const listConnections = [
+//   {
+//     id: "1",
+//     database: "Clickhouse",
+//     name: "Main database",
+//     icon: clickHouse,
+//   },
+//   {
+//     id: "2",
+//     database: "Bigquery",
+//     name: "xxx",
+//     icon: bigquery,
+//   },
+//   {
+//     id: "3",
+//     database: "Jivosite",
+//     name: "yyy",
+//     icon: jivosite,
+//   },
+//   {
+//     id: "4",
+//     database: "Intercom",
+//     name: "zzz",
+//     icon: intercom,
+//   },
+// ];
+
+// const listQueries = [
+//   {
+//     id: "1",
+//     connectionName: "Xxx",
+//     function: "Outliers",
+//     date: "2022-11-10 12:20",
+//     valid: true,
+//   },
+//   {
+//     id: "2",
+//     connectionName: "Yyy",
+//     function: "KPI",
+//     date: "2022-10-10 12:22",
+//     valid: false,
+//   },
+// ];
 
 const Connections = () => {
   const [isVisibleDatabase, setIsVisibleDatabase] = useState<boolean>(false);
   const [showModal, setShowModal] = useState(false);
   const [showModalQuery, setShowModalQuery] = useState(false);
+  const [data, setData] = useState<any>([]);
+
+  const listServerConnections = data.connections;
+  const listServerQueries = data.datasources;
 
   const { connections, error, loading } = useTypedSelector(
     (state) => state.connections
   );
 
-  console.log("connections", connections);
+  console.log("data", connections);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   useEffect(() => {
-    dispatch(fetchConnections);
+    dispatch(fetchConnections());
   }, []);
 
-  const columns: ColumnsType<ListConnectionsType> = [
+  useEffect(() => {
+    setData(connections);
+  }, [connections]);
+
+  const columns: ColumnsType<ListServerConnectionsType> = [
     {
       title: "Name (database)",
-      dataIndex: "name",
+      dataIndex: "connection_name",
     },
     {
       title: "Connector type",
-      dataIndex: "database",
+      dataIndex: "connector_type",
     },
   ];
 
-  const columnsQuery: ColumnsType<ListQueriesType> = [
+  const columnsQuery: ColumnsType<ListServerQueriesType> = [
     {
       title: "Connection name",
-      dataIndex: "connectionName",
+      dataIndex: "connection_name",
     },
     {
       title: "Function",
@@ -156,12 +191,10 @@ const Connections = () => {
       <Title level={4}>List of connections</Title>
       <Table
         columns={columns}
-        dataSource={listConnections}
-        // onChange={onChange}
+        dataSource={listServerConnections}
         scroll={{ y: "70vh" }}
         rowKey="id"
         pagination={false}
-        // bordered
         size="middle"
       />
       {!isVisibleDatabase && (
@@ -203,12 +236,12 @@ const Connections = () => {
                   display: "flex",
                 }}
               >
-                {listConnections.map((item) => (
+                {listIcons.map((item) => (
                   <img
-                    key={item.id}
+                    key={item.icon}
                     src={item.icon}
                     style={{ width: "100%", marginLeft: "20px" }}
-                    alt={item.database}
+                    alt={item.icon}
                   />
                 ))}
               </div>
@@ -220,7 +253,7 @@ const Connections = () => {
       <Title level={4}>Datasources table</Title>
       <Table
         columns={columnsQuery}
-        dataSource={listQueries}
+        dataSource={listServerQueries}
         scroll={{ y: "70vh" }}
         rowKey="id"
         pagination={false}
