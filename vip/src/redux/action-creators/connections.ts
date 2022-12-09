@@ -27,6 +27,26 @@ export const fetchConnections =
     }
   };
 
+export const testConnections =
+  (formData: any) => async (dispatch: Dispatch<ConnectionsAction>) => {
+    try {
+      dispatch({
+        type: ConnectionsActionTypes.TEST_CONNECTIONS,
+      });
+      const response = await connectionsApi.testConnections(formData);
+      console.log("response TEST CONNECTION", response);
+      dispatch({
+        type: ConnectionsActionTypes.TEST_CONNECTIONS_SUCCESS,
+        payload: response.data,
+      });
+    } catch (e) {
+      dispatch({
+        type: ConnectionsActionTypes.TEST_CONNECTIONS_ERROR,
+        payload: "Error in test connection",
+      });
+    }
+  };
+
 export const sendConnections =
   (formData: any) => async (dispatch: Dispatch<ConnectionsAction>) => {
     try {
@@ -38,8 +58,8 @@ export const sendConnections =
       //   formData
       // );
       const response = await connectionsApi.saveConnections(formData);
-      console.log("formData CREATOR", formData);
-      console.log("response", response);
+      console.log("formData SEND CONNECTION", formData);
+      console.log("response SEND CONNECTION", response);
       dispatch({
         type: ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS,
         payload: response.data,
