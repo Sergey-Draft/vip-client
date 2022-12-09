@@ -38,7 +38,7 @@ const App: React.FC = () => {
     }
   }, [isLoggedIn()]);
 
-  if (loading) return <Spinner />;
+  // if (loading) return <Spinner />;
   // if(error) {
   //   return <h1>{error} <Button onClick={() => navigate(0)  } >Reload</Button> </h1>
 

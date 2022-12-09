@@ -95,8 +95,11 @@ const LoginForm: React.FC = () => {
   return (
     <div className="login-page">
       <Modal
-        maskStyle={{ backgroundColor: "#fff" }}
-        title="Title"
+        maskStyle={{ backgroundColor: "#e9eef5" }}
+        width = {400}
+        className = "login-container"
+        // style={{boxShadow: "0px 49px 8px 3px rgba(32, 145, 235, 0.21)", borderRadius: "10px" }}
+        title="Log in to continue"
         open={open}
         onOk={handleOk}
         confirmLoading={confirmLoading}
@@ -105,6 +108,7 @@ const LoginForm: React.FC = () => {
         <div className="login__form">
           <Form
             name="normal_login"
+            layout="vertical"
             className="login-form"
             initialValues={{
               remember: true,
@@ -115,6 +119,7 @@ const LoginForm: React.FC = () => {
           >
             <Form.Item
               name="username"
+              label="name"
               rules={[
                 { required: true, message: "Please input your Username!" },
               ]}
@@ -122,10 +127,12 @@ const LoginForm: React.FC = () => {
               <Input
                 prefix={<UserOutlined className="site-form-item-icon" />}
                 placeholder="Username"
+                size="large"
               />
             </Form.Item>
             <Form.Item
               name="password"
+              label="password:"
               rules={[
                 { required: true, message: "Please input your Password!" },
               ]}
@@ -134,6 +141,7 @@ const LoginForm: React.FC = () => {
                 prefix={<LockOutlined className="site-form-item-icon" />}
                 type="password"
                 placeholder="Password"
+                size="large"
               />
             </Form.Item>
             <Form.Item>
