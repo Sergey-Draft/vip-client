@@ -31,7 +31,10 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
     manager: string;
     ID1111: string;
     id: React.Key;
-    date: string;
+    last_30_days_revenue: number,
+    last_7_days_revenue: number,
+    yesterday_revenue: number,
+    last_purchase_date: string;
     deposit: number;
   }
 
@@ -282,28 +285,44 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
       children: [
         {
           title: "ID",
-          dataIndex: "id",
+          dataIndex: "user_id",
           sorter: (a: any, b: any) => a.id - b.id,
           defaultSortOrder: "descend",
           render: (record) => <NavLink to={`/app/dashboard/${record}`} >{record}</NavLink> ,
           // ...getColumnSearchProps("id"),
         },
         {
-          title: "Deposit date",
-          dataIndex: "date",
-          sorter: (a: any, b: any) =>
-            new Date(a.date).getTime() - new Date(b.date).getTime(),
-          defaultSortOrder: "descend",
-          render: (record) =>
-            moment(record.slice(0, 19)).fromNow(),
-        },
-        {
-          title: "Deposit",
+          title: "last 30 days revenue",
           width: "fit-content",
-          dataIndex: "deposit",
+          dataIndex: "last_30_days_revenue",
           sorter: (a, b) => a.deposit - b.deposit,
           defaultSortOrder: "descend",
           ...getColumnSearchProps("deposit"),
+        },
+        {
+          title: "last 7 days revenue",
+          width: "fit-content",
+          dataIndex: "last_7_days_revenue",
+          sorter: (a, b) => a.deposit - b.deposit,
+          defaultSortOrder: "descend",
+          ...getColumnSearchProps("deposit"),
+        },
+        {
+          title: "yesterday revenue",
+          width: "fit-content",
+          dataIndex: "yesterday_revenue",
+          sorter: (a, b) => a.deposit - b.deposit,
+          defaultSortOrder: "descend",
+          ...getColumnSearchProps("deposit"),
+        },
+        {
+          title: "last purchase date",
+          dataIndex: "last_purchase_date",
+          sorter: (a: any, b: any) =>
+            new Date(a.last_purchase_date).getTime() - new Date(b.last_purchase_date).getTime(),
+          defaultSortOrder: "descend",
+          // render: (record) =>
+          //   moment(record.slice(0, 19)).fromNow(),
         },
         {
           title: "Manager",
