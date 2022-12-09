@@ -56,7 +56,7 @@ const Connections = () => {
     (state) => state.connections
   );
 
-  console.log("data", connections);
+  // console.log("data", connections);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 

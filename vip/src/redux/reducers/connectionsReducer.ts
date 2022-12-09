@@ -41,7 +41,7 @@ export const connectionsReducer = (
     case ConnectionsActionTypes.TEST_CONNECTIONS:
       return {
         ...state,
-
+        loading: true,
         // connections.connections: [... action.payload],
         // connections: state.connections.push(action.payload),
       };
@@ -49,6 +49,7 @@ export const connectionsReducer = (
     case ConnectionsActionTypes.TEST_CONNECTIONS_SUCCESS:
       return {
         ...state,
+        loading: false,
         answer: action.payload,
       };
     case ConnectionsActionTypes.TEST_CONNECTIONS_ERROR:
@@ -58,7 +59,11 @@ export const connectionsReducer = (
         error: action.payload,
       };
     case ConnectionsActionTypes.SEND_CONNECTIONS:
-      return { ...state };
+      return {
+        ...state,
+        connections: state.connections.push(action.payload),
+        answer: state.connections,
+      };
     case ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS:
       return {
         ...state,

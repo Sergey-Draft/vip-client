@@ -39,7 +39,7 @@ interface FetchConnectionsErrorAction {
 
 interface SendConnectionsAction {
   type: ConnectionsActionTypes.SEND_CONNECTIONS;
-  //   payload: any;
+  payload: any;
 }
 
 interface SendConnectionsSuccessAction {

@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable consistent-return */
 /* eslint-disable react/prop-types */
 /* eslint-disable no-alert */
 import React from "react";
@@ -16,10 +18,7 @@ interface FormClickHouseType {
 const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
-  const { connections, answer } = useTypedSelector(
-    (state) => state.connections
-  );
-  console.log("connections FOR ALERT", connections);
+  const { answer } = useTypedSelector((state) => state.connections);
 
   const onFinish = (values: any) => {
     const result = {
@@ -28,7 +27,7 @@ const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
     };
     dataConnection(result);
     dispatch(testConnections(result));
-    console.log("RESULT SEND TO STORE", result);
+    console.log("connections FOR ALERT", answer);
 
     alert(answer);
   };

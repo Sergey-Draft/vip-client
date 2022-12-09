@@ -34,7 +34,6 @@ export const testConnections =
         type: ConnectionsActionTypes.TEST_CONNECTIONS,
       });
       const response = await connectionsApi.testConnections(formData);
-      console.log("response TEST CONNECTION", response);
       dispatch({
         type: ConnectionsActionTypes.TEST_CONNECTIONS_SUCCESS,
         payload: response.data,
@@ -52,6 +51,7 @@ export const sendConnections =
     try {
       dispatch({
         type: ConnectionsActionTypes.SEND_CONNECTIONS,
+        payload: formData,
       });
       // const response = await axios.post(
       //   "https://jsonplaceholder.typicode.com/posts",
