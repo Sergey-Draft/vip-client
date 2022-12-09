@@ -23,6 +23,7 @@ axios.interceptors.response.use(
     (response) => response,
     (error) => {
         console.error(error.response.message || 'Ошибка доступа');
+        
         return Promise.reject(error);
     }
 );
