@@ -1,7 +1,8 @@
 export interface ConnectionsState {
-  connections: any[];
+  connections: any;
   loading: boolean;
   error: null | string;
+  answer?: string;
 }
 
 export enum ConnectionsActionTypes {
@@ -53,7 +54,7 @@ interface SendConnectionsErrorAction {
 
 interface TestConnectionsAction {
   type: ConnectionsActionTypes.TEST_CONNECTIONS;
-  //   payload: any;
+  // payload: any;
 }
 
 interface TestConnectionsSuccessAction {

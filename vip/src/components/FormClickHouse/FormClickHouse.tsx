@@ -2,20 +2,35 @@
 /* eslint-disable no-alert */
 import React from "react";
 import { Button, Form, Input } from "antd";
+import { ThunkDispatch } from "redux-thunk";
+import { AnyAction } from "redux";
+import { useDispatch } from "react-redux";
+import { AppStateType } from "../../redux/store";
+import { testConnections } from "../../redux/action-creators/connections";
+import { useTypedSelector } from "../../hooks/useTypedSelector";
 
 interface FormClickHouseType {
   dataConnection: (data: any) => void;
 }
 
 const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
+  const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
+
+  const { connections, answer } = useTypedSelector(
+    (state) => state.connections
+  );
+  console.log("connections FOR ALERT", connections);
+
   const onFinish = (values: any) => {
     const result = {
       connector_type: "clickhouse",
       ...values,
     };
-    console.log("Success:", result);
-    alert("Success connection");
     dataConnection(result);
+    dispatch(testConnections(result));
+    console.log("RESULT SEND TO STORE", result);
+
+    alert(answer);
   };
 
   const onFinishFailed = (errorInfo: any) => {

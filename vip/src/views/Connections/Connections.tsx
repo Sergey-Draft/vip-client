@@ -22,13 +22,11 @@ interface DataType {
   connections: ListServerConnectionsType[];
   datasources: ListServerQueriesType[];
 }
-
 interface ListServerConnectionsType {
   connection_id: string;
   connection_name: string;
   connector_type: string;
 }
-
 interface ListServerQueriesType {
   connection_id: string;
   connection_name: string;
@@ -38,71 +36,12 @@ interface ListServerQueriesType {
   valid: boolean;
 }
 
-// interface ListConnectionsType {
-//   id: string;
-//   database: string;
-//   name: string;
-//   icon: any;
-// }
-
-// interface ListQueriesType {
-//   id: string;
-//   connectionName: string;
-//   function: string;
-//   date: string;
-//   valid: boolean;
-// }
-
 const listIcons = [
   { icon: clickHouse },
   { icon: bigquery },
   { icon: jivosite },
   { icon: intercom },
 ];
-
-// const listConnections = [
-//   {
-//     id: "1",
-//     database: "Clickhouse",
-//     name: "Main database",
-//     icon: clickHouse,
-//   },
-//   {
-//     id: "2",
-//     database: "Bigquery",
-//     name: "xxx",
-//     icon: bigquery,
-//   },
-//   {
-//     id: "3",
-//     database: "Jivosite",
-//     name: "yyy",
-//     icon: jivosite,
-//   },
-//   {
-//     id: "4",
-//     database: "Intercom",
-//     name: "zzz",
-//     icon: intercom,
-//   },
-// ];
-
-// const listQueries = [
-//   {
-//     id: "1",
-//     connectionName: "Xxx",
-//     function: "Outliers",
-//     date: "2022-11-10 12:20",
-//     valid: true,
-//   },
-//   {
-//     id: "2",
-//     connectionName: "Yyy",
-//     function: "KPI",
-//     date: "2022-10-10 12:22",
-//     valid: false,
-//   },
-// ];
 
 const Connections = () => {
   const [isVisibleDatabase, setIsVisibleDatabase] = useState<boolean>(false);

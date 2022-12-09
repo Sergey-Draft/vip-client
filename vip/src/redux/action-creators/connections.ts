@@ -62,7 +62,8 @@ export const sendConnections =
       console.log("response SEND CONNECTION", response);
       dispatch({
         type: ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS,
-        payload: response.data,
+        // payload: response.data,
+        payload: formData,
       });
     } catch (e) {
       dispatch({

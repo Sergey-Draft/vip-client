@@ -11,12 +11,15 @@ const initialState: ConnectionsState = {
   connections: [],
   loading: false,
   error: null,
+  answer: "",
 };
 
 export const connectionsReducer = (
   state = initialState,
   action: ConnectionsAction
 ): ConnectionsState => {
+  // eslint-disable-next-line no-debugger
+  // debugger;
   switch (action.type) {
     case ConnectionsActionTypes.FETCH_CONNECTIONS:
       return { ...state, loading: true, error: null };
@@ -36,10 +39,17 @@ export const connectionsReducer = (
       };
 
     case ConnectionsActionTypes.TEST_CONNECTIONS:
-      return { ...state };
+      return {
+        ...state,
+
+        // connections.connections: [... action.payload],
+        // connections: state.connections.push(action.payload),
+      };
+      console.log("state TEST_CONNECTIONS", state);
     case ConnectionsActionTypes.TEST_CONNECTIONS_SUCCESS:
       return {
         ...state,
+        answer: action.payload,
       };
     case ConnectionsActionTypes.TEST_CONNECTIONS_ERROR:
       return {
