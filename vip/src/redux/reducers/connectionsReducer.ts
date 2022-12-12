@@ -42,10 +42,7 @@ export const connectionsReducer = (
       return {
         ...state,
         loading: true,
-        // connections.connections: [... action.payload],
-        // connections: state.connections.push(action.payload),
       };
-      console.log("state TEST_CONNECTIONS", state);
     case ConnectionsActionTypes.TEST_CONNECTIONS_SUCCESS:
       return {
         ...state,
@@ -67,6 +64,14 @@ export const connectionsReducer = (
     case ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS:
       return {
         ...state,
+        connections: {
+          connections: state.connections.connections.concat([action.payload]),
+          datasources: state.connections.datasources,
+        },
+
+        // connections: state.connections.push(action.payload),
+        // connections: state.connections.concat([action.payload]),
+        // answer: action.payload,
       };
     case ConnectionsActionTypes.SEND_CONNECTIONS_ERROR:
       return {
