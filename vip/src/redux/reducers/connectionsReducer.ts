@@ -11,7 +11,7 @@ const initialState: ConnectionsState = {
   connections: [],
   loading: false,
   error: null,
-  answer: "",
+  answer: "Something went wrong, try again",
 };
 
 export const connectionsReducer = (
@@ -61,8 +61,8 @@ export const connectionsReducer = (
     case ConnectionsActionTypes.SEND_CONNECTIONS:
       return {
         ...state,
-        connections: state.connections.push(action.payload),
-        answer: state.connections,
+        // connections: state.connections.push(action.payload),
+        // answer: state.connections,
       };
     case ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS:
       return {
