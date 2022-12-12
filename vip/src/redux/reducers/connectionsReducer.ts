@@ -58,8 +58,6 @@ export const connectionsReducer = (
     case ConnectionsActionTypes.SEND_CONNECTIONS:
       return {
         ...state,
-        // connections: state.connections.push(action.payload),
-        // answer: state.connections,
       };
     case ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS:
       return {
@@ -68,10 +66,6 @@ export const connectionsReducer = (
           connections: state.connections.connections.concat([action.payload]),
           datasources: state.connections.datasources,
         },
-
-        // connections: state.connections.push(action.payload),
-        // connections: state.connections.concat([action.payload]),
-        // answer: action.payload,
       };
     case ConnectionsActionTypes.SEND_CONNECTIONS_ERROR:
       return {
