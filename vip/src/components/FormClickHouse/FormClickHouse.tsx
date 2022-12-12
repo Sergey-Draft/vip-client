@@ -21,9 +21,7 @@ const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
-  const { answer, error } = useTypedSelector((state) => state.connections);
-
-  console.log("answer", answer);
+  const { answer } = useTypedSelector((state) => state.connections);
 
   const onFinish = (values: any) => {
     const result = {
