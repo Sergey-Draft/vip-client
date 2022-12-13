@@ -1,20 +1,28 @@
-import React, { useState } from "react";
+/* eslint-disable consistent-return */
+import React, { useState, useEffect } from "react";
 import { Button, Input, Modal } from "antd";
 import Title from "antd/es/typography/Title";
+import { AnyAction } from "redux";
+import { useDispatch } from "react-redux";
+import { ThunkDispatch } from "redux-thunk";
+import { text } from "stream/consumers";
 import FormClickHouse from "../FormClickHouse/FormClickHouse";
 import SelectComponent from "../SelectComponent/SelectComponent";
+import { AppStateType } from "../../redux/store";
+import { useTypedSelector } from "../../hooks/useTypedSelector";
+import { fetchConnections } from "../../redux/action-creators/connections";
 
 const optionsName = [
   {
-    value: "xxx",
+    value: "1",
     label: "xxx",
   },
   {
-    value: "yyy",
+    value: "2",
     label: "yyy",
   },
   {
-    value: "zzz",
+    value: "3",
     label: "zzz",
   },
 ];
@@ -35,8 +43,41 @@ const ModalClickHouse = () => {
   const [inputValue, setInputValue] = useState<string>("");
   const [selectName, setSelectName] = useState<string>("");
   const [selectFunction, setSelectFunction] = useState<string>("");
-
+  const [data, setData] = useState<any>([]);
+  const [listSelectName, setListSelectName] = useState<[] | undefined>([]);
   const [toggle, setToggle] = useState<boolean>(false);
+
+  const { connections, loading } = useTypedSelector(
+    (state) => state.connections
+  );
+
+  const listServerConnections = data.connections;
+  console.log("listServerConnections", listServerConnections);
+
+  console.log("listSelectName", listSelectName);
+
+  const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchConnections());
+  }, []);
+
+  useEffect(() => {
+    setData(connections);
+  }, [connections]);
+
+  useEffect(() => {
+    if (listServerConnections) {
+      setListSelectName(
+        listServerConnections.map((item) => ({
+          value: item.connection_id,
+          label: item.connection_name,
+        }))
+      );
+    }
+    if (!listServerConnections) return undefined;
+  }, [listServerConnections]);
+
   const handleToggle = () => {
     setToggle(!toggle);
   };
@@ -49,7 +90,7 @@ const ModalClickHouse = () => {
 
   const handleFinish = () => {
     setIsModalOpen(false);
-    console.log("inputValue", inputValue);
+    // console.log("inputValue", inputValue);
   };
 
   const handleCancel = () => {
@@ -60,19 +101,21 @@ const ModalClickHouse = () => {
     setInputValue(event.target.value);
   };
 
-  const handleSelectNameChange = (value: string) => {
-    setSelectName(value);
+  const handleSelectNameChange = (value: string, label: string) => {
+    setSelectName(label);
+    console.log("selectName", label);
   };
 
   const handleSelectFunctionChange = (value: string) => {
     setSelectFunction(value);
   };
 
-  const handleCheckQuery = () => {
+  const handleTestQuery = () => {
     console.log("test query", {
-      sqlQuery: inputValue,
-      connectionName: selectName,
-      connectionFunction: selectFunction,
+      sql_query: inputValue,
+      connection_name: selectName.label,
+      connection_function: selectFunction,
+      connection_id: selectName.value,
     });
   };
 
@@ -91,7 +134,7 @@ const ModalClickHouse = () => {
             alignItems: "center",
           }}
         >
-          <Button key="send" type="primary" onClick={handleCheckQuery}>
+          <Button key="send" type="primary" onClick={handleTestQuery}>
             Test query
           </Button>
 
@@ -119,7 +162,7 @@ const ModalClickHouse = () => {
         }}
       >
         <SelectComponent
-          options={optionsName}
+          options={listSelectName}
           defaultValue="Connection name"
           onChange={handleSelectNameChange}
         />
