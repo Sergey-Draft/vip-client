@@ -84,7 +84,7 @@ const Connections = () => {
     },
     {
       title: "Function",
-      dataIndex: "function",
+      dataIndex: "connection_function",
     },
     {
       title: "Date of the last successful operation",

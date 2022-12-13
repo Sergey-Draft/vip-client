@@ -84,7 +84,7 @@ interface SaveQueryErrorAction {
 
 interface TestQueryAction {
   type: ConnectionsActionTypes.TEST_QUERY;
-  //   payload: any;
+  payload: any;
 }
 
 interface TestQuerySuccessAction {

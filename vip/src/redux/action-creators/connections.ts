@@ -78,6 +78,7 @@ export const testQuery =
     try {
       dispatch({
         type: ConnectionsActionTypes.TEST_QUERY,
+        payload: dataQuery,
       });
       // const response = await axios.post(
       //   "https://jsonplaceholder.typicode.com/posts",

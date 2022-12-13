@@ -6,6 +6,7 @@ import { AnyAction } from "redux";
 import { useDispatch } from "react-redux";
 import { ThunkDispatch } from "redux-thunk";
 import { text } from "stream/consumers";
+import moment from "moment";
 import FormClickHouse from "../FormClickHouse/FormClickHouse";
 import SelectComponent from "../SelectComponent/SelectComponent";
 import { AppStateType } from "../../redux/store";
@@ -115,12 +116,14 @@ const ModalClickHouse = () => {
       connection_name: selectName.label,
       connection_function: selectFunction,
       connection_id: selectName.value,
+      data: moment().format(),
     };
     console.log("test query", {
       sql_query: inputValue,
       connection_name: selectName.label,
       connection_function: selectFunction,
       connection_id: selectName.value,
+      data: moment().format(),
     });
 
     dispatch(testQuery(testQueryResult));

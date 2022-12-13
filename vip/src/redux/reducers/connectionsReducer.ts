@@ -72,7 +72,13 @@ export const connectionsReducer = (
         error: action.payload,
       };
     case ConnectionsActionTypes.TEST_QUERY:
-      return { ...state };
+      return {
+        ...state,
+        connections: {
+          connections: state.connections.connections,
+          datasources: state.connections.datasources.concat([action.payload]),
+        },
+      };
     case ConnectionsActionTypes.TEST_QUERY_SUCCESS:
       return {
         ...state,
