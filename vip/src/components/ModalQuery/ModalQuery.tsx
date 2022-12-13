@@ -41,7 +41,7 @@ const optionsFunction = [
 const ModalClickHouse = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
   const [inputValue, setInputValue] = useState<string>("");
-  const [selectName, setSelectName] = useState<string>("");
+  const [selectName, setSelectName] = useState<any>("");
   const [selectFunction, setSelectFunction] = useState<string>("");
   const [data, setData] = useState<any>([]);
   const [listSelectName, setListSelectName] = useState<[] | undefined>([]);
@@ -69,7 +69,7 @@ const ModalClickHouse = () => {
   useEffect(() => {
     if (listServerConnections) {
       setListSelectName(
-        listServerConnections.map((item) => ({
+        listServerConnections.map((item: any) => ({
           value: item.connection_id,
           label: item.connection_name,
         }))
@@ -101,7 +101,7 @@ const ModalClickHouse = () => {
     setInputValue(event.target.value);
   };
 
-  const handleSelectNameChange = (value: string, label: string) => {
+  const handleSelectNameChange = (value: any, label: any) => {
     setSelectName(label);
     console.log("selectName", label);
   };
