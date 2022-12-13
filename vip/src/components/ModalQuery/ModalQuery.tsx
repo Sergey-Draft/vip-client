@@ -10,7 +10,10 @@ import FormClickHouse from "../FormClickHouse/FormClickHouse";
 import SelectComponent from "../SelectComponent/SelectComponent";
 import { AppStateType } from "../../redux/store";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
-import { fetchConnections } from "../../redux/action-creators/connections";
+import {
+  fetchConnections,
+  testQuery,
+} from "../../redux/action-creators/connections";
 
 const optionsName = [
   {
@@ -46,15 +49,13 @@ const ModalClickHouse = () => {
   const [data, setData] = useState<any>([]);
   const [listSelectName, setListSelectName] = useState<[] | undefined>([]);
   const [toggle, setToggle] = useState<boolean>(false);
+  const [testAnswer, setTestAnswer] = useState<boolean>(false);
 
-  const { connections, loading } = useTypedSelector(
+  const { connections, answer } = useTypedSelector(
     (state) => state.connections
   );
 
   const listServerConnections = data.connections;
-  console.log("listServerConnections", listServerConnections);
-
-  console.log("listSelectName", listSelectName);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -90,7 +91,6 @@ const ModalClickHouse = () => {
 
   const handleFinish = () => {
     setIsModalOpen(false);
-    // console.log("inputValue", inputValue);
   };
 
   const handleCancel = () => {
@@ -103,7 +103,6 @@ const ModalClickHouse = () => {
 
   const handleSelectNameChange = (value: any, label: any) => {
     setSelectName(label);
-    console.log("selectName", label);
   };
 
   const handleSelectFunctionChange = (value: string) => {
@@ -111,12 +110,21 @@ const ModalClickHouse = () => {
   };
 
   const handleTestQuery = () => {
+    const testQueryResult = {
+      sql_query: inputValue,
+      connection_name: selectName.label,
+      connection_function: selectFunction,
+      connection_id: selectName.value,
+    };
     console.log("test query", {
       sql_query: inputValue,
       connection_name: selectName.label,
       connection_function: selectFunction,
       connection_id: selectName.value,
     });
+
+    dispatch(testQuery(testQueryResult));
+    setTestAnswer(true);
   };
 
   return (
@@ -182,6 +190,7 @@ const ModalClickHouse = () => {
           onChange={handleInputChange}
           name={inputValue}
         />
+        {testAnswer && <div>{`Answer from server: ${answer}`}</div>}
       </div>
     </Modal>
   );

@@ -18,8 +18,6 @@ export const connectionsReducer = (
   state = initialState,
   action: ConnectionsAction
 ): ConnectionsState => {
-  // eslint-disable-next-line no-debugger
-  // debugger;
   switch (action.type) {
     case ConnectionsActionTypes.FETCH_CONNECTIONS:
       return { ...state, loading: true, error: null };
@@ -78,7 +76,7 @@ export const connectionsReducer = (
     case ConnectionsActionTypes.TEST_QUERY_SUCCESS:
       return {
         ...state,
-        connections: action.payload.data,
+        answer: action.payload,
       };
     case ConnectionsActionTypes.TEST_QUERY_ERROR:
       return {
