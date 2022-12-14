@@ -34,7 +34,6 @@ const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
   };
 
   const onFinishFailed = (errorInfo: any) => {
-    alert("Enter all inputs");
     console.log("Failed:", errorInfo);
   };
 

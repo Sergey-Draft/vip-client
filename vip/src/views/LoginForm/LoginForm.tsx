@@ -95,9 +95,11 @@ const LoginForm: React.FC = () => {
   return (
     <div className="login-page">
       <Modal
-        maskStyle={{ backgroundColor: "#e9eef5" }}
-        width = {400}
-        className = "login-container"
+        maskStyle={{
+          backgroundColor: "#e9eef5",
+        }}
+        width={400}
+        className="login-container"
         // style={{boxShadow: "0px 49px 8px 3px rgba(32, 145, 235, 0.21)", borderRadius: "10px" }}
         title="Log in to continue"
         open={open}

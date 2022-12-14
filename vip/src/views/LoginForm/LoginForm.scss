@@ -9,16 +9,12 @@
 }
 
 .ant-modal-content {
-  opacity: 0.9;
+  // opacity: 0.9;
   border-radius: 20px !important ;
-  // box-shadow: rgba(62, 99, 163, 0.31) 0px 54px 55px, rgba(62, 99, 163, 0.2) 0px -12px 30px, rgba(62, 99, 163, 0.2) 0px 4px 6px, rgba(62, 99, 163, 0.17) 0px 12px 13px, rgba(62, 99, 163, 0.09) 0px -3px 5px!important;
-  box-shadow: -13px 36px 27px 1px rgba(9, 56, 121, 0.4)!important;
-  
-  // box-shadow: rgba(142, 166, 205, 0.56) 0px 22px 70px !important ;
-  // box-shadow: rgba(105, 133, 180, 0.3) 0px 19px 38px, rgba(105, 133, 180, 0.22) 0px 15px 12px !important;
+  box-shadow: -13px 36px 27px 1px rgba(9, 56, 121, 0.4) !important;
 }
 
 .ant-modal-title {
-  color:rgb(196, 196, 196) !important;
-  font-size: "22px"!important;
+  color: rgb(196, 196, 196) !important;
+  font-size: "22px" !important;
 }

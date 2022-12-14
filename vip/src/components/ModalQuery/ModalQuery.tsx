@@ -17,6 +17,8 @@ import {
   testQuery,
 } from "../../redux/action-creators/connections";
 
+import "./ModalQuery.scss";
+
 const optionsName = [
   {
     value: "1",
@@ -198,7 +200,9 @@ const ModalClickHouse = () => {
           onChange={handleInputChange}
           name={inputValue}
         />
-        {testAnswer && <div>{`Answer from server: ${answer}`}</div>}
+        {testAnswer && (
+          <div className="text__form">{`Answer from server: ${answer}`}</div>
+        )}
       </div>
     </Modal>
   );
