@@ -119,7 +119,6 @@ const LoginForm: React.FC = () => {
             }}
             onFinish={onFinish}
           >
-            <div>username: ekaterinak@tachyon-analytics.com, password: 123</div>
             <Form.Item
               name="username"
               label="name"
