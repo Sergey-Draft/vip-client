@@ -1,20 +1,33 @@
-import React, { useState } from "react";
+/* eslint-disable consistent-return */
+import React, { useState, useEffect } from "react";
 import { Button, Input, Modal } from "antd";
 import Title from "antd/es/typography/Title";
+import { AnyAction } from "redux";
+import { useDispatch } from "react-redux";
+import { ThunkDispatch } from "redux-thunk";
+import { text } from "stream/consumers";
+import moment from "moment";
 import FormClickHouse from "../FormClickHouse/FormClickHouse";
 import SelectComponent from "../SelectComponent/SelectComponent";
+import { AppStateType } from "../../redux/store";
+import { useTypedSelector } from "../../hooks/useTypedSelector";
+import {
+  fetchConnections,
+  saveQuery,
+  testQuery,
+} from "../../redux/action-creators/connections";
 
 const optionsName = [
   {
-    value: "xxx",
+    value: "1",
     label: "xxx",
   },
   {
-    value: "yyy",
+    value: "2",
     label: "yyy",
   },
   {
-    value: "zzz",
+    value: "3",
     label: "zzz",
   },
 ];
@@ -33,10 +46,41 @@ const optionsFunction = [
 const ModalClickHouse = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
   const [inputValue, setInputValue] = useState<string>("");
-  const [selectName, setSelectName] = useState<string>("");
+  const [selectName, setSelectName] = useState<any>("");
   const [selectFunction, setSelectFunction] = useState<string>("");
-
+  const [data, setData] = useState<any>([]);
+  const [listSelectName, setListSelectName] = useState<[] | undefined>([]);
   const [toggle, setToggle] = useState<boolean>(false);
+  const [testAnswer, setTestAnswer] = useState<boolean>(false);
+
+  const { connections, answer } = useTypedSelector(
+    (state) => state.connections
+  );
+
+  const listServerConnections = data.connections;
+
+  const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchConnections());
+  }, []);
+
+  useEffect(() => {
+    setData(connections);
+  }, [connections]);
+
+  useEffect(() => {
+    if (listServerConnections) {
+      setListSelectName(
+        listServerConnections.map((item: any) => ({
+          value: item.connection_id,
+          label: item.connection_name,
+        }))
+      );
+    }
+    if (!listServerConnections) return undefined;
+  }, [listServerConnections]);
+
   const handleToggle = () => {
     setToggle(!toggle);
   };
@@ -48,8 +92,17 @@ const ModalClickHouse = () => {
   };
 
   const handleFinish = () => {
+    const testQueryResult = {
+      sql_query: inputValue,
+      connection_name: selectName.label,
+      connection_function: selectFunction,
+      connection_id: selectName.value,
+      date: moment().format(),
+      valid: true,
+    };
+
+    dispatch(saveQuery(testQueryResult));
     setIsModalOpen(false);
-    console.log("inputValue", inputValue);
   };
 
   const handleCancel = () => {
@@ -60,20 +113,26 @@ const ModalClickHouse = () => {
     setInputValue(event.target.value);
   };
 
-  const handleSelectNameChange = (value: string) => {
-    setSelectName(value);
+  const handleSelectNameChange = (value: any, label: any) => {
+    setSelectName(label);
   };
 
   const handleSelectFunctionChange = (value: string) => {
     setSelectFunction(value);
   };
 
-  const handleCheckQuery = () => {
-    console.log("test query", {
-      sqlQuery: inputValue,
-      connectionName: selectName,
-      connectionFunction: selectFunction,
-    });
+  const handleTestQuery = () => {
+    const testQueryResult = {
+      sql_query: inputValue,
+      connection_name: selectName.label,
+      connection_function: selectFunction,
+      connection_id: selectName.value,
+      date: moment().format(),
+      valid: true,
+    };
+
+    dispatch(testQuery(testQueryResult));
+    setTestAnswer(true);
   };
 
   return (
@@ -91,7 +150,7 @@ const ModalClickHouse = () => {
             alignItems: "center",
           }}
         >
-          <Button key="send" type="primary" onClick={handleCheckQuery}>
+          <Button key="send" type="primary" onClick={handleTestQuery}>
             Test query
           </Button>
 
@@ -119,7 +178,7 @@ const ModalClickHouse = () => {
         }}
       >
         <SelectComponent
-          options={optionsName}
+          options={listSelectName}
           defaultValue="Connection name"
           onChange={handleSelectNameChange}
         />
@@ -139,6 +198,7 @@ const ModalClickHouse = () => {
           onChange={handleInputChange}
           name={inputValue}
         />
+        {testAnswer && <div>{`Answer from server: ${answer}`}</div>}
       </div>
     </Modal>
   );

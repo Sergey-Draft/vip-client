@@ -11,6 +11,7 @@ const initialState: ConnectionsState = {
   connections: [],
   loading: false,
   error: null,
+  answer: "Something went wrong, try again",
 };
 
 export const connectionsReducer = (
@@ -36,10 +37,15 @@ export const connectionsReducer = (
       };
 
     case ConnectionsActionTypes.TEST_CONNECTIONS:
-      return { ...state };
+      return {
+        ...state,
+        loading: true,
+      };
     case ConnectionsActionTypes.TEST_CONNECTIONS_SUCCESS:
       return {
         ...state,
+        loading: false,
+        answer: action.payload,
       };
     case ConnectionsActionTypes.TEST_CONNECTIONS_ERROR:
       return {
@@ -48,10 +54,16 @@ export const connectionsReducer = (
         error: action.payload,
       };
     case ConnectionsActionTypes.SEND_CONNECTIONS:
-      return { ...state };
+      return {
+        ...state,
+      };
     case ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS:
       return {
         ...state,
+        connections: {
+          connections: state.connections.connections.concat([action.payload]),
+          datasources: state.connections.datasources,
+        },
       };
     case ConnectionsActionTypes.SEND_CONNECTIONS_ERROR:
       return {
@@ -60,11 +72,13 @@ export const connectionsReducer = (
         error: action.payload,
       };
     case ConnectionsActionTypes.TEST_QUERY:
-      return { ...state };
+      return {
+        ...state,
+      };
     case ConnectionsActionTypes.TEST_QUERY_SUCCESS:
       return {
         ...state,
-        connections: action.payload.data,
+        answer: action.payload,
       };
     case ConnectionsActionTypes.TEST_QUERY_ERROR:
       return {
@@ -77,7 +91,10 @@ export const connectionsReducer = (
     case ConnectionsActionTypes.SAVE_QUERY_SUCCESS:
       return {
         ...state,
-        connections: action.payload.data,
+        connections: {
+          connections: state.connections.connections,
+          datasources: state.connections.datasources.concat([action.payload]),
+        },
       };
     case ConnectionsActionTypes.SAVE_QUERY_ERROR:
       return {

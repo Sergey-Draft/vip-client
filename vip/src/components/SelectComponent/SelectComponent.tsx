@@ -4,15 +4,22 @@ import React from "react";
 import { Select } from "antd";
 
 import "./SelectComponent.scss";
+import { BaseOptionType, DefaultOptionType } from "antd/es/select";
 
 interface OptionsType {
   value: string;
   label: string;
 }
 interface SelectComponentType {
-  options: OptionsType[];
+  options: OptionsType[] | undefined;
   defaultValue: string;
-  onChange: (value: string) => void;
+  onChange: (
+    value: string,
+    option:
+      | BaseOptionType
+      | DefaultOptionType
+      | (BaseOptionType | DefaultOptionType)[]
+  ) => void;
   className?: string;
 }
 

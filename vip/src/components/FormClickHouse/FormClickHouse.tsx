@@ -1,21 +1,36 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable consistent-return */
 /* eslint-disable react/prop-types */
 /* eslint-disable no-alert */
-import React from "react";
+import React, { useState } from "react";
 import { Button, Form, Input } from "antd";
+import { ThunkDispatch } from "redux-thunk";
+import { AnyAction } from "redux";
+import { useDispatch } from "react-redux";
+import { AppStateType } from "../../redux/store";
+import { testConnections } from "../../redux/action-creators/connections";
+import { useTypedSelector } from "../../hooks/useTypedSelector";
+import "./FormClickHouse.scss";
 
 interface FormClickHouseType {
   dataConnection: (data: any) => void;
 }
 
 const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
+  const [answerTest, setAnswerTest] = useState<boolean>(false);
+
+  const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
+
+  const { answer } = useTypedSelector((state) => state.connections);
+
   const onFinish = (values: any) => {
     const result = {
       connector_type: "clickhouse",
       ...values,
     };
-    console.log("Success:", result);
-    alert("Success connection");
     dataConnection(result);
+    dispatch(testConnections(result));
+    setAnswerTest(true);
   };
 
   const onFinishFailed = (errorInfo: any) => {
@@ -85,6 +100,9 @@ const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
           Test connection
         </Button>
       </Form.Item>
+      {answerTest && (
+        <div className="text__form">{`Answer from server:  ${answer}`}</div>
+      )}
     </Form>
   );
 };

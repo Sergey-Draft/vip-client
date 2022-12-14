@@ -1,7 +1,8 @@
 export interface ConnectionsState {
-  connections: any[];
+  connections: any;
   loading: boolean;
   error: null | string;
+  answer?: string;
 }
 
 export enum ConnectionsActionTypes {
@@ -38,7 +39,7 @@ interface FetchConnectionsErrorAction {
 
 interface SendConnectionsAction {
   type: ConnectionsActionTypes.SEND_CONNECTIONS;
-  //   payload: any;
+  payload: any;
 }
 
 interface SendConnectionsSuccessAction {
@@ -53,7 +54,7 @@ interface SendConnectionsErrorAction {
 
 interface TestConnectionsAction {
   type: ConnectionsActionTypes.TEST_CONNECTIONS;
-  //   payload: any;
+  // payload: any;
 }
 
 interface TestConnectionsSuccessAction {
@@ -83,7 +84,7 @@ interface SaveQueryErrorAction {
 
 interface TestQueryAction {
   type: ConnectionsActionTypes.TEST_QUERY;
-  //   payload: any;
+  payload: any;
 }
 
 interface TestQuerySuccessAction {

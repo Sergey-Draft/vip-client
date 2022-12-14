@@ -34,7 +34,6 @@ export const testConnections =
         type: ConnectionsActionTypes.TEST_CONNECTIONS,
       });
       const response = await connectionsApi.testConnections(formData);
-      console.log("response TEST CONNECTION", response);
       dispatch({
         type: ConnectionsActionTypes.TEST_CONNECTIONS_SUCCESS,
         payload: response.data,
@@ -52,17 +51,17 @@ export const sendConnections =
     try {
       dispatch({
         type: ConnectionsActionTypes.SEND_CONNECTIONS,
+        payload: formData,
       });
       // const response = await axios.post(
       //   "https://jsonplaceholder.typicode.com/posts",
       //   formData
       // );
       const response = await connectionsApi.saveConnections(formData);
-      console.log("formData SEND CONNECTION", formData);
-      console.log("response SEND CONNECTION", response);
       dispatch({
         type: ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS,
-        payload: response.data,
+        // payload: response.data,
+        payload: formData,
       });
     } catch (e) {
       dispatch({
@@ -77,14 +76,10 @@ export const testQuery =
     try {
       dispatch({
         type: ConnectionsActionTypes.TEST_QUERY,
+        payload: dataQuery,
       });
-      // const response = await axios.post(
-      //   "https://jsonplaceholder.typicode.com/posts",
-      //   formData
-      // );
       const response = await connectionsApi.testQuery(dataQuery);
-      console.log("dataTESTQuery CREATOR", dataQuery);
-      console.log("response TEST_QUERY", response);
+
       dispatch({
         type: ConnectionsActionTypes.TEST_QUERY_SUCCESS,
         payload: response.data,
@@ -103,16 +98,11 @@ export const saveQuery =
       dispatch({
         type: ConnectionsActionTypes.SAVE_QUERY,
       });
-      // const response = await axios.post(
-      //   "https://jsonplaceholder.typicode.com/posts",
-      //   formData
-      // );
       const response = await connectionsApi.saveQuery(dataQuery);
-      console.log("dataSAVEQuery CREATOR", dataQuery);
-      console.log("response SAVE_QUERY", response);
+
       dispatch({
         type: ConnectionsActionTypes.SAVE_QUERY_SUCCESS,
-        payload: response.data,
+        payload: dataQuery,
       });
     } catch (e) {
       dispatch({

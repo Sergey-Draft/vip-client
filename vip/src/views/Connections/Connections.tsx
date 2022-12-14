@@ -7,6 +7,7 @@ import "./Connections.scss";
 import { ThunkDispatch } from "redux-thunk";
 import { AnyAction } from "redux";
 import { useDispatch } from "react-redux";
+import { ConsoleSqlOutlined } from "@ant-design/icons";
 import clickHouse from "../../assets/icons/clickhouse.svg";
 import intercom from "../../assets/icons/intercom.svg";
 import jivosite from "../../assets/icons/jivosite.webp";
@@ -22,13 +23,11 @@ interface DataType {
   connections: ListServerConnectionsType[];
   datasources: ListServerQueriesType[];
 }
-
 interface ListServerConnectionsType {
   connection_id: string;
   connection_name: string;
   connector_type: string;
 }
-
 interface ListServerQueriesType {
   connection_id: string;
   connection_name: string;
@@ -38,71 +37,12 @@ interface ListServerQueriesType {
   valid: boolean;
 }
 
-// interface ListConnectionsType {
-//   id: string;
-//   database: string;
-//   name: string;
-//   icon: any;
-// }
-
-// interface ListQueriesType {
-//   id: string;
-//   connectionName: string;
-//   function: string;
-//   date: string;
-//   valid: boolean;
-// }
-
 const listIcons = [
   { icon: clickHouse },
   { icon: bigquery },
   { icon: jivosite },
   { icon: intercom },
 ];
-
-// const listConnections = [
-//   {
-//     id: "1",
-//     database: "Clickhouse",
-//     name: "Main database",
-//     icon: clickHouse,
-//   },
-//   {
-//     id: "2",
-//     database: "Bigquery",
-//     name: "xxx",
-//     icon: bigquery,
-//   },
-//   {
-//     id: "3",
-//     database: "Jivosite",
-//     name: "yyy",
-//     icon: jivosite,
-//   },
-//   {
-//     id: "4",
-//     database: "Intercom",
-//     name: "zzz",
-//     icon: intercom,
-//   },
-// ];
-
-// const listQueries = [
-//   {
-//     id: "1",
-//     connectionName: "Xxx",
-//     function: "Outliers",
-//     date: "2022-11-10 12:20",
-//     valid: true,
-//   },
-//   {
-//     id: "2",
-//     connectionName: "Yyy",
-//     function: "KPI",
-//     date: "2022-10-10 12:22",
-//     valid: false,
-//   },
-// ];
 
 const Connections = () => {
   const [isVisibleDatabase, setIsVisibleDatabase] = useState<boolean>(false);
@@ -113,11 +53,13 @@ const Connections = () => {
   const listServerConnections = data.connections;
   const listServerQueries = data.datasources;
 
+  console.log("listServerConnections", listServerConnections);
+
   const { connections, error, loading } = useTypedSelector(
     (state) => state.connections
   );
 
-  console.log("data", connections);
+  console.log("data", data);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -147,7 +89,7 @@ const Connections = () => {
     },
     {
       title: "Function",
-      dataIndex: "function",
+      dataIndex: "connection_function",
     },
     {
       title: "Date of the last successful operation",
@@ -193,7 +135,7 @@ const Connections = () => {
         columns={columns}
         dataSource={listServerConnections}
         scroll={{ y: "70vh" }}
-        rowKey="id"
+        rowKey="connection_id"
         pagination={false}
         size="middle"
       />
@@ -215,7 +157,7 @@ const Connections = () => {
         </div>
       )}
       {isVisibleDatabase && (
-        <>
+        <div>
           <div>
             <Title level={4} style={{ margin: "10px" }}>
               Select your database
@@ -248,14 +190,14 @@ const Connections = () => {
             </ButtonIcon>
           </div>
           {showModal && <ModalClickHouse />}
-        </>
+        </div>
       )}
       <Title level={4}>Datasources table</Title>
       <Table
         columns={columnsQuery}
         dataSource={listServerQueries}
         scroll={{ y: "70vh" }}
-        rowKey="id"
+        rowKey="date"
         pagination={false}
         size="middle"
       />
