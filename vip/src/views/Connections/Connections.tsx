@@ -38,7 +38,7 @@ interface ListServerQueriesType {
 }
 
 const listIcons = [
-  { icon: clickHouse },
+  // { icon: clickHouse },
   { icon: bigquery },
   { icon: jivosite },
   { icon: intercom },
@@ -53,9 +53,7 @@ const Connections = () => {
   const listServerConnections = data.connections;
   const listServerQueries = data.datasources;
 
-  const { connections, error, loading } = useTypedSelector(
-    (state) => state.connections
-  );
+  const { connections } = useTypedSelector((state) => state.connections);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -165,6 +163,28 @@ const Connections = () => {
 
             <ButtonIcon
               onClick={handleModalClick}
+              className="button__connections"
+            >
+              <div
+                style={{
+                  width: "60px",
+                  height: "60px",
+                  display: "flex",
+                }}
+              >
+                <img src={clickHouse} alt={clickHouse} />
+                {/* {listIcons.map((item) => (
+                  <img
+                    key={item.icon}
+                    src={item.icon}
+                    style={{ width: "100%", marginLeft: "20px" }}
+                    alt={item.icon}
+                  />
+                ))} */}
+              </div>
+            </ButtonIcon>
+            <ButtonIcon
+              // onClick={handleModalClick}
               className="button__connections"
             >
               <div
