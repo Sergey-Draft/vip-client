@@ -7,7 +7,7 @@ import "./Connections.scss";
 import { ThunkDispatch } from "redux-thunk";
 import { AnyAction } from "redux";
 import { useDispatch } from "react-redux";
-import { ConsoleSqlOutlined } from "@ant-design/icons";
+
 import clickHouse from "../../assets/icons/clickhouse.svg";
 import intercom from "../../assets/icons/intercom.svg";
 import jivosite from "../../assets/icons/jivosite.webp";
@@ -80,7 +80,7 @@ const Connections = () => {
 
   const columnsQuery: ColumnsType<ListServerQueriesType> = [
     {
-      title: "Connection name",
+      title: "Name datasources",
       dataIndex: "connection_name",
     },
     {
@@ -206,7 +206,7 @@ const Connections = () => {
         }}
       >
         <Title level={4} style={{ margin: "10px" }}>
-          New connection
+          New datasource
         </Title>
         <Button type="primary" onClick={handleOpenModalClick}>
           Add
