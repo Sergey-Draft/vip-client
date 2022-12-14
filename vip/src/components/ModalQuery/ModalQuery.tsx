@@ -97,15 +97,9 @@ const ModalClickHouse = () => {
       connection_name: selectName.label,
       connection_function: selectFunction,
       connection_id: selectName.value,
-      data: moment().format(),
+      date: moment().format(),
+      valid: true,
     };
-    console.log("test query", {
-      sql_query: inputValue,
-      connection_name: selectName.label,
-      connection_function: selectFunction,
-      connection_id: selectName.value,
-      data: moment().format(),
-    });
 
     dispatch(saveQuery(testQueryResult));
     setIsModalOpen(false);
@@ -133,15 +127,9 @@ const ModalClickHouse = () => {
       connection_name: selectName.label,
       connection_function: selectFunction,
       connection_id: selectName.value,
-      data: moment().format(),
+      date: moment().format(),
+      valid: true,
     };
-    console.log("test query", {
-      sql_query: inputValue,
-      connection_name: selectName.label,
-      connection_function: selectFunction,
-      connection_id: selectName.value,
-      data: moment().format(),
-    });
 
     dispatch(testQuery(testQueryResult));
     setTestAnswer(true);

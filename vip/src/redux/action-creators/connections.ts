@@ -102,7 +102,7 @@ export const saveQuery =
 
       dispatch({
         type: ConnectionsActionTypes.SAVE_QUERY_SUCCESS,
-        payload: response.data,
+        payload: dataQuery,
       });
     } catch (e) {
       dispatch({
