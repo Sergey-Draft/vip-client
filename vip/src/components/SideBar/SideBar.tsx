@@ -51,25 +51,29 @@ const items: MenuItem[] = [
       <TeamOutlined />
     ),
   ]),
-  getItem(
-    <NavLink to="/app/groups">Reports</NavLink>,
-    "3",
-    <OrderedListOutlined />
-  ),
+  // getItem(
+  //   <NavLink to="/app/groups">Reports</NavLink>,
+  //   "3",
+  //   <OrderedListOutlined />
+  // ),
   getItem(
     <NavLink to="/app/statistics">Messages</NavLink>,
     "4",
     <MailOutlined />
   ),
-  getItem("User", "sub2", <UserOutlined />, [
-    getItem("Tom", "5"),
-    getItem("Bill", "6"),
-    getItem("Alex", "7"),
-  ]),
-  getItem("Team", "sub3", <TeamOutlined />, [
-    getItem("Team 1", "8"),
-    getItem("Team 2", "9"),
-  ]),
+  getItem(<NavLink to="/app/users">Users</NavLink>, "5", <UserOutlined />),
+  // getItem(
+  //   "User",
+  //   "sub2",
+  //   <UserOutlined />
+  //   getItem("Tom", "5"),
+  //   getItem("Bill", "6"),
+  //   getItem("Alex", "7"),
+  // ),
+  // getItem("Team", "sub3", <TeamOutlined />, [
+  //   getItem("Team 1", "8"),
+  //   getItem("Team 2", "9"),
+  // ]),
   getItem(
     <NavLink to="/app/connections">Connections</NavLink>,
     "10",
