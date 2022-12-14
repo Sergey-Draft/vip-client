@@ -106,6 +106,7 @@ const LoginForm: React.FC = () => {
         onOk={handleOk}
         confirmLoading={confirmLoading}
         onCancel={handleCancel}
+        footer={[]}
       >
         <div className="login__form">
           <Form
