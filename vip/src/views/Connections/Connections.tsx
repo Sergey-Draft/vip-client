@@ -53,6 +53,8 @@ const Connections = () => {
   const listServerConnections = data.connections;
   const listServerQueries = data.datasources;
 
+  console.log("listServerConnections", listServerConnections);
+
   const { connections, error, loading } = useTypedSelector(
     (state) => state.connections
   );
@@ -133,7 +135,7 @@ const Connections = () => {
         columns={columns}
         dataSource={listServerConnections}
         scroll={{ y: "70vh" }}
-        rowKey="id"
+        rowKey="connection_id"
         pagination={false}
         size="middle"
       />
@@ -155,7 +157,7 @@ const Connections = () => {
         </div>
       )}
       {isVisibleDatabase && (
-        <>
+        <div>
           <div>
             <Title level={4} style={{ margin: "10px" }}>
               Select your database
@@ -188,14 +190,14 @@ const Connections = () => {
             </ButtonIcon>
           </div>
           {showModal && <ModalClickHouse />}
-        </>
+        </div>
       )}
       <Title level={4}>Datasources table</Title>
       <Table
         columns={columnsQuery}
         dataSource={listServerQueries}
         scroll={{ y: "70vh" }}
-        rowKey="id"
+        rowKey="date"
         pagination={false}
         size="middle"
       />
