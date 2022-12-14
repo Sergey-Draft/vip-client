@@ -7,6 +7,7 @@ import "./Connections.scss";
 import { ThunkDispatch } from "redux-thunk";
 import { AnyAction } from "redux";
 import { useDispatch } from "react-redux";
+import { ConsoleSqlOutlined } from "@ant-design/icons";
 import clickHouse from "../../assets/icons/clickhouse.svg";
 import intercom from "../../assets/icons/intercom.svg";
 import jivosite from "../../assets/icons/jivosite.webp";
@@ -55,6 +56,8 @@ const Connections = () => {
   const { connections, error, loading } = useTypedSelector(
     (state) => state.connections
   );
+
+  console.log("data", data);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 

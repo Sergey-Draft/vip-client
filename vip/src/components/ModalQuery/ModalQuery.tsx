@@ -13,6 +13,7 @@ import { AppStateType } from "../../redux/store";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import {
   fetchConnections,
+  saveQuery,
   testQuery,
 } from "../../redux/action-creators/connections";
 
@@ -91,6 +92,22 @@ const ModalClickHouse = () => {
   };
 
   const handleFinish = () => {
+    const testQueryResult = {
+      sql_query: inputValue,
+      connection_name: selectName.label,
+      connection_function: selectFunction,
+      connection_id: selectName.value,
+      data: moment().format(),
+    };
+    console.log("test query", {
+      sql_query: inputValue,
+      connection_name: selectName.label,
+      connection_function: selectFunction,
+      connection_id: selectName.value,
+      data: moment().format(),
+    });
+
+    dispatch(saveQuery(testQueryResult));
     setIsModalOpen(false);
   };
 

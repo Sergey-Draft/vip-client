@@ -95,7 +95,6 @@ export const connectionsReducer = (
           connections: state.connections.connections,
           datasources: state.connections.datasources.concat([action.payload]),
         },
-        // connections: action.payload.data,
       };
     case ConnectionsActionTypes.SAVE_QUERY_ERROR:
       return {

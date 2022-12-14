@@ -58,8 +58,6 @@ export const sendConnections =
       //   formData
       // );
       const response = await connectionsApi.saveConnections(formData);
-      console.log("formData SEND CONNECTION", formData);
-      console.log("response SEND CONNECTION", response);
       dispatch({
         type: ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS,
         // payload: response.data,
@@ -80,13 +78,8 @@ export const testQuery =
         type: ConnectionsActionTypes.TEST_QUERY,
         payload: dataQuery,
       });
-      // const response = await axios.post(
-      //   "https://jsonplaceholder.typicode.com/posts",
-      //   formData
-      // );
       const response = await connectionsApi.testQuery(dataQuery);
-      console.log("dataTESTQuery CREATOR", dataQuery);
-      console.log("response TEST_QUERY", response);
+
       dispatch({
         type: ConnectionsActionTypes.TEST_QUERY_SUCCESS,
         payload: response.data,
@@ -105,13 +98,8 @@ export const saveQuery =
       dispatch({
         type: ConnectionsActionTypes.SAVE_QUERY,
       });
-      // const response = await axios.post(
-      //   "https://jsonplaceholder.typicode.com/posts",
-      //   formData
-      // );
       const response = await connectionsApi.saveQuery(dataQuery);
-      console.log("dataSAVEQuery CREATOR", dataQuery);
-      console.log("response SAVE_QUERY", response);
+
       dispatch({
         type: ConnectionsActionTypes.SAVE_QUERY_SUCCESS,
         payload: response.data,
