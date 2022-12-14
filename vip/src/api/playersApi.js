@@ -2,7 +2,7 @@ import axios from '../configs/axiosConfigDefault';
 
 
 export default {
-    getPlayers: () => axios.get('players'),
+    getPlayers: () => axios.get('get_outliers'),
     getHosted: () => axios.get('manager_players'),
     setManagers: (data) => axios.post('set_manager', data)
 };

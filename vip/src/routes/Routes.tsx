@@ -13,29 +13,26 @@ import Players from '../views/Players/Players';
 import ProtectedRoutes from './ProtectedRoutes';
 
 
-interface AppRoutesType {
-    managers: any;
-}
 
-const AppRoutes: React.FC<AppRoutesType> = ( {managers}) =>  (
+const AppRoutes: React.FC = () =>  (
         <Routes >
         <Route path="/" element={<LoginForm />} />
         <Route element={<ProtectedRoutes />}>
         <Route
           path="/app"
-          element={<Dashboard users={managers} />}
+          element={<Dashboard />}
         />
         <Route
           path="/app/dashboard/:id"
-          element={<Dashboard users={managers} />}
+          element={<Dashboard />}
         />
                     <Route
           path="/app/dashboard"
-          element={<Dashboard users={managers} />}
+          element={<Dashboard />}
         />
         <Route
           path="/app/players"
-          element={<Players users={managers} />}
+          element={<Players />}
         />
         <Route path="/app/players-manager" element={<ManagerPlayers />} />
         <Route path="/app/groups" element={<Groups />} />

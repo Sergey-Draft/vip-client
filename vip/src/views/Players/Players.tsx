@@ -7,7 +7,6 @@ import type { InputRef } from "antd";
 import Input from "antd/es/input/Input";
 import { EditOutlined, SearchOutlined, SendOutlined } from "@ant-design/icons";
 import Modal from "antd/es/modal/Modal";
-import moment from "moment";
 import type { FilterConfirmProps } from "antd/es/table/interface";
 import Highlighter from "react-highlight-words";
 import { NavLink, useNavigate } from "react-router-dom";
@@ -19,23 +18,22 @@ import { fetchPlayers } from "../../redux/action-creators/players";
 import { AppStateType } from "../../redux/store";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { playersApi } from "../../api";
-// import type { FilterValue, SorterResult } from "antd/es/table/interface";
-// import React, { useEffect, useState } from "react";
 
-interface PlayersTypes {
-  users: any;
-}
 
-const Players: React.FC<PlayersTypes> = ({ users }) => {
+const Players: React.FC = () => {
+
+  const { managers: users } = useTypedSelector(
+    (state) => state.unique
+  );
+
+
   interface DataType {
     manager: string;
-    ID1111: string;
-    id: React.Key;
+    user_id: React.Key;
     last_30_days_revenue: number,
     last_7_days_revenue: number,
     yesterday_revenue: number,
     last_purchase_date: string;
-    deposit: number;
   }
 
   type DataIndex = keyof DataType;
@@ -184,7 +182,7 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
 
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction>= useDispatch()
-  const navigate = useNavigate();
+  
 
   const [managerName, setManager] = React.useState("");
   const [editingPlayer, setEdititngPlayer] = React.useState<DataType>(
@@ -199,6 +197,7 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
   };
 
   const [tableData, setTableData] = React.useState<DataType[]>([]);
+  // console.log('tableData', tableData)
   const [incomingData, setIncomingData] = React.useState<DataType[]>([]);
   const [tableLoading, setLoading] = React.useState<boolean>(false);
   const [isEditing, setIsEditing] = React.useState<boolean>(false);
@@ -214,37 +213,36 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
     setEdititngPlayer(record);
   };
 
+
   const FilterByNameInput = (
     <Input
-      placeholder="filtering by deposit above the specified value"
+      placeholder="search by ID"
       value={value}
       style={{ display: "flex", width: "35%" }}
       onChange={(e) => {
         const currValue = e.target.value as unknown as number;
         console.log(e.target.value);
         setValue(currValue);
-        const copyData = [...incomingData];
-        console.log(incomingData);
-        const filteredData = copyData.filter(
-          (entry) => entry.deposit > currValue
-        );
-        setTableData(filteredData);
+        // const copyData = [...incomingData];
+        // console.log(incomingData);
+        // const filteredData = copyData.filter(
+        //   // eslint-disable-next-line eqeqeq
+        //   (entry) => entry.user_id == currValue
+        // );
+        // setTableData(filteredData);
       }}
     />
   );
 
-
-  React.useEffect(() => {
-    dispatch(fetchPlayers())
-  },[])
 
 
 
   React.useEffect(() => {
     setLoading(true);
         const summ = ((players.length > 0)?players : fakeData).reduce((acc: any, entry: any) => {
-          const { id } = entry;
-          const same = acc.find((element: { id: any }) => element.id === id);
+          // eslint-disable-next-line @typescript-eslint/naming-convention
+          const { user_id } = entry;
+          const same = acc.find((element: { user_id: any }) => element.user_id === user_id);
 
           if (same !== undefined) {
             same.deposit += entry.deposit;
@@ -274,10 +272,16 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
             icon={<SendOutlined />}
             type="primary"
             onClick={() => {
-              alert("send to server");
+              // alert("send to server");
+              const copyData = [...incomingData];
+              const filteredData = copyData.filter(
+                // eslint-disable-next-line eqeqeq
+                (entry) => entry.user_id.toString().includes(value.toString())
+              );
+              setTableData(filteredData);
             }}
           >
-            Send
+            Search by ID (includes)
           </Button>
         </div>
       ),
@@ -286,34 +290,34 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
         {
           title: "ID",
           dataIndex: "user_id",
-          sorter: (a: any, b: any) => a.id - b.id,
+          sorter: (a: any, b: any) => a.user_id - b.user_id,
           defaultSortOrder: "descend",
           render: (record) => <NavLink to={`/app/dashboard/${record}`} >{record}</NavLink> ,
-          // ...getColumnSearchProps("id"),
+          // ...getColumnSearchProps("user_id"),
         },
         {
           title: "last 30 days revenue",
           width: "fit-content",
           dataIndex: "last_30_days_revenue",
-          sorter: (a, b) => a.deposit - b.deposit,
+          sorter: (a, b) => a.last_30_days_revenue - b.last_30_days_revenue,
           defaultSortOrder: "descend",
-          ...getColumnSearchProps("deposit"),
+          ...getColumnSearchProps("last_30_days_revenue"),
         },
         {
           title: "last 7 days revenue",
           width: "fit-content",
           dataIndex: "last_7_days_revenue",
-          sorter: (a, b) => a.deposit - b.deposit,
+          sorter: (a, b) => a.last_7_days_revenue - b.last_7_days_revenue,
           defaultSortOrder: "descend",
-          ...getColumnSearchProps("deposit"),
+          ...getColumnSearchProps("last_7_days_revenue"),
         },
         {
           title: "yesterday revenue",
           width: "fit-content",
           dataIndex: "yesterday_revenue",
-          sorter: (a, b) => a.deposit - b.deposit,
+          sorter: (a, b) => a.yesterday_revenue - b.yesterday_revenue,
           defaultSortOrder: "descend",
-          ...getColumnSearchProps("deposit"),
+          ...getColumnSearchProps("yesterday_revenue"),
         },
         {
           title: "last purchase date",
@@ -394,7 +398,7 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
       const send: { player_id: any; manager_id: any; }[] = []
       rows.map((item: any) => 
         send.push({
-          player_id: item.id,
+          player_id: item.user_id,
           manager_id: data.manager
         })
       )
@@ -403,7 +407,7 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
       })
     } else {
       playersApi.setManagers({
-        assignment: [{"player_id": data.id,
+        assignment: [{"player_id": data.user_id,
         "manager_id": data.manager}]
       })
     }
@@ -434,7 +438,7 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
         loading={tableLoading}
         onChange={onChange}
         // scroll={{ y: "60vh" }}
-        rowKey="id"
+        rowKey="user_id"
         // pagination={false}
         bordered
         size="middle"
@@ -449,7 +453,7 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
         onOk={() => {
           setTableData((pre: any) =>
             pre.map((player: DataType) => {
-              if (player.id === editingPlayer.id) {
+              if (player.user_id === editingPlayer.user_id) {
                 console.log(editingPlayer);
                 // eslint-disable-next-line no-param-reassign
                 player.manager = managerName;
@@ -463,7 +467,7 @@ const Players: React.FC<PlayersTypes> = ({ users }) => {
             rowKeys.map((key) =>
               // eslint-disable-next-line array-callback-return
               tableData.map((row) => {
-                if (key === row.id) {
+                if (key === row.user_id) {
                   // eslint-disable-next-line no-param-reassign
                   row.manager = managerName;
                 }

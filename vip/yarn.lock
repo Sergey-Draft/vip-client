@@ -108,7 +108,7 @@
     "@antv/util" "^2.0.9"
     react-content-loader "^5.0.4"
 
-"@ant-design/plots@^1.0.2":
+"@ant-design/plots@^1.0.2", "@ant-design/plots@^1.2.2":
   version "1.2.2"
   resolved "https://registry.yarnpkg.com/@ant-design/plots/-/plots-1.2.2.tgz#06913f7931000409f49d800d5e04a27d68b5a438"
   integrity sha512-glu1FpCsaFfObqMnK2/oDqw+B+QWcerTub9UsobkOKYnMDcBF85T50FR+/q9N/73oMTyy8EURihux5ghDlbBXQ==

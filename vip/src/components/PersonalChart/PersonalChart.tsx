@@ -5,7 +5,7 @@ import { fakeData } from "../../api/fakeData";
 import { data } from "../Groups";
 
 interface PersonalChartTypes {
-  users: object[];
+  users: any[];
   id: any;
 }
 
@@ -38,15 +38,15 @@ const PersonalChart: React.FC<PersonalChartTypes> = ({ users, id: playerId }) =>
     //   return acc;
     // }, []);
     // eslint-disable-next-line eqeqeq
-    const summ = fakeData.filter(item => item.id == playerId)
+    const summ = users.filter(item => item.user_id == playerId)
     console.log(summ);
 
 
-    const dateToHours = summ.map((item: { date: string }) => ({
+    const dateToHours = summ.map((item: { last_purchase_date: string }) => ({
       ...item,
-      date: new Date(item.date).getHours(),
+      last_purchase_date: new Date(item.last_purchase_date).getHours(),
     }));
-    const sorted = dateToHours.sort((a: any, b: any) => a.date - b.date)
+    const sorted = dateToHours.sort((a: any, b: any) => a.last_purchase_date - b.last_purchase_date)
 
     console.log("sorted", sorted)
     
@@ -64,14 +64,14 @@ const PersonalChart: React.FC<PersonalChartTypes> = ({ users, id: playerId }) =>
 
     // -----
     console.log(sorted);
-    setData(sorted);
+    setData(summ);
 
   }, []);
 
   const config = {
     data: playersData,
-    xField: "date",
-    yField: "deposit",
+    xField: "last_purchase_date",
+    yField: "last_30_days_revenue",
 
 
     // label: {
