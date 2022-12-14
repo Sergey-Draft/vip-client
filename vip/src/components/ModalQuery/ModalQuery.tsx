@@ -19,21 +19,6 @@ import {
 
 import "./ModalQuery.scss";
 
-const optionsName = [
-  {
-    value: "1",
-    label: "xxx",
-  },
-  {
-    value: "2",
-    label: "yyy",
-  },
-  {
-    value: "3",
-    label: "zzz",
-  },
-];
-
 const optionsFunction = [
   {
     value: "Outliers",

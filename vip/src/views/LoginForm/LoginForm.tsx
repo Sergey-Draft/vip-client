@@ -64,8 +64,8 @@ const LoginForm: React.FC = () => {
     );
 
     const loginPayload = new FormData();
-    loginPayload.append("username", "ekaterinak@tachyon-analytics.com");
-    loginPayload.append("password", "123");
+    loginPayload.append("username", values.username);
+    loginPayload.append("password", values.password);
 
     // {
     //   username: "ekaterinak@tachyon-analytics.com",
@@ -114,11 +114,12 @@ const LoginForm: React.FC = () => {
             className="login-form"
             initialValues={{
               remember: true,
-              username: "ekaterinak@tachyon-analytics.com",
-              password: "123",
+              username: "",
+              password: "",
             }}
             onFinish={onFinish}
           >
+            <div>username: ekaterinak@tachyon-analytics.com, password: 123</div>
             <Form.Item
               name="username"
               label="name"

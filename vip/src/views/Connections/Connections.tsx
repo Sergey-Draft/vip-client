@@ -53,13 +53,9 @@ const Connections = () => {
   const listServerConnections = data.connections;
   const listServerQueries = data.datasources;
 
-  console.log("listServerConnections", listServerConnections);
-
   const { connections, error, loading } = useTypedSelector(
     (state) => state.connections
   );
-
-  console.log("data", data);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
