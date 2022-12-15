@@ -52,7 +52,7 @@ const ModalClickHouse = () => {
       ]}
     >
       <Title level={4} style={{ textAlign: "center" }}>
-        Connect to a Clickhouse
+        Connect to Clickhouse
       </Title>
 
       <div>

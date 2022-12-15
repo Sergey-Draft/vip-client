@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Title from "antd/es/typography/Title";
-import { Button, Table, Tag } from "antd";
+import { Button, Input, Popconfirm, Table, Tag } from "antd";
 import { ColumnsType } from "antd/es/table";
 
 import "./Connections.scss";
@@ -8,6 +8,8 @@ import { ThunkDispatch } from "redux-thunk";
 import { AnyAction } from "redux";
 import { useDispatch } from "react-redux";
 
+import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import Modal from "antd/es/modal/Modal";
 import clickHouse from "../../assets/icons/clickhouse.svg";
 import intercom from "../../assets/icons/intercom.svg";
 import jivosite from "../../assets/icons/jivosite.webp";
@@ -44,14 +46,25 @@ const listIcons = [
   { icon: intercom },
 ];
 
+const initialDataType = {
+  connections: [],
+  datasources: [],
+};
+
 const Connections = () => {
   const [isVisibleDatabase, setIsVisibleDatabase] = useState<boolean>(false);
   const [showModal, setShowModal] = useState(false);
   const [showModalQuery, setShowModalQuery] = useState(false);
   const [data, setData] = useState<any>([]);
+  const [isEditing, setIsEditing] = useState<boolean>(false);
+  const [isEditingQuery, setIsEditingQuery] = useState<boolean>(false);
+  const [editingDatabase, setEditingDatabase] =
+    useState<DataType>(initialDataType);
 
   const listServerConnections = data.connections;
   const listServerQueries = data.datasources;
+
+  console.log("data", data);
 
   const { connections } = useTypedSelector((state) => state.connections);
 
@@ -65,6 +78,33 @@ const Connections = () => {
     setData(connections);
   }, [connections]);
 
+  const onDeleteDatabase = (record: { connection_id: string }) => {
+    setData((prev) =>
+      prev.filter((item) => item.connection_id !== record.connection_id)
+    );
+  };
+
+  const onEditDatabase = (record: any) => {
+    setIsEditing((prev) => !prev);
+    setEditingDatabase({ ...record });
+  };
+
+  const onDeleteQuery = (record: { connection_id: string }) => {
+    setData((prev) =>
+      prev.filter((item) => item.connection_id !== record.connection_id)
+    );
+  };
+
+  const onEditQuery = (record: any) => {
+    setIsEditingQuery((prev) => !prev);
+    setEditingDatabase({ ...record });
+  };
+
+  const resetEditing = () => {
+    setIsEditing(false);
+    setEditingDatabase(initialDataType);
+  };
+
   const columns: ColumnsType<ListServerConnectionsType> = [
     {
       title: "Name (database)",
@@ -73,6 +113,25 @@ const Connections = () => {
     {
       title: "Connector type",
       dataIndex: "connector_type",
+    },
+    {
+      title: "Actions",
+      render: (record) => (
+        <>
+          <EditOutlined
+            onClick={() => {
+              console.log("record", record);
+              onEditDatabase(record);
+            }}
+          />
+          <Popconfirm
+            title="Sure to delete?"
+            onConfirm={() => onDeleteDatabase(record)}
+          >
+            <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} />
+          </Popconfirm>
+        </>
+      ),
     },
   ];
 
@@ -108,6 +167,25 @@ const Connections = () => {
         );
       },
     },
+    {
+      title: "Actions",
+      render: (record) => (
+        <>
+          <EditOutlined
+            onClick={() => {
+              console.log("record", record);
+              onEditQuery(record);
+            }}
+          />
+          <Popconfirm
+            title="Sure to delete?"
+            onConfirm={() => onDeleteQuery(record)}
+          >
+            <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} />
+          </Popconfirm>
+        </>
+      ),
+    },
   ];
 
   const handleClick = () => {
@@ -133,6 +211,7 @@ const Connections = () => {
         pagination={false}
         size="middle"
       />
+      {isEditing && <ModalClickHouse />}
       {!isVisibleDatabase && (
         <div
           style={{
@@ -217,6 +296,7 @@ const Connections = () => {
         pagination={false}
         size="middle"
       />
+      {isEditingQuery && <ModalQuery />}
       <div
         style={{
           marginTop: "20px",
