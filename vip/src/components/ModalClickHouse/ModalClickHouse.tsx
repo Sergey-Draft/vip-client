@@ -52,11 +52,11 @@ const ModalClickHouse = () => {
       ]}
     >
       <Title level={4} style={{ textAlign: "center" }}>
-        Connect to a database
+        Connect to a Clickhouse
       </Title>
 
       <div>
-        <Title level={5}>Clickhouse connection settings</Title>
+        {/* <Title level={5}>Clickhouse connection settings</Title> */}
         <FormClickHouse dataConnection={dataConnection} />
       </div>
     </Modal>
