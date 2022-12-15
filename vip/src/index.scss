@@ -1,6 +1,9 @@
 @import-normalize;
 // @import "antd/dist/antd.css";
 
+$light-red: #2999dd;
+$light-green: #27dda0;
+
 * {
   box-sizing: border-box;
 }
@@ -36,3 +39,6 @@ body {
 [data-theme="dark"] .site-layout .site-layout-background {
   background: #141414;
 }
+
+
+

@@ -1,7 +1,9 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import React, { useState, useEffect } from "react";
+import "./HostedPlayers.scss";
 import {
   Button,
+  Divider,
   Input,
   Modal,
   Popconfirm,
@@ -17,60 +19,31 @@ import { useDispatch } from "react-redux";
 import { AnyAction } from "redux";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { AppStateType } from "../../redux/store";
-import { fetchUsers } from "../../redux/action-creators/user";
+import { fetchHostedUsers } from "../../redux/action-creators/user";
+import Spinner from "../../components/Spinner/Spinner";
+import PersonalKPI from "../../components/personalKPI/personalKPI";
 
-const ManagerPlayers: React.FC = () => {
-  interface DataType {
-    id: React.Key | undefined;
-    username: string;
-    name: string;
-    email: string;
-    address: {
-      street: string;
-      suite: string;
-      city: string;
-      zipcode: string;
-      geo: {
-        lat: string;
-        lng: string;
-      };
-      phone: string;
-      website: string;
-    };
-    company: {
-      name: string;
-      catchPhrase: string;
-      bs: string;
-    };
-  }
+const HostedPlayers: React.FC = () => {
+
+interface DataType {
+  user_id: React.Key;
+  last_purchase_date: string,
+  all_deposit: number,
+  last_30_days_revenue: number,
+  comment: string;
+}
 
   const initialDataType = {
-    id: "",
-    username: "",
-    name: "",
-    email: "",
-    address: {
-      street: "",
-      suite: "",
-      city: "",
-      zipcode: "",
-      geo: {
-        lat: "",
-        lng: "",
-      },
-      phone: "",
-      website: "",
-    },
-    company: {
-      name: "",
-      catchPhrase: "",
-      bs: "",
-    },
+    user_id: null as unknown as number,
+    last_purchase_date: "",
+    all_deposit: null as unknown as number,
+    last_30_days_revenue: null as unknown as number ,
+    comment: "",
   };
 
   const { Title } = Typography;
 
-  const { users, error, loading } = useTypedSelector((state) => state.user);
+  const { hosted, error, loading } = useTypedSelector((state) => state.hostedPlayers);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -78,16 +51,24 @@ const ManagerPlayers: React.FC = () => {
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [editingPlayer, setEditingPlayer] = useState<DataType>(initialDataType);
 
+
+  const [kpiToggle, setKPIToggle] = React.useState(false)
+
+  const handleShowKPI = () => {
+    setKPIToggle(!kpiToggle)
+    console.log('show KPI?',kpiToggle)
+  }
+
   useEffect(() => {
-    dispatch(fetchUsers());
+    dispatch(fetchHostedUsers());
   }, []);
 
   useEffect(() => {
-    setData(users);
-  }, [users]);
+    setData(hosted);
+  }, [hosted]);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <Spinner />
   }
 
   if (error) {
@@ -98,8 +79,8 @@ const ManagerPlayers: React.FC = () => {
   //   console.log(`selected ${value}`);
   // };
 
-  const onDeletePlayer = (record: { id: number }) => {
-    setData((prev) => prev.filter((players) => players.id !== record.id));
+  const onDeletePlayer = (record: { user_id: number }) => {
+    setData((prev) => prev.filter((players) => players.user_id !== record.user_id));
   };
 
   const onEditPlayer = (record: any) => {
@@ -110,63 +91,35 @@ const ManagerPlayers: React.FC = () => {
   const columns: ColumnsType<DataType> = [
     {
       title: "ID",
-      dataIndex: "id",
+      dataIndex: "user_id",
       sorter: true,
       fixed: "left",
-    },
-    // {
-    //   title: "Name",
-    //   dataIndex: "name",
-    //   render: (text: string) => <span key={text.length}>{text}</span>,
-    // },
-    // {
-    //   title: "Username",
-    //   dataIndex: "username",
-    //   render: (text: string) => <span key={text.length}>{text}</span>,
-    // },
+    }, 
     {
-      title: "Email",
-      dataIndex: "email",
+      title: "all deposit",
+      dataIndex: "all_deposit",
+      width: "fit-content",
+      sorter: (a, b) => a.last_30_days_revenue - b.last_30_days_revenue,
+      defaultSortOrder: "descend",
     },
-    Table.EXPAND_COLUMN,
-    {
-      title: "Address",
-      dataIndex: "address",
-      render: (address) => address.city,
-    },
-    // {
-    //   title: "Status",
-    //   dataIndex: "website",
-    //   render: (website: string) => {
-    //     const color = website.length % 2 ? "#6967e7" : "green";
-    //     const status = website.length % 2 ? "In progress" : "VIP";
-    //     return (
-    //       <Tag color={color} key={website.length}>
-    //         {status}
-    //       </Tag>
-    //     );
-    //   },
-    // },
-    // {
-    //   title: "Assign a host",
-    //   render: () => (
-    //     <Select
-    //       defaultValue="lucy"
-    //       style={{ width: 120 }}
-    //       onChange={handleChange}
-    //       options={[
-    //         {
-    //           value: "jack",
-    //           label: "Jack",
-    //         },
-    //         {
-    //           value: "lucy",
-    //           label: "Lucy",
-    //         },
-    //       ]}
-    //     />
-    //   ),
-    // },
+
+
+  {
+    title: "last 30 days revenue",
+    width: "fit-content",
+    dataIndex: "last_30_days_revenue",
+    sorter: (a, b) => a.last_30_days_revenue - b.last_30_days_revenue,
+    defaultSortOrder: "descend",
+  },
+  {
+    title: "last purchase date",
+    dataIndex: "last_purchase_date",
+    sorter: (a: any, b: any) =>
+      new Date(a.last_purchase_date).getTime() - new Date(b.last_purchase_date).getTime(),
+    defaultSortOrder: "descend",
+    // render: (record) =>
+    //   moment(record.slice(0, 19)).fromNow(),
+  },
     {
       title: "Comment",
       dataIndex: "name",
@@ -219,9 +172,18 @@ const ManagerPlayers: React.FC = () => {
     setEditingPlayer(initialDataType);
   };
 
+  const nickName = JSON.parse(localStorage.getItem('acrm-vip-user') || 'noname')
+
+
+
   return (
     <>
-      <Title level={2}>Manager Alex and his players</Title>
+      <Title level={2} >Hello, {nickName}</Title>
+      <Button block onClick={handleShowKPI}> {kpiToggle? "Hide" : "Show" } hosted players information</Button>
+      <div className={kpiToggle? "kpi_wrapper personal_kpi-show": "kpi_wrapper personal_kpi-hide"} >
+       <PersonalKPI  /> 
+      </div>
+      <Divider style={{marginTop: "6%"}} plain>Hosted Players</Divider>
       <Table
         rowSelection={{
           type: "checkbox",
@@ -230,14 +192,9 @@ const ManagerPlayers: React.FC = () => {
         loading={data.length === 0}
         columns={columns}
         dataSource={data}
-        expandable={{
-          expandedRowRender: (record) => record.company.name,
-          // rowExpandable: (record) => record.name !== 'Not Expandable',
-        }}
         onChange={onChange}
         scroll={{ y: "70vh" }}
-        rowKey="id"
-        pagination={false}
+        rowKey="user_id"
         // bordered
         size="middle"
       />
@@ -251,7 +208,7 @@ const ManagerPlayers: React.FC = () => {
         onOk={() => {
           setData((prev) =>
             prev.map((player) => {
-              if (player.id === editingPlayer?.id) {
+              if (player.user_id === editingPlayer?.user_id) {
                 return editingPlayer;
               }
               return player;
@@ -261,7 +218,7 @@ const ManagerPlayers: React.FC = () => {
         }}
       >
         <Input
-          value={editingPlayer?.name}
+          value={editingPlayer?.user_id}
           onChange={(e) => {
             setEditingPlayer((prev) => ({
               ...prev,
@@ -292,4 +249,4 @@ const ManagerPlayers: React.FC = () => {
   );
 };
 
-export default ManagerPlayers;
+export default HostedPlayers;

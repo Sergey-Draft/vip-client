@@ -1,16 +1,18 @@
+@import "../../index.scss";
+
 .manager_assigned {
-  border: 1px solid #96DED1;
+  border: 1px solid $light-green ;
   color: #fff;
-  background-color: #96DED1;
+  background-color: $light-green ;
   font-weight: 600;
   border-radius: 3px;
   padding: 0 5px;
   width: fit-content;
 }
 .manager_not_assigned {
-  border: 1px solid #F88379 ;
+  border: 1px solid $light-red ;
   color: #fff;
-  background-color: #F88379 ;
+  background-color: $light-red ;
   font-weight: 600;
   border-radius: 3px;
   padding: 0 5px;

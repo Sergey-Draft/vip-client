@@ -3,13 +3,13 @@
 /* eslint-disable import/prefer-default-export */
 import { combineReducers } from "redux";
 import { store } from "../store";
-import { userReducer } from "./userReducer";
+import { hostedReducer } from "./hostedReducer";
 import { uniqueTypesReducer } from "./uniqueTypesReducer";
 import { playersReducer } from "./playersReducer";
 import { connectionsReducer } from "./connectionsReducer";
 
 export const rootReducer = combineReducers({
-  user: userReducer,
+  hostedPlayers: hostedReducer,
   unique: uniqueTypesReducer,
   players: playersReducer,
   connections: connectionsReducer,

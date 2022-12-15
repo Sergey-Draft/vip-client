@@ -1,58 +1,22 @@
 import { Dispatch } from "react";
-import axios from "axios";
-import { UserAction, UserActionTypes } from "../types/user";
+import { playersApi } from "../../api";
+import { HostedAction, HostedActionTypes } from "../types/hosted";
 
 /* eslint-disable import/prefer-default-export */
 
-export const fetchUsers = () => async (dispatch: Dispatch<UserAction>) => {
+export const fetchHostedUsers = () => async (dispatch: Dispatch<HostedAction>) => {
   try {
-    dispatch({ type: UserActionTypes.FETCH_USERS });
-    const response = await axios.get(
-      "https://jsonplaceholder.typicode.com/users"
-    );
+    dispatch({ type: HostedActionTypes.FETCH_HOSTED_PLAYERS });
+    const response = await playersApi.getHosted()
     dispatch({
-      type: UserActionTypes.FETCH_USERS_SUCCESS,
+      type: HostedActionTypes.FETCH_HOSTED_SUCCESS,
       payload: response.data,
     });
   } catch (e) {
     dispatch({
-      type: UserActionTypes.FETCH_USERS_ERROR,
-      payload: "Error loading users",
+      type: HostedActionTypes.FETCH_HOSTED_ERROR,
+      payload: "Error loading hosted users",
     });
   }
 };
 
-// export const postFakeData = (formData) => async (dispatch: Dispatch<UserAction>) => {
-//   try {
-//     dispatch({ type: UserActionTypes.FETCH_USERS });
-//     const response = await axios.post(
-//       "https://jsonplaceholder.typicode.com/users"(formData)
-//     );
-//     dispatch({
-//       type: UserActionTypes.FETCH_USERS_SUCCESS,
-//       payload: response.data,
-//     });
-//   } catch (e) {
-//     dispatch({ type: UserActionTypes.FETCH_USERS_ERROR, payload: "Error loading users" });
-//   }
-// };
-
-// export const sendConnections =
-//   (formData: any) => async (dispatch: Dispatch<ConnectionsAction>) => {
-//     try {
-//       dispatch({
-//         type: ConnectionsActionTypes.SEND_CONNECTIONS,
-//       });
-//       const response = await connectionsApi.saveConnections(formData);
-//       console.log("formData CREATOR", formData);
-//       dispatch({
-//         type: ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS,
-//         payload: response.data,
-//       });
-//     } catch (e) {
-//       dispatch({
-//         type: ConnectionsActionTypes.FETCH_CONNECTIONS_ERROR,
-//         payload: "Error loading connections",
-//       });
-//     }
-//   };
