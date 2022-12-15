@@ -60,8 +60,8 @@ export const sendConnections =
       const response = await connectionsApi.saveConnections(formData);
       dispatch({
         type: ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS,
-        // payload: response.data,
-        payload: formData,
+        payload: response.data,
+        // payload: formData,
       });
     } catch (e) {
       dispatch({
