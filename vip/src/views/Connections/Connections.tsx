@@ -61,6 +61,7 @@ const Connections = () => {
   const [editingDatabase, setEditingDatabase] =
     useState<DataType>(initialDataType);
   const [dataForEditQuery, setDataForEditQuery] = useState<any>();
+  const [dataForEditDatabase, setDataForEditDatabase] = useState<any>();
 
   const listServerConnections = data.connections;
   const listServerQueries = data.datasources;
@@ -88,7 +89,8 @@ const Connections = () => {
 
   const onEditDatabase = (record: any) => {
     setIsEditingDatabase((prev) => !prev);
-    setEditingDatabase({ ...record });
+    // setEditingDatabase({ ...record });
+    setDataForEditDatabase({ ...record });
   };
 
   const onDeleteQuery = (record: { function_id: string }) => {
@@ -214,7 +216,9 @@ const Connections = () => {
         pagination={false}
         size="middle"
       />
-      {isEditingDatabase && <ModalClickHouse />}
+      {isEditingDatabase && (
+        <ModalClickHouse dataForEditDatabase={dataForEditDatabase} />
+      )}
       {!isVisibleDatabase && (
         <div
           style={{
@@ -287,7 +291,9 @@ const Connections = () => {
               </div>
             </ButtonIcon>
           </div>
-          {showModal && <ModalClickHouse />}
+          {showModal && (
+            <ModalClickHouse dataForEditDatabase={dataForEditDatabase} />
+          )}
         </div>
       )}
       <Title level={4}>Datasources table</Title>

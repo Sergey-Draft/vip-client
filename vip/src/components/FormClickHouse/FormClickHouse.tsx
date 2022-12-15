@@ -14,14 +14,20 @@ import "./FormClickHouse.scss";
 
 interface FormClickHouseType {
   dataConnection: (data: any) => void;
+  dataForEditDatabase: any;
 }
 
-const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
+const FormClickHouse = ({
+  dataConnection,
+  dataForEditDatabase,
+}: FormClickHouseType) => {
   const [answerTest, setAnswerTest] = useState<boolean>(false);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const { answer } = useTypedSelector((state) => state.connections);
+
+  console.log("dataForEditDatabase", dataForEditDatabase);
 
   const onFinish = (values: any) => {
     const result = {

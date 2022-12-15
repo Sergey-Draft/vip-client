@@ -9,11 +9,13 @@ import FormClickHouse from "../FormClickHouse/FormClickHouse";
 import { AppStateType } from "../../redux/store";
 import { sendConnections } from "../../redux/action-creators/connections";
 
-const ModalClickHouse = () => {
+const ModalClickHouse = ({ dataForEditDatabase }) => {
   const [isModalOpen, setIsModalOpen] = useState(true);
   const [formData, setFormData] = useState<null | Record<string, unknown>>(
     null
   );
+
+  console.log("dataForEditDatabase >>>>>>", dataForEditDatabase);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -57,7 +59,10 @@ const ModalClickHouse = () => {
 
       <div>
         {/* <Title level={5}>Clickhouse connection settings</Title> */}
-        <FormClickHouse dataConnection={dataConnection} />
+        <FormClickHouse
+          dataConnection={dataConnection}
+          dataForEditDatabase={dataForEditDatabase}
+        />
       </div>
     </Modal>
   );

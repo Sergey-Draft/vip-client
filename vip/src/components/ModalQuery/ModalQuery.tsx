@@ -30,15 +30,17 @@ const optionsFunction = [
 ];
 
 type ModalClickHouseType = {
-  dataForEditQuery: {
-    connection_function: string;
-    connection_id: string;
-    connection_name: string;
-    date: string;
-    function_id: string;
-    sql_query: string;
-    valid: boolean;
-  };
+  dataForEditQuery:
+    | {
+        connection_function: string;
+        connection_id: string;
+        connection_name: string;
+        date: string;
+        function_id: string;
+        sql_query: string;
+        valid: boolean;
+      }
+    | undefined;
 };
 
 const ModalClickHouse = ({ dataForEditQuery }: ModalClickHouseType) => {
@@ -200,12 +202,8 @@ const ModalClickHouse = ({ dataForEditQuery }: ModalClickHouseType) => {
 
         <TextArea
           rows={6}
-          defaultValue={
-            dataForEditQuery ? dataForEditQuery.sql_query : "SQL Query:"
-          }
-          // placeholder={
-          //   dataForEditQuery ? dataForEditQuery.sql_query : "SQL Query:"
-          // }
+          defaultValue={dataForEditQuery ? dataForEditQuery.sql_query : ""}
+          placeholder="SQL Query:"
           onChange={handleInputChange}
           name={inputValue}
         />
