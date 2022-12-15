@@ -56,15 +56,16 @@ const Connections = () => {
   const [showModal, setShowModal] = useState(false);
   const [showModalQuery, setShowModalQuery] = useState(false);
   const [data, setData] = useState<any>([]);
-  const [isEditing, setIsEditing] = useState<boolean>(false);
+  const [isEditingDatabase, setIsEditingDatabase] = useState<boolean>(false);
   const [isEditingQuery, setIsEditingQuery] = useState<boolean>(false);
   const [editingDatabase, setEditingDatabase] =
     useState<DataType>(initialDataType);
+  const [dataForEditQuery, setDataForEditQuery] = useState<any>();
 
   const listServerConnections = data.connections;
   const listServerQueries = data.datasources;
 
-  console.log("data", data);
+  console.log("dataForEditQuery >>>>>>>>>>", dataForEditQuery);
 
   const { connections } = useTypedSelector((state) => state.connections);
 
@@ -86,7 +87,7 @@ const Connections = () => {
   };
 
   const onEditDatabase = (record: any) => {
-    setIsEditing((prev) => !prev);
+    setIsEditingDatabase((prev) => !prev);
     setEditingDatabase({ ...record });
   };
 
@@ -99,7 +100,7 @@ const Connections = () => {
 
   const onEditQuery = (record: any) => {
     setIsEditingQuery((prev) => !prev);
-    setEditingDatabase({ ...record });
+    setDataForEditQuery({ ...record });
   };
 
   // const resetEditing = () => {
@@ -213,7 +214,7 @@ const Connections = () => {
         pagination={false}
         size="middle"
       />
-      {isEditing && <ModalClickHouse />}
+      {isEditingDatabase && <ModalClickHouse />}
       {!isVisibleDatabase && (
         <div
           style={{
@@ -298,7 +299,7 @@ const Connections = () => {
         pagination={false}
         size="middle"
       />
-      {isEditingQuery && <ModalQuery />}
+      {isEditingQuery && <ModalQuery dataForEditQuery={dataForEditQuery} />}
       <div
         style={{
           marginTop: "20px",
@@ -314,7 +315,19 @@ const Connections = () => {
           Add
         </Button>
       </div>
-      {showModalQuery && <ModalQuery />}
+      {showModalQuery && (
+        <ModalQuery
+          dataForEditQuery={{
+            connection_id: "",
+            function_id: "",
+            connection_name: "",
+            connection_function: "",
+            date: "",
+            sql_query: "",
+            valid: true,
+          }}
+        />
+      )}
     </>
   );
 };
