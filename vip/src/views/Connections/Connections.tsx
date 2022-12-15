@@ -79,9 +79,10 @@ const Connections = () => {
   }, [connections]);
 
   const onDeleteDatabase = (record: { connection_id: string }) => {
-    setData((prev) =>
-      prev.filter((item) => item.connection_id !== record.connection_id)
-    );
+    console.log("record delete", record);
+    // setData((prev) =>
+    //   prev.filter((item) => item.connection_id !== record.connection_id)
+    // );
   };
 
   const onEditDatabase = (record: any) => {
@@ -89,10 +90,11 @@ const Connections = () => {
     setEditingDatabase({ ...record });
   };
 
-  const onDeleteQuery = (record: { connection_id: string }) => {
-    setData((prev) =>
-      prev.filter((item) => item.connection_id !== record.connection_id)
-    );
+  const onDeleteQuery = (record: { function_id: string }) => {
+    console.log("record delete", record);
+    // setData((prev) =>
+    //   prev.filter((item) => item.function_id !== record.function_id)
+    // );
   };
 
   const onEditQuery = (record: any) => {
@@ -100,10 +102,10 @@ const Connections = () => {
     setEditingDatabase({ ...record });
   };
 
-  const resetEditing = () => {
-    setIsEditing(false);
-    setEditingDatabase(initialDataType);
-  };
+  // const resetEditing = () => {
+  //   setIsEditing(false);
+  //   setEditingDatabase(initialDataType);
+  // };
 
   const columns: ColumnsType<ListServerConnectionsType> = [
     {

@@ -78,6 +78,8 @@ const ManagerPlayers: React.FC = () => {
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [editingPlayer, setEditingPlayer] = useState<DataType>(initialDataType);
 
+  console.log("data HOSTED", data);
+
   useEffect(() => {
     dispatch(fetchUsers());
   }, []);
