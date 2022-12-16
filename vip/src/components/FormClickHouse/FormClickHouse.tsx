@@ -56,7 +56,9 @@ const FormClickHouse = ({
       <Form.Item
         label="Name"
         name="connection_name"
-        initialValue={dataForEditDatabase.connection_name}
+        initialValue={
+          dataForEditDatabase ? dataForEditDatabase.connection_name : ""
+        }
         rules={[{ required: true, message: "Please input name of database!" }]}
       >
         <Input />
@@ -65,7 +67,7 @@ const FormClickHouse = ({
       <Form.Item
         label="Host"
         name="host"
-        initialValue={dataForEditDatabase.data.host}
+        initialValue={dataForEditDatabase ? dataForEditDatabase.data.host : ""}
         rules={[{ required: true, message: "Please input host!" }]}
       >
         <Input />
@@ -74,7 +76,7 @@ const FormClickHouse = ({
       <Form.Item
         label="Port"
         name="port"
-        initialValue={dataForEditDatabase.data.port}
+        initialValue={dataForEditDatabase ? dataForEditDatabase.data.port : ""}
         rules={[{ required: true, message: "Please input port!" }]}
       >
         <Input />
@@ -83,7 +85,9 @@ const FormClickHouse = ({
       <Form.Item
         label="Database/ Schema:"
         name="database"
-        initialValue={dataForEditDatabase.connection_name}
+        initialValue={
+          dataForEditDatabase ? dataForEditDatabase.connection_name : ""
+        }
         rules={[{ required: true, message: "Please input database/schema!" }]}
       >
         <Input />
@@ -92,7 +96,7 @@ const FormClickHouse = ({
       <Form.Item
         label="Username"
         name="user"
-        initialValue={dataForEditDatabase.data.user}
+        initialValue={dataForEditDatabase ? dataForEditDatabase.data.user : ""}
         rules={[{ required: true, message: "Please input your username!" }]}
       >
         <Input />
@@ -101,7 +105,9 @@ const FormClickHouse = ({
       <Form.Item
         label="Password"
         name="password"
-        initialValue={dataForEditDatabase.data.password}
+        initialValue={
+          dataForEditDatabase ? dataForEditDatabase.data.password : ""
+        }
         rules={[{ required: true, message: "Please input your password!" }]}
       >
         <Input.Password />
