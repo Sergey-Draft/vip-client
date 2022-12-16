@@ -66,7 +66,8 @@ const Connections = () => {
   const listServerConnections = data.connections;
   const listServerQueries = data.datasources;
 
-  console.log("dataForEditQuery >>>>>>>>>>", dataForEditQuery);
+  console.log("data", data);
+  // console.log("dataForEditQuery >>>>>>>>>>", dataForEditQuery);
 
   const { connections } = useTypedSelector((state) => state.connections);
 

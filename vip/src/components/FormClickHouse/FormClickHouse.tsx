@@ -30,10 +30,21 @@ const FormClickHouse = ({
   console.log("dataForEditDatabase", dataForEditDatabase);
 
   const onFinish = (values: any) => {
+    console.log("values", values);
     const result = {
       connector_type: "clickhouse",
-      ...values,
+      connection_name: values.connection_name,
+      data: {
+        user: values.user,
+        password: values.password,
+        port: values.port,
+        host: values.host,
+      },
     };
+    // const result = {
+    //   connector_type: "clickhouse",
+    //   ...values,
+    // };
     dataConnection(result);
     dispatch(testConnections(result));
     setAnswerTest(true);

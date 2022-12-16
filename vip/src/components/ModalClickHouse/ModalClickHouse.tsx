@@ -14,9 +14,6 @@ const ModalClickHouse = ({ dataForEditDatabase }: any) => {
   const [formData, setFormData] = useState<null | Record<string, unknown>>(
     null
   );
-  // const [fields, setFields] = useState<FieldData[]>([{ name: ['username'], value: 'Ant Design' }]);
-
-  console.log("dataForEditDatabase >>>>>>", dataForEditDatabase);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -63,10 +60,6 @@ const ModalClickHouse = ({ dataForEditDatabase }: any) => {
         <FormClickHouse
           dataConnection={dataConnection}
           dataForEditDatabase={dataForEditDatabase}
-          //   fields={fields}
-          // onChange={(newFields) => {
-          //   setFields(newFields);
-          // }}
         />
       </div>
     </Modal>
