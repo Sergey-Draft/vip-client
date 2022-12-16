@@ -57,8 +57,6 @@ const ModalClickHouse = ({ dataForEditQuery }: ModalClickHouseType) => {
     (state) => state.connections
   );
 
-  console.log("dataForEditQuery", dataForEditQuery);
-
   const listServerConnections = data.connections;
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();

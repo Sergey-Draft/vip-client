@@ -9,11 +9,12 @@ import FormClickHouse from "../FormClickHouse/FormClickHouse";
 import { AppStateType } from "../../redux/store";
 import { sendConnections } from "../../redux/action-creators/connections";
 
-const ModalClickHouse = ({ dataForEditDatabase }) => {
+const ModalClickHouse = ({ dataForEditDatabase }: any) => {
   const [isModalOpen, setIsModalOpen] = useState(true);
   const [formData, setFormData] = useState<null | Record<string, unknown>>(
     null
   );
+  // const [fields, setFields] = useState<FieldData[]>([{ name: ['username'], value: 'Ant Design' }]);
 
   console.log("dataForEditDatabase >>>>>>", dataForEditDatabase);
 
@@ -62,6 +63,10 @@ const ModalClickHouse = ({ dataForEditDatabase }) => {
         <FormClickHouse
           dataConnection={dataConnection}
           dataForEditDatabase={dataForEditDatabase}
+          //   fields={fields}
+          // onChange={(newFields) => {
+          //   setFields(newFields);
+          // }}
         />
       </div>
     </Modal>
