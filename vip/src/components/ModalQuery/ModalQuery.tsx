@@ -150,57 +150,36 @@ const ModalClickHouse = ({
       onOk={handleOk}
       onCancel={handleCancel}
       width={800}
-      footer={
-        isUpdate
-          ? [
-              <div
-                key="1"
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
-                <Button key="send" type="primary" onClick={handleTestQuery}>
-                  Test query
-                </Button>
+      footer={[
+        <div
+          key="1"
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <Button key="send" type="primary" onClick={handleTestQuery}>
+            Test query
+          </Button>
 
-                <div>
-                  <Button key="back" onClick={handleCancel}>
-                    Cancel
-                  </Button>
+          <div>
+            <Button key="back" onClick={handleCancel}>
+              Cancel
+            </Button>
 
-                  <Button key="submit" type="primary" onClick={handleUpdate}>
-                    Update
-                  </Button>
-                </div>
-              </div>,
-            ]
-          : [
-              <div
-                key="1"
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
-                <Button key="send" type="primary" onClick={handleTestQuery}>
-                  Test query
-                </Button>
-
-                <div>
-                  <Button key="back" onClick={handleCancel}>
-                    Cancel
-                  </Button>
-
-                  <Button key="submit" type="primary" onClick={handleFinish}>
-                    Save
-                  </Button>
-                </div>
-              </div>,
-            ]
-      }
+            {isUpdate ? (
+              <Button key="submit" type="primary" onClick={handleUpdate}>
+                Update
+              </Button>
+            ) : (
+              <Button key="submit" type="primary" onClick={handleFinish}>
+                Save
+              </Button>
+            )}
+          </div>
+        </div>,
+      ]}
     >
       <Title level={4} style={{ textAlign: "center" }}>
         Connect to a database
@@ -215,6 +194,7 @@ const ModalClickHouse = ({
       >
         <SelectComponent
           options={listSelectName}
+          disabled={isUpdate}
           defaultValue={
             dataForEditQuery
               ? dataForEditQuery.connection_name
@@ -224,6 +204,7 @@ const ModalClickHouse = ({
         />
         <SelectComponent
           options={optionsFunction}
+          disabled={isUpdate}
           defaultValue={
             dataForEditQuery ? dataForEditQuery.connection_function : "Function"
           }

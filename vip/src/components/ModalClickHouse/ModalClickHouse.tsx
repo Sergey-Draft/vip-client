@@ -27,7 +27,7 @@ const ModalClickHouse = ({ dataForEditDatabase, isUpdate }: any) => {
   const handleUpdate = () => {
     setIsModalOpen(false);
     console.log("UPDATE");
-    // dispatch(sendConnections(formData));
+    dispatch(sendConnections(formData));
   };
 
   const handleCancel = () => {
