@@ -218,7 +218,7 @@ const Connections = () => {
         size="middle"
       />
       {isEditingDatabase && (
-        <ModalClickHouse dataForEditDatabase={dataForEditDatabase} />
+        <ModalClickHouse dataForEditDatabase={dataForEditDatabase} isUpdate />
       )}
       {!isVisibleDatabase && (
         <div
@@ -306,7 +306,9 @@ const Connections = () => {
         pagination={false}
         size="middle"
       />
-      {isEditingQuery && <ModalQuery dataForEditQuery={dataForEditQuery} />}
+      {isEditingQuery && (
+        <ModalQuery dataForEditQuery={dataForEditQuery} isUpdate />
+      )}
       <div
         style={{
           marginTop: "20px",
@@ -324,6 +326,7 @@ const Connections = () => {
       </div>
       {showModalQuery && (
         <ModalQuery
+          isUpdate={false}
           dataForEditQuery={{
             connection_id: "",
             function_id: "",

@@ -41,9 +41,13 @@ type ModalClickHouseType = {
         valid: boolean;
       }
     | undefined;
+  isUpdate: boolean;
 };
 
-const ModalClickHouse = ({ dataForEditQuery }: ModalClickHouseType) => {
+const ModalClickHouse = ({
+  dataForEditQuery,
+  isUpdate,
+}: ModalClickHouseType) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
   const [inputValue, setInputValue] = useState<string>("");
   const [selectName, setSelectName] = useState<any>("");
@@ -105,6 +109,11 @@ const ModalClickHouse = ({ dataForEditQuery }: ModalClickHouseType) => {
     setIsModalOpen(false);
   };
 
+  const handleUpdate = () => {
+    setIsModalOpen(false);
+    console.log("UPDATE");
+  };
+
   const handleCancel = () => {
     setIsModalOpen(false);
   };
@@ -141,30 +150,57 @@ const ModalClickHouse = ({ dataForEditQuery }: ModalClickHouseType) => {
       onOk={handleOk}
       onCancel={handleCancel}
       width={800}
-      footer={[
-        <div
-          key="1"
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <Button key="send" type="primary" onClick={handleTestQuery}>
-            Test query
-          </Button>
+      footer={
+        isUpdate
+          ? [
+              <div
+                key="1"
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+              >
+                <Button key="send" type="primary" onClick={handleTestQuery}>
+                  Test query
+                </Button>
 
-          <div>
-            <Button key="back" onClick={handleCancel}>
-              Cancel
-            </Button>
+                <div>
+                  <Button key="back" onClick={handleCancel}>
+                    Cancel
+                  </Button>
 
-            <Button key="submit" type="primary" onClick={handleFinish}>
-              Save
-            </Button>
-          </div>
-        </div>,
-      ]}
+                  <Button key="submit" type="primary" onClick={handleUpdate}>
+                    Update
+                  </Button>
+                </div>
+              </div>,
+            ]
+          : [
+              <div
+                key="1"
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+              >
+                <Button key="send" type="primary" onClick={handleTestQuery}>
+                  Test query
+                </Button>
+
+                <div>
+                  <Button key="back" onClick={handleCancel}>
+                    Cancel
+                  </Button>
+
+                  <Button key="submit" type="primary" onClick={handleFinish}>
+                    Save
+                  </Button>
+                </div>
+              </div>,
+            ]
+      }
     >
       <Title level={4} style={{ textAlign: "center" }}>
         Connect to a database
