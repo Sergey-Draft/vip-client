@@ -7,7 +7,10 @@ import { AnyAction } from "redux";
 import { useDispatch } from "react-redux";
 import FormClickHouse from "../FormClickHouse/FormClickHouse";
 import { AppStateType } from "../../redux/store";
-import { sendConnections } from "../../redux/action-creators/connections";
+import {
+  sendConnections,
+  updateConnections,
+} from "../../redux/action-creators/connections";
 
 const ModalClickHouse = ({ dataForEditDatabase, isUpdate }: any) => {
   const [isModalOpen, setIsModalOpen] = useState(true);
@@ -27,7 +30,7 @@ const ModalClickHouse = ({ dataForEditDatabase, isUpdate }: any) => {
   const handleUpdate = () => {
     setIsModalOpen(false);
     console.log("UPDATE");
-    dispatch(sendConnections(formData));
+    dispatch(updateConnections(formData));
   };
 
   const handleCancel = () => {
