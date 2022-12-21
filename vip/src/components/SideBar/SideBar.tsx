@@ -1,10 +1,8 @@
 import React from "react";
 
 import {
-  OrderedListOutlined,
   SettingOutlined,
   TeamOutlined,
-  UserOutlined,
   MailOutlined,
   HomeOutlined,
   WechatOutlined,
@@ -52,33 +50,19 @@ const items: MenuItem[] = [
     ),
   ]),
   getItem(
-    <NavLink to="/app/groups">Reports</NavLink>,
-    "3",
-    <OrderedListOutlined />
-  ),
-  getItem(
-    <NavLink to="/app/statistics">Messages</NavLink>,
+    <NavLink to="/app/message-sender">Messages</NavLink>,
     "4",
     <MailOutlined />
   ),
-  getItem("User", "sub2", <UserOutlined />, [
-    getItem("Tom", "5"),
-    getItem("Bill", "6"),
-    getItem("Alex", "7"),
-  ]),
-  getItem("Team", "sub3", <TeamOutlined />, [
-    getItem("Team 1", "8"),
-    getItem("Team 2", "9"),
-  ]),
   getItem(
     <NavLink to="/app/connections">Connections</NavLink>,
     "10",
     <DatabaseOutlined />
   ),
-  getItem("Support", "11", <WechatOutlined />, undefined, {
-    marginTop: "40px",
-  }),
-  getItem("Settings", "12", <SettingOutlined />),
+  // getItem("Support", "11", <WechatOutlined />, undefined, {
+  //   marginTop: "40px", disabled: true
+  // }),
+  // getItem("Settings", "12", <SettingOutlined />), 
 ];
 
 const SideBar = () => {

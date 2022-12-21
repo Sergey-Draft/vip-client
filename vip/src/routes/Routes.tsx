@@ -7,10 +7,10 @@ import Connections from '../views/Connections/Connections';
 import Dashboard from '../views/Dashboard/Dashboard';
 import Groups from '../components/Groups';
 import LoginForm from '../views/LoginForm/LoginForm';
-import Massmail from '../components/Mail';
 import HostedPlayers from '../views/HostedPlayers/HostedPlayers';
 import Players from '../views/Players/Players';
 import ProtectedRoutes from './ProtectedRoutes';
+import MessageSender from '../views/MessageSender/MessageSender';
 
 
 
@@ -36,7 +36,8 @@ const AppRoutes: React.FC = () =>  (
         />
         <Route path="/app/players-manager" element={<HostedPlayers />} />
         <Route path="/app/groups" element={<Groups />} />
-        <Route path="/app/statistics" element={<Massmail />} />
+        <Route path="/app/message-sender" element={<MessageSender />} />
+        <Route path="/app/message-sender/:id" element={<MessageSender />} />
         <Route path="/app/connections" element={<Connections />} />
         </Route>
         </Routes>

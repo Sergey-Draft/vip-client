@@ -1,0 +1,22 @@
+@import "../../index.scss";
+
+.sender-messengers{
+ display: flex;
+ flex-direction: row;
+ justify-content: flex-start;
+ align-items: center;
+}
+
+.sender-logo {
+  width: 120px;
+  margin-right: 5%;
+  align-items: center!important;
+}
+
+.sender-messengers label {
+  align-items: center!important;
+}
+
+.sender-logo img {
+  width: 100%;
+}

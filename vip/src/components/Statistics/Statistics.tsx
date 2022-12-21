@@ -23,11 +23,12 @@ const Statistics: React.FC<StatisticsTypes> = ({ users }) => {
       }, credentials: "include",})
       .then(response => response.json())
       .then((json) => {
-        setLoading(false)
-        setData(json)
+        setLoading(false);
+        const reversed = json.reverse();
+        setData(reversed);
       })
       .catch((error) => {
-        setLoading(false)
+        setLoading(false);
         console.log('fetch data failed', error);
       });
   };
@@ -59,9 +60,9 @@ const Statistics: React.FC<StatisticsTypes> = ({ users }) => {
     yField: 'value',
     seriesField: 'category',
     yAxis: {
-      label: {
-        formatter: (v: any) => `${v}`.replace(/\d{1,3}(?=(\d{3})+$)/g, (s) => `${s},`),
-      },
+      // label: {
+      //   formatter: (v: any) => `${v}`.replace(/\d{1,3}(?=(\d{3})+$)/g, (s) => `${s},`),
+      // },
     },
     color: COLOR_PLATE_10,
     // animation: {
@@ -77,9 +78,10 @@ const Statistics: React.FC<StatisticsTypes> = ({ users }) => {
 //     }),
 // },
 meta: {
-  'value': {type: 'log'}
+  'value': {type: 'log', min: 1, sale: "auto" },
 },
 };
+
 
 
   return <div > <Divider plain>all hosted players information</Divider> {loading? <Spin style={{width: "100%"}} /> :  <Line {...config}  /> } <Divider /></div> ;

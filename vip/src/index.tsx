@@ -16,9 +16,7 @@ root.render(
   
   <Provider store={store}>
     <BrowserRouter>
-    {/* {isLoggedIn()}? */}
       <App />
-  {/* <LoginForm /> */}
     </BrowserRouter>
   </Provider> 
 );

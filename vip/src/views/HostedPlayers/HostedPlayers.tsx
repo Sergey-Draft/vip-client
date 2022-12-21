@@ -17,13 +17,18 @@ import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { ThunkDispatch } from "redux-thunk";
 import { useDispatch } from "react-redux";
 import { AnyAction } from "redux";
+import { useNavigate } from "react-router-dom";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { AppStateType } from "../../redux/store";
 import { fetchHostedUsers } from "../../redux/action-creators/user";
 import Spinner from "../../components/Spinner/Spinner";
-import PersonalKPI from "../../components/personalKPI/personalKPI";
+import PersonalKPI2 from "../../components/personalKPI/personalKPI";
+
+
 
 const HostedPlayers: React.FC = () => {
+
+  console.log('RENDERED')
 
 interface DataType {
   user_id: React.Key;
@@ -44,6 +49,7 @@ interface DataType {
   const { Title } = Typography;
 
   const { hosted, error, loading } = useTypedSelector((state) => state.hostedPlayers);
+  const navigate = useNavigate()
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -52,7 +58,8 @@ interface DataType {
   const [editingPlayer, setEditingPlayer] = useState<DataType>(initialDataType);
 
 
-  const [kpiToggle, setKPIToggle] = React.useState(false)
+  const [kpiToggle, setKPIToggle] = React.useState(false);
+  const [rowData, setRowData] = React.useState({});
 
   const handleShowKPI = () => {
     setKPIToggle(!kpiToggle)
@@ -88,12 +95,15 @@ interface DataType {
     setEditingPlayer({ ...record });
   };
 
+  const handleSendMessage = (record: any) => {
+    navigate(`/app/message-sender/${record.user_id}`,{ replace: true , state: record })
+  }
+
   const columns: ColumnsType<DataType> = [
     {
       title: "ID",
       dataIndex: "user_id",
       sorter: true,
-      fixed: "left",
     }, 
     {
       title: "all deposit",
@@ -126,8 +136,10 @@ interface DataType {
     },
     {
       title: "Send message",
-      render: () => (
-        <Button type="primary" size="small">
+      render: (record) => (
+        
+        <Button type="primary" size="small" onClick={ ()=> {
+          handleSendMessage(record)}} > 
           Send e-mail
         </Button>
       ),
@@ -181,7 +193,7 @@ interface DataType {
       <Title level={2} >Hello, {nickName}</Title>
       <Button block onClick={handleShowKPI}> {kpiToggle? "Hide" : "Show" } hosted players information</Button>
       <div className={kpiToggle? "kpi_wrapper personal_kpi-show": "kpi_wrapper personal_kpi-hide"} >
-       <PersonalKPI  /> 
+       <PersonalKPI2 /> 
       </div>
       <Divider style={{marginTop: "6%"}} plain>Hosted Players</Divider>
       <Table
@@ -189,6 +201,12 @@ interface DataType {
           type: "checkbox",
           ...rowSelection,
         }}
+        onRow={(record, rowIndex) => ({
+            onClick: event => {
+              console.log(record, event)
+              setRowData(record)
+            } 
+          })}
         loading={data.length === 0}
         columns={columns}
         dataSource={data}
@@ -249,4 +267,4 @@ interface DataType {
   );
 };
 
-export default HostedPlayers;
+export default React.memo(HostedPlayers);
