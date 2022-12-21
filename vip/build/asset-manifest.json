@@ -1,7 +1,10 @@
 {
   "files": {
-    "main.css": "/static/css/main.6587549f.css",
-    "main.js": "/static/js/main.ad5ab006.js",
+    "main.css": "/static/css/main.aa6d294d.css",
+    "main.js": "/static/js/main.6bac9432.js",
+    "static/media/jivosite.png": "/static/media/jivosite.b0f2365c5bacd0701698.png",
+    "static/media/telegram.png": "/static/media/telegram.2fbc24aa78451995429a.png",
+    "static/media/mailchimp.svg": "/static/media/mailchimp.d6e30a4125ec01a1f685ef5bedcd81a2.svg",
     "static/media/jivosite.webp": "/static/media/jivosite.cd7771c063eaeb07fe2a.webp",
     "static/media/bigquery.svg": "/static/media/bigquery.720c13170015478ead0aa99ae8476081.svg",
     "static/media/intercom.svg": "/static/media/intercom.47d99792d2081a3047427ddabbf9307d.svg",
@@ -9,7 +12,7 @@
     "static/media/clickhouse.svg": "/static/media/clickhouse.57b884c9a1785bb3cb13d4e4a34d39d9.svg"
   },
   "entrypoints": [
-    "static/css/main.6587549f.css",
-    "static/js/main.ad5ab006.js"
+    "static/css/main.aa6d294d.css",
+    "static/js/main.6bac9432.js"
   ]
 }
