@@ -20,6 +20,7 @@ import ModalQuery from "../../components/ModalQuery/ModalQuery";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { AppStateType } from "../../redux/store";
 import { fetchConnections } from "../../redux/action-creators/connections";
+import ModalJivoIntegration from "../../components/ModalJivoIntegration/ModalJivoIntegration";
 
 interface DataType {
   connections: ListServerConnectionsType[];
@@ -42,7 +43,7 @@ interface ListServerQueriesType {
 const listIcons = [
   // { icon: clickHouse },
   { icon: bigquery },
-  { icon: jivosite },
+  // { icon: jivosite },
   { icon: intercom },
 ];
 
@@ -54,6 +55,7 @@ const initialDataType = {
 const Connections = () => {
   const [isVisibleDatabase, setIsVisibleDatabase] = useState<boolean>(false);
   const [showModal, setShowModal] = useState(false);
+  const [showJivoModal, setShowJivoModal] = useState(false);
   const [showModalQuery, setShowModalQuery] = useState(false);
   const [data, setData] = useState<any>([]);
   const [isEditingDatabase, setIsEditingDatabase] = useState<boolean>(false);
@@ -206,6 +208,10 @@ const Connections = () => {
     setShowModalQuery((prev) => !prev);
   };
 
+  const handleJivoModalClick = () => {
+    setShowJivoModal((prev) => !prev)
+  }
+
   return (
     <>
       <Title level={4}>List of connections</Title>
@@ -271,6 +277,28 @@ const Connections = () => {
               </div>
             </ButtonIcon>
             <ButtonIcon
+              onClick={handleJivoModalClick}
+              className="button__connections"
+            >
+              <div
+                style={{
+                  width: "60px",
+                  height: "60px",
+                  display: "flex",
+                }}
+              >
+                <img src={jivosite} alt={jivosite} />
+                {/* {listIcons.map((item) => (
+                  <img
+                    key={item.icon}
+                    src={item.icon}
+                    style={{ width: "100%", marginLeft: "20px" }}
+                    alt={item.icon}
+                  />
+                ))} */}
+              </div>
+            </ButtonIcon>
+            <ButtonIcon
               // onClick={handleModalClick}
               className="button__connections"
             >
@@ -294,6 +322,9 @@ const Connections = () => {
           </div>
           {showModal && (
             <ModalClickHouse dataForEditDatabase={dataForEditDatabase} />
+          )}
+                    {showJivoModal && (
+            <ModalJivoIntegration />
           )}
         </div>
       )}

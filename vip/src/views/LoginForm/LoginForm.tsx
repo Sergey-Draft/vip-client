@@ -3,18 +3,13 @@ import { LockOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, Checkbox, Form, Input, Modal } from "antd";
 import "./LoginForm.scss";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import { useDispatch } from "react-redux";
 import { AnyAction } from "redux";
 import { ThunkDispatch } from "redux-thunk";
 import loginAPI from "../../api/loginApi";
 import { setAuthToken } from "../../configs/axiosConfigDefault";
 import { AppStateType } from "../../redux/store";
-import { fetchEntities } from "../../redux/action-creators/entities";
 
-// type LoginPropType = {
-//   isModalOpen?: boolean;
-// };
 
 const LoginForm: React.FC = () => {
   const navigate = useNavigate();
@@ -23,12 +18,6 @@ const LoginForm: React.FC = () => {
   const [confirmLoading, setConfirmLoading] = React.useState(false);
   // const [modalText, setModalText] = React.useState("Content of the modal");
 
-  const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
-
-  const showModal = () => {
-    setOpen(true);
-  };
-
   const handleOk = () => {
     // setModalText("The modal will be closed after two seconds");
     setConfirmLoading(true);
@@ -36,7 +25,7 @@ const LoginForm: React.FC = () => {
       setOpen(false);
       setConfirmLoading(false);
       navigate("/");
-    }, 2000);
+    }, 500);
   };
 
   const handleCancel = () => {
@@ -67,19 +56,11 @@ const LoginForm: React.FC = () => {
     loginPayload.append("username", values.username);
     loginPayload.append("password", values.password);
 
-    // {
-    //   username: "ekaterinak@tachyon-analytics.com",
-    //   password: "123"
-    // };
-
-    // https://cors-anywhere.herokuapp.com/
 
     loginAPI
       .AuthMe(loginPayload)
       .then((response: any) => {
         console.log(response.data.access_token);
-        // console.log('from storage', JSON.parse(getJwtTokenFromStorage() || ""))
-        // eslint-disable-next-line @typescript-eslint/naming-convention
         const token = response.data.access_token;
         setJwtTokenToStorage(token);
         // console.log('from storage now', JSON.parse(getJwtTokenFromStorage() || ""))

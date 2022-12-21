@@ -10,4 +10,6 @@ export default {
   saveQuery: (data: any) => axios.post("send_query", data),
   updateQuery: (data: any) => axios.post("update_query", data),
   deleteQuery: (data: any) => axios.post("delete_query", data),
+
+  getJivoID: () => axios.get("get_url_jivosite"),
 };
