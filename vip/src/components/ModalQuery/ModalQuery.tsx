@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 /* eslint-disable consistent-return */
 import React, { useState, useEffect } from "react";
 import { Button, Input, Modal } from "antd";
@@ -5,9 +6,7 @@ import Title from "antd/es/typography/Title";
 import { AnyAction } from "redux";
 import { useDispatch } from "react-redux";
 import { ThunkDispatch } from "redux-thunk";
-import { text } from "stream/consumers";
 import moment from "moment";
-import FormClickHouse from "../FormClickHouse/FormClickHouse";
 import SelectComponent from "../SelectComponent/SelectComponent";
 import { AppStateType } from "../../redux/store";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
@@ -30,7 +29,25 @@ const optionsFunction = [
   },
 ];
 
-const ModalClickHouse = () => {
+type ModalClickHouseType = {
+  dataForEditQuery:
+    | {
+        connection_function: string;
+        connection_id: string;
+        connection_name: string;
+        date: string;
+        function_id: string;
+        sql_query: string;
+        valid: boolean;
+      }
+    | undefined;
+  isUpdate: boolean;
+};
+
+const ModalClickHouse = ({
+  dataForEditQuery,
+  isUpdate,
+}: ModalClickHouseType) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
   const [inputValue, setInputValue] = useState<string>("");
   const [selectName, setSelectName] = useState<any>("");
@@ -92,6 +109,11 @@ const ModalClickHouse = () => {
     setIsModalOpen(false);
   };
 
+  const handleUpdate = () => {
+    setIsModalOpen(false);
+    console.log("UPDATE");
+  };
+
   const handleCancel = () => {
     setIsModalOpen(false);
   };
@@ -146,9 +168,15 @@ const ModalClickHouse = () => {
               Cancel
             </Button>
 
-            <Button key="submit" type="primary" onClick={handleFinish}>
-              Save
-            </Button>
+            {isUpdate ? (
+              <Button key="submit" type="primary" onClick={handleUpdate}>
+                Update
+              </Button>
+            ) : (
+              <Button key="submit" type="primary" onClick={handleFinish}>
+                Save
+              </Button>
+            )}
           </div>
         </div>,
       ]}
@@ -166,12 +194,20 @@ const ModalClickHouse = () => {
       >
         <SelectComponent
           options={listSelectName}
-          defaultValue="Connection name"
+          disabled={isUpdate}
+          defaultValue={
+            dataForEditQuery
+              ? dataForEditQuery.connection_name
+              : "Connection name"
+          }
           onChange={handleSelectNameChange}
         />
         <SelectComponent
           options={optionsFunction}
-          defaultValue="Function"
+          disabled={isUpdate}
+          defaultValue={
+            dataForEditQuery ? dataForEditQuery.connection_function : "Function"
+          }
           onChange={handleSelectFunctionChange}
           className="select"
         />
@@ -181,6 +217,7 @@ const ModalClickHouse = () => {
 
         <TextArea
           rows={6}
+          defaultValue={dataForEditQuery ? dataForEditQuery.sql_query : ""}
           placeholder="SQL Query:"
           onChange={handleInputChange}
           name={inputValue}

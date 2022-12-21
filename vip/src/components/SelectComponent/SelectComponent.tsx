@@ -21,6 +21,7 @@ interface SelectComponentType {
       | (BaseOptionType | DefaultOptionType)[]
   ) => void;
   className?: string;
+  disabled?: boolean;
 }
 
 const SelectComponent = ({
@@ -28,17 +29,20 @@ const SelectComponent = ({
   defaultValue,
   onChange,
   className,
+  disabled,
 }: SelectComponentType) => (
   <Select
     defaultValue={defaultValue}
     style={{ width: 200 }}
     onChange={onChange}
     options={options}
+    disabled={disabled}
   />
 );
 
 SelectComponent.defaultProps = {
   className: "select",
+  disabled: true,
 };
 
 export default SelectComponent;

@@ -60,13 +60,38 @@ export const sendConnections =
       const response = await connectionsApi.saveConnections(formData);
       dispatch({
         type: ConnectionsActionTypes.SEND_CONNECTIONS_SUCCESS,
-        // payload: response.data,
-        payload: formData,
+        payload: response.data,
+        // payload: formData,
       });
     } catch (e) {
       dispatch({
         type: ConnectionsActionTypes.SEND_CONNECTIONS_ERROR,
         payload: "Error in saving connections",
+      });
+    }
+  };
+
+export const updateConnections =
+  (formData: any) => async (dispatch: Dispatch<ConnectionsAction>) => {
+    try {
+      dispatch({
+        type: ConnectionsActionTypes.UPDATE_CONNECTIONS,
+        payload: formData,
+      });
+      // const response = await axios.post(
+      //   "https://jsonplaceholder.typicode.com/posts",
+      //   formData
+      // );
+      const response = await connectionsApi.updateConnections(formData);
+      dispatch({
+        type: ConnectionsActionTypes.UPDATE_CONNECTIONS_SUCCESS,
+        payload: response.data,
+        // payload: formData,
+      });
+    } catch (e) {
+      dispatch({
+        type: ConnectionsActionTypes.UPDATE_CONNECTIONS_ERROR,
+        payload: "Error in update connections",
       });
     }
   };

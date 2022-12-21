@@ -14,23 +14,43 @@ import "./FormClickHouse.scss";
 
 interface FormClickHouseType {
   dataConnection: (data: any) => void;
+  dataForEditDatabase: any;
 }
 
-const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
+const FormClickHouse = ({
+  dataConnection,
+  dataForEditDatabase,
+}: FormClickHouseType) => {
   const [answerTest, setAnswerTest] = useState<boolean>(false);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const { answer } = useTypedSelector((state) => state.connections);
 
+  console.log("dataForEditDatabase", dataForEditDatabase);
+
   const onFinish = (values: any) => {
+    // console.log("values", values);
     const result = {
+      connection_id: dataForEditDatabase.connection_id,
       connector_type: "clickhouse",
-      ...values,
+      connection_name: values.connection_name,
+      data: {
+        user: values.user,
+        password: values.password,
+        port: values.port,
+        host: values.host,
+      },
     };
+    // const result = {
+    //   connector_type: "clickhouse",
+    //   ...values,
+    // };
     dataConnection(result);
     dispatch(testConnections(result));
     setAnswerTest(true);
+
+    console.log("test connection result", result);
   };
 
   const onFinishFailed = (errorInfo: any) => {
@@ -50,6 +70,9 @@ const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
       <Form.Item
         label="Name"
         name="connection_name"
+        initialValue={
+          dataForEditDatabase ? dataForEditDatabase.connection_name : ""
+        }
         rules={[{ required: true, message: "Please input name of database!" }]}
       >
         <Input />
@@ -58,6 +81,7 @@ const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
       <Form.Item
         label="Host"
         name="host"
+        initialValue={dataForEditDatabase ? dataForEditDatabase.data.host : ""}
         rules={[{ required: true, message: "Please input host!" }]}
       >
         <Input />
@@ -66,6 +90,7 @@ const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
       <Form.Item
         label="Port"
         name="port"
+        initialValue={dataForEditDatabase ? dataForEditDatabase.data.port : ""}
         rules={[{ required: true, message: "Please input port!" }]}
       >
         <Input />
@@ -74,6 +99,9 @@ const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
       <Form.Item
         label="Database/ Schema:"
         name="database"
+        initialValue={
+          dataForEditDatabase ? dataForEditDatabase.connection_name : ""
+        }
         rules={[{ required: true, message: "Please input database/schema!" }]}
       >
         <Input />
@@ -82,6 +110,7 @@ const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
       <Form.Item
         label="Username"
         name="user"
+        initialValue={dataForEditDatabase ? dataForEditDatabase.data.user : ""}
         rules={[{ required: true, message: "Please input your username!" }]}
       >
         <Input />
@@ -90,6 +119,9 @@ const FormClickHouse = ({ dataConnection }: FormClickHouseType) => {
       <Form.Item
         label="Password"
         name="password"
+        initialValue={
+          dataForEditDatabase ? dataForEditDatabase.data.password : ""
+        }
         rules={[{ required: true, message: "Please input your password!" }]}
       >
         <Input.Password />

@@ -7,9 +7,12 @@ import { AnyAction } from "redux";
 import { useDispatch } from "react-redux";
 import FormClickHouse from "../FormClickHouse/FormClickHouse";
 import { AppStateType } from "../../redux/store";
-import { sendConnections } from "../../redux/action-creators/connections";
+import {
+  sendConnections,
+  updateConnections,
+} from "../../redux/action-creators/connections";
 
-const ModalClickHouse = () => {
+const ModalClickHouse = ({ dataForEditDatabase, isUpdate }: any) => {
   const [isModalOpen, setIsModalOpen] = useState(true);
   const [formData, setFormData] = useState<null | Record<string, unknown>>(
     null
@@ -22,6 +25,12 @@ const ModalClickHouse = () => {
 
     dispatch(sendConnections(formData));
     console.log("SEND TO SERVER", formData);
+  };
+
+  const handleUpdate = () => {
+    setIsModalOpen(false);
+    console.log("UPDATE");
+    dispatch(updateConnections(formData));
   };
 
   const handleCancel = () => {
@@ -37,27 +46,46 @@ const ModalClickHouse = () => {
       open={isModalOpen}
       onOk={handleOk}
       onCancel={handleCancel}
-      footer={[
-        <Button key="back" onClick={handleCancel}>
-          Cancel
-        </Button>,
-        <Button
-          key="submit"
-          type="primary"
-          onClick={handleOk}
-          disabled={!formData}
-        >
-          Save
-        </Button>,
-      ]}
+      footer={
+        isUpdate
+          ? [
+              <Button key="back" onClick={handleCancel}>
+                Cancel
+              </Button>,
+              <Button
+                key="submit"
+                type="primary"
+                onClick={handleUpdate}
+                disabled={!formData}
+              >
+                Update
+              </Button>,
+            ]
+          : [
+              <Button key="back" onClick={handleCancel}>
+                Cancel
+              </Button>,
+              <Button
+                key="submit"
+                type="primary"
+                onClick={handleOk}
+                disabled={!formData}
+              >
+                Save
+              </Button>,
+            ]
+      }
     >
       <Title level={4} style={{ textAlign: "center" }}>
-        Connect to a database
+        Connect to Clickhouse
       </Title>
 
       <div>
-        <Title level={5}>Clickhouse connection settings</Title>
-        <FormClickHouse dataConnection={dataConnection} />
+        {/* <Title level={5}>Clickhouse connection settings</Title> */}
+        <FormClickHouse
+          dataConnection={dataConnection}
+          dataForEditDatabase={dataForEditDatabase}
+        />
       </div>
     </Modal>
   );

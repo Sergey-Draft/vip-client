@@ -71,6 +71,24 @@ export const connectionsReducer = (
         loading: true,
         error: action.payload,
       };
+    case ConnectionsActionTypes.UPDATE_CONNECTIONS:
+      return {
+        ...state,
+      };
+    case ConnectionsActionTypes.UPDATE_CONNECTIONS_SUCCESS:
+      return {
+        ...state,
+        // connections: {
+        //   connections: state.connections.connections.concat([action.payload]),
+        //   datasources: state.connections.datasources,
+        // },
+      };
+    case ConnectionsActionTypes.UPDATE_CONNECTIONS_ERROR:
+      return {
+        ...state,
+        loading: true,
+        error: action.payload,
+      };
     case ConnectionsActionTypes.TEST_QUERY:
       return {
         ...state,

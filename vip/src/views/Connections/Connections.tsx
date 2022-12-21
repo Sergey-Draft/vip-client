@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from "react";
 import Title from "antd/es/typography/Title";
-import { Button, Table, Tag } from "antd";
+import { Button, Input, Popconfirm, Table, Tag } from "antd";
 import { ColumnsType } from "antd/es/table";
 
 import "./Connections.scss";
 import { ThunkDispatch } from "redux-thunk";
 import { AnyAction } from "redux";
 import { useDispatch } from "react-redux";
-import { ConsoleSqlOutlined } from "@ant-design/icons";
+
+import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import Modal from "antd/es/modal/Modal";
 import clickHouse from "../../assets/icons/clickhouse.svg";
 import intercom from "../../assets/icons/intercom.svg";
 import jivosite from "../../assets/icons/jivosite.webp";
@@ -38,24 +40,36 @@ interface ListServerQueriesType {
 }
 
 const listIcons = [
-  { icon: clickHouse },
+  // { icon: clickHouse },
   { icon: bigquery },
   { icon: jivosite },
   { icon: intercom },
 ];
+
+const initialDataType = {
+  connections: [],
+  datasources: [],
+};
 
 const Connections = () => {
   const [isVisibleDatabase, setIsVisibleDatabase] = useState<boolean>(false);
   const [showModal, setShowModal] = useState(false);
   const [showModalQuery, setShowModalQuery] = useState(false);
   const [data, setData] = useState<any>([]);
+  const [isEditingDatabase, setIsEditingDatabase] = useState<boolean>(false);
+  const [isEditingQuery, setIsEditingQuery] = useState<boolean>(false);
+  const [editingDatabase, setEditingDatabase] =
+    useState<DataType>(initialDataType);
+  const [dataForEditQuery, setDataForEditQuery] = useState<any>();
+  const [dataForEditDatabase, setDataForEditDatabase] = useState<any>();
 
   const listServerConnections = data.connections;
   const listServerQueries = data.datasources;
 
-  const { connections, error, loading } = useTypedSelector(
-    (state) => state.connections
-  );
+  console.log("data", data);
+  // console.log("dataForEditQuery >>>>>>>>>>", dataForEditQuery);
+
+  const { connections } = useTypedSelector((state) => state.connections);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -67,6 +81,36 @@ const Connections = () => {
     setData(connections);
   }, [connections]);
 
+  const onDeleteDatabase = (record: { connection_id: string }) => {
+    console.log("record delete", record);
+    // setData((prev) =>
+    //   prev.filter((item) => item.connection_id !== record.connection_id)
+    // );
+  };
+
+  const onEditDatabase = (record: any) => {
+    setIsEditingDatabase((prev) => !prev);
+    // setEditingDatabase({ ...record });
+    setDataForEditDatabase({ ...record });
+  };
+
+  const onDeleteQuery = (record: { function_id: string }) => {
+    console.log("record delete", record);
+    // setData((prev) =>
+    //   prev.filter((item) => item.function_id !== record.function_id)
+    // );
+  };
+
+  const onEditQuery = (record: any) => {
+    setIsEditingQuery((prev) => !prev);
+    setDataForEditQuery({ ...record });
+  };
+
+  // const resetEditing = () => {
+  //   setIsEditing(false);
+  //   setEditingDatabase(initialDataType);
+  // };
+
   const columns: ColumnsType<ListServerConnectionsType> = [
     {
       title: "Name (database)",
@@ -76,11 +120,30 @@ const Connections = () => {
       title: "Connector type",
       dataIndex: "connector_type",
     },
+    {
+      title: "Actions",
+      render: (record) => (
+        <>
+          <EditOutlined
+            onClick={() => {
+              console.log("record", record);
+              onEditDatabase(record);
+            }}
+          />
+          <Popconfirm
+            title="Sure to delete?"
+            onConfirm={() => onDeleteDatabase(record)}
+          >
+            <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} />
+          </Popconfirm>
+        </>
+      ),
+    },
   ];
 
   const columnsQuery: ColumnsType<ListServerQueriesType> = [
     {
-      title: "Connection name",
+      title: "Name datasources",
       dataIndex: "connection_name",
     },
     {
@@ -110,6 +173,25 @@ const Connections = () => {
         );
       },
     },
+    {
+      title: "Actions",
+      render: (record) => (
+        <>
+          <EditOutlined
+            onClick={() => {
+              console.log("record", record);
+              onEditQuery(record);
+            }}
+          />
+          <Popconfirm
+            title="Sure to delete?"
+            onConfirm={() => onDeleteQuery(record)}
+          >
+            <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} />
+          </Popconfirm>
+        </>
+      ),
+    },
   ];
 
   const handleClick = () => {
@@ -135,6 +217,9 @@ const Connections = () => {
         pagination={false}
         size="middle"
       />
+      {isEditingDatabase && (
+        <ModalClickHouse dataForEditDatabase={dataForEditDatabase} isUpdate />
+      )}
       {!isVisibleDatabase && (
         <div
           style={{
@@ -174,6 +259,28 @@ const Connections = () => {
                   display: "flex",
                 }}
               >
+                <img src={clickHouse} alt={clickHouse} />
+                {/* {listIcons.map((item) => (
+                  <img
+                    key={item.icon}
+                    src={item.icon}
+                    style={{ width: "100%", marginLeft: "20px" }}
+                    alt={item.icon}
+                  />
+                ))} */}
+              </div>
+            </ButtonIcon>
+            <ButtonIcon
+              // onClick={handleModalClick}
+              className="button__connections"
+            >
+              <div
+                style={{
+                  width: "60px",
+                  height: "60px",
+                  display: "flex",
+                }}
+              >
                 {listIcons.map((item) => (
                   <img
                     key={item.icon}
@@ -185,7 +292,9 @@ const Connections = () => {
               </div>
             </ButtonIcon>
           </div>
-          {showModal && <ModalClickHouse />}
+          {showModal && (
+            <ModalClickHouse dataForEditDatabase={dataForEditDatabase} />
+          )}
         </div>
       )}
       <Title level={4}>Datasources table</Title>
@@ -197,6 +306,9 @@ const Connections = () => {
         pagination={false}
         size="middle"
       />
+      {isEditingQuery && (
+        <ModalQuery dataForEditQuery={dataForEditQuery} isUpdate />
+      )}
       <div
         style={{
           marginTop: "20px",
@@ -206,13 +318,26 @@ const Connections = () => {
         }}
       >
         <Title level={4} style={{ margin: "10px" }}>
-          New connection
+          New datasource
         </Title>
         <Button type="primary" onClick={handleOpenModalClick}>
           Add
         </Button>
       </div>
-      {showModalQuery && <ModalQuery />}
+      {showModalQuery && (
+        <ModalQuery
+          isUpdate={false}
+          dataForEditQuery={{
+            connection_id: "",
+            function_id: "",
+            connection_name: "",
+            connection_function: "",
+            date: "",
+            sql_query: "",
+            valid: true,
+          }}
+        />
+      )}
     </>
   );
 };
