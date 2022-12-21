@@ -78,10 +78,10 @@ export const connectionsReducer = (
     case ConnectionsActionTypes.UPDATE_CONNECTIONS_SUCCESS:
       return {
         ...state,
-        connections: {
-          connections: state.connections.connections.concat([action.payload]),
-          datasources: state.connections.datasources,
-        },
+        // connections: {
+        //   connections: state.connections.connections.concat([action.payload]),
+        //   datasources: state.connections.datasources,
+        // },
       };
     case ConnectionsActionTypes.UPDATE_CONNECTIONS_ERROR:
       return {

@@ -30,8 +30,9 @@ const FormClickHouse = ({
   console.log("dataForEditDatabase", dataForEditDatabase);
 
   const onFinish = (values: any) => {
-    console.log("values", values);
+    // console.log("values", values);
     const result = {
+      connection_id: dataForEditDatabase.connection_id,
       connector_type: "clickhouse",
       connection_name: values.connection_name,
       data: {
@@ -48,6 +49,8 @@ const FormClickHouse = ({
     dataConnection(result);
     dispatch(testConnections(result));
     setAnswerTest(true);
+
+    console.log("test connection result", result);
   };
 
   const onFinishFailed = (errorInfo: any) => {
