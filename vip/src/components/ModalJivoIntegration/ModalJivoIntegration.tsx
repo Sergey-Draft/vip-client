@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import React, { useState } from "react";
-import { Button, Modal } from "antd";
+import { Button, Form, Input, Modal } from "antd";
 import Title from "antd/es/typography/Title";
 import { ThunkDispatch } from "redux-thunk";
 import { AnyAction } from "redux";
@@ -13,50 +13,77 @@ import {
 } from "../../redux/action-creators/connections";
 import { connectionsApi } from "../../api";
 
-const ModalJivoIntegration = () => {
-  const [isModalOpen, setIsModalOpen] = useState(true);
-  const [formData, setFormData] = useState<null | Record<string, unknown>>(
-    null
-  );
+interface ModalJivoTypes {
+  uniqueJivoURL: {
+    URL: string;
+    error: string;
+  };
+}
 
-  const [jivoData, setJivoData] = React.useState({
-    uniqueID: "",
+const ModalJivoIntegration: React.FC = () => {
+  const [isModalOpen, setIsModalOpen] = useState(true);
+  const [connectionName, setConnectionName] = useState<string>("");
+  const [testResult, setTestResult] = useState("");
+  const [saveResult, setSaveResult] = useState("");
+
+  const connector_type = "jivosite";
+
+  const [uniqueJivoURL, setJivoURL] = useState({
+    URL: "",
     error: "",
-    test: "",
   });
+
+  React.useEffect (()=> {
+    connectionsApi
+      .getJivoURL()
+      .then((response) => {
+        setJivoURL((prev) => ({ ...prev, URL: response.data }));
+        console.log("jivodata", uniqueJivoURL);
+      })
+
+      .catch((error) => {
+        setJivoURL((prev) => ({ ...prev, error: error.message }));
+        console.log("jivodata", uniqueJivoURL);
+      });
+  },[])
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const handleOk = () => {
     // setIsModalOpen(false);
-    connectionsApi
-      .getJivoID()
-      .then((data) => {
-        setJivoData((prev) => ({ ...prev, uniqueID: data.data }));
-        console.log("jivodata", jivoData);
-      })
-
-      .catch((error) => {
-        setJivoData((prev) => ({ ...prev, error: error.message }));
-        console.log("jivodata", jivoData);
-      });
+    // connectionsApi
+    //   .getJivoID()
+    //   .then((data) => {
+    //     setJivoData((prev) => ({ ...prev, uniqueID: data.data }));
+    //     console.log("jivodata", jivoData);
+    //   })
+    //   .catch((error) => {
+    //     setJivoData((prev) => ({ ...prev, error: error.message }));
+    //     console.log("jivodata", jivoData);
+    //   });
   };
 
   const handleCancel = () => {
-    setJivoData({
-      uniqueID: "",
-      error: "",
-      test: "",
-    })
+    connectionsApi.removeJivoURL({url:uniqueJivoURL.URL})
     setIsModalOpen(false);
+    // removeJivoURL({
+    //   URL: "",
+    //   error: "",
+    // });
   };
-
-  const dataConnection = (data: any) => {
-    setFormData(data);
-  };
-
   const handleTest = () => {
-    console.log('i am the test')
+    console.log("i am the test");
+    connectionsApi.testConnections({connection_name: connectionName, connector_type})
+    .then(data => setTestResult(data.data))
+  };
+
+  const handleSave = () => {
+    console.log("i am the save");
+    const formData = new FormData()
+    formData.append("connection_name", connectionName);
+    formData.append("connector_type", connector_type);
+    dispatch(sendConnections(formData)) 
+    // .then(data => setSaveResult(data.data))
   }
 
   return (
@@ -64,36 +91,51 @@ const ModalJivoIntegration = () => {
       open={isModalOpen}
       onOk={handleOk}
       onCancel={handleCancel}
-      footer= {
-        
-        (jivoData.uniqueID || jivoData.error)? [
-          <Button key="test" onClick={handleTest}>
-          test jivosite
-        </Button>,
-        ]:
-        [
-        <Button key="back" onClick={handleCancel}>
-          Cancel
-        </Button>,
-        <Button key="get-id" type="primary" onClick={handleOk}>
-          Get url with uniqueID
-        </Button>,
-      ]}
+      footer={ testResult? [
+        <Button key="save" onClick={handleSave} >
+        Save
+      </Button>,
+      ] : [
+              <Button key="test" onClick={handleTest}>
+                test jivo
+              </Button>,
+            ]
+      }
     >
       <Title level={4} style={{ textAlign: "center" }}>
         Connect to Jivosite
       </Title>
 
       <div>
-        {jivoData.uniqueID || jivoData.error ? 
-              <p> your url : {jivoData.uniqueID || jivoData.error}  </p>  :<><p>
-             You must specify in your jivo application ( integration settings for
-            developers ) the url of our system with a unique identifier:
-          </p><p>https://acit.by/api/v1/jivosite/uniqueID</p></>  
-        }
-
+        {uniqueJivoURL.error && <p>{uniqueJivoURL.error}</p>}
+        {uniqueJivoURL.URL && (
+          <>
+            <p>You need to set up jivo integration</p>
+            <p>Enter connection name:</p>
+            <div style={{ display: "flex", flexDirection: "row" }}>
+              connection name:{" "}
+              <Input
+                style={{ width: "80%" }}
+                value={connectionName}
+                status={connectionName ? undefined : "error"}
+                placeholder="connection name"
+                required
+                onChange={(e) => {
+                  setConnectionName(e.target.value);
+                  console.log(connectionName);
+                }}
+              />
+            </div>
+            <p>
+              {" "}
+              You must specify in your jivo application. The url of our system
+              with a unique identifier: {uniqueJivoURL.URL}
+            </p>
+            <p> jivo api instruction: </p>
+            <p> integration settings for developers :</p>
+          </>
+        )}
       </div>
-
     </Modal>
   );
 };

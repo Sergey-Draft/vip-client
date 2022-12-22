@@ -11,5 +11,6 @@ export default {
   updateQuery: (data: any) => axios.post("update_query", data),
   deleteQuery: (data: any) => axios.post("delete_query", data),
 
-  getJivoID: () => axios.get("get_url_jivosite"),
-};
+  getJivoURL: () => axios.get("get_url_jivosite"),
+  removeJivoURL: (url: any) => axios.post("remove_jivosite_url", url),
+ };

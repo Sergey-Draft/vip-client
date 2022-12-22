@@ -21,6 +21,7 @@ import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { AppStateType } from "../../redux/store";
 import { fetchConnections } from "../../redux/action-creators/connections";
 import ModalJivoIntegration from "../../components/ModalJivoIntegration/ModalJivoIntegration";
+import { connectionsApi } from "../../api";
 
 interface DataType {
   connections: ListServerConnectionsType[];
@@ -64,6 +65,10 @@ const Connections = () => {
     useState<DataType>(initialDataType);
   const [dataForEditQuery, setDataForEditQuery] = useState<any>();
   const [dataForEditDatabase, setDataForEditDatabase] = useState<any>();
+  // const [uniqueJivoURL, setJivoURL] = useState({
+  //   URL: "",
+  //   error: "",
+  // });
 
   const listServerConnections = data.connections;
   const listServerQueries = data.datasources;
@@ -208,9 +213,20 @@ const Connections = () => {
     setShowModalQuery((prev) => !prev);
   };
 
-  const handleJivoModalClick = () => {
-    setShowJivoModal((prev) => !prev)
-  }
+  const handleJivoClick = () => {
+    setShowJivoModal((prev) => !prev);
+    // connectionsApi
+    //   .getJivoURL()
+    //   .then((response) => {
+    //     setJivoURL((prev) => ({ ...prev, URL: response.data }));
+    //     console.log("jivodata", uniqueJivoURL);
+    //   })
+
+    //   .catch((error) => {
+    //     setJivoURL((prev) => ({ ...prev, error: error.message }));
+    //     console.log("jivodata", uniqueJivoURL);
+    //   });
+  };
 
   return (
     <>
@@ -277,7 +293,7 @@ const Connections = () => {
               </div>
             </ButtonIcon>
             <ButtonIcon
-              onClick={handleJivoModalClick}
+              onClick={handleJivoClick}
               className="button__connections"
             >
               <div
@@ -323,7 +339,7 @@ const Connections = () => {
           {showModal && (
             <ModalClickHouse dataForEditDatabase={dataForEditDatabase} />
           )}
-                    {showJivoModal && (
+          {showJivoModal && (
             <ModalJivoIntegration />
           )}
         </div>
