@@ -101,8 +101,9 @@ const Connections = () => {
     setDataForEditDatabase({ ...record });
   };
 
-  const onDeleteQuery = (record: { function_id: string }) => {
+  const onDeleteQuery = (record: any) => {
     console.log("record delete", record);
+    connectionsApi.deleteQuery({connection_id: record.connection_id } );
     // setData((prev) =>
     //   prev.filter((item) => item.function_id !== record.function_id)
     // );
@@ -139,7 +140,7 @@ const Connections = () => {
           />
           <Popconfirm
             title="Sure to delete?"
-            onConfirm={() => onDeleteDatabase(record)}
+            onConfirm={() => onDeleteQuery(record)}
           >
             <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} />
           </Popconfirm>

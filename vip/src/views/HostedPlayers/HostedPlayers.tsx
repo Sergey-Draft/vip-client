@@ -7,9 +7,7 @@ import {
   Input,
   Modal,
   Popconfirm,
-  // Select,
   Table,
-  // Tag,
   Typography,
 } from "antd";
 import { ColumnsType } from "antd/es/table";
@@ -28,7 +26,7 @@ import PersonalKPI2 from "../../components/personalKPI/personalKPI";
 
 const HostedPlayers: React.FC = () => {
 
-  console.log('RENDERED')
+  // console.log('RENDERED')
 
 interface DataType {
   user_id: React.Key;
