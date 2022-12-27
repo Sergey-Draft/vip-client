@@ -13,12 +13,26 @@ export const setAuthToken = (token: any) => {
   } else delete axios.defaults.headers.common["Authorization"];
 };
 
+
 // global error handling
 axios.interceptors.response.use(
   (response) => response,
   (error) => {
-    console.error(error.response.message || "Ошибка доступа");
-
+      switch (error.response?.status) {
+        case 401:
+          localStorage.removeItem("acrm-vip-user");
+          localStorage.removeItem("acrm-vip-user-password");
+          localStorage.removeItem("jwt");
+          window.location.pathname = "/app/session-closed"
+          console.error(error.response?.data.message || "session is closed");
+          break;
+        default:
+          console.error(
+            error.response?.data.message || "Ошибка получения данных"
+          );
+          console.log(error);
+          break;
+      }
     return Promise.reject(error);
   }
 );

@@ -6,11 +6,7 @@ import Title from "antd/es/typography/Title";
 import { ThunkDispatch } from "redux-thunk";
 import { AnyAction } from "redux";
 import { useDispatch } from "react-redux";
-import {
-  ArrowRightOutlined,
-  CopyOutlined,
-  SwapRightOutlined,
-} from "@ant-design/icons";
+import uuid from "react-uuid";
 import { AppStateType } from "../../redux/store";
 import {
   sendConnections,
@@ -105,10 +101,10 @@ const ModalJivoIntegration: React.FC = () => {
       footer={
         testResult
           ? [
-              <Button key="Cancel" onClick={handleCancel}>
+              <Button key="cancel" onClick={handleCancel}>
                 Cancel
               </Button>,
-              <Button key="Save" onClick={handleSave} type="primary">
+              <Button key="save" onClick={handleSave} type="primary">
                 Save
               </Button>,
             ]
@@ -119,6 +115,7 @@ const ModalJivoIntegration: React.FC = () => {
                   flexDirection: "row",
                   justifyContent: "space-between",
                 }}
+                key="test_block"
               >
                 <div>After that we have to test the connection</div>
                 <Button key="test" onClick={handleTest} type="primary">
@@ -128,17 +125,17 @@ const ModalJivoIntegration: React.FC = () => {
             ]
       }
     >
-      <Title level={4} style={{ textAlign: "center" }}>
-        <h2>You need to set up jivo integration</h2>
+      <Title level={2} style={{ textAlign: "center" }}>
+        You need to set up jivo integration
       </Title>
 
-      <div>
+      <>
         {uniqueJivoURL.error && <p>{uniqueJivoURL.error}</p>}
         {uniqueJivoURL.URL && (
-          <ol className="rounded">
-            <li>
+          <ol className="rounded" key="uniqueJivoList">
+            <li key="connection_name">
               {" "}
-              <div>Enter connection name:</div>
+              <p>Enter connection name:</p>
               <div style={{ display: "flex", flexDirection: "row" }}>
                 connection name:{" "}
                 <Input
@@ -157,7 +154,7 @@ const ModalJivoIntegration: React.FC = () => {
                 />
               </div>
             </li>
-            <li>
+            <li key="connection_url">
               {" "}
               You need to specify the url of our system in your application. You
               unique URL is :{" "}
@@ -174,7 +171,7 @@ const ModalJivoIntegration: React.FC = () => {
                 {uniqueJivoURL.URL}{" "}
               </Paragraph>
             </li>
-            <li>
+            <li key="documentation_link">
               link to documentation on setting identifier :
               <Button
                 type="link"
@@ -182,14 +179,14 @@ const ModalJivoIntegration: React.FC = () => {
                 href="https://www.jivochat.com/docs/widget#setusertoken"
               >
                 {" "}
-                Go {"---->"}
+                Go to {"---->"}
               </Button>{" "}
             </li>
-            <li>
+            <li key="settings_link">
               link to integration settings page :
               <Button type="link" href="https://app.jivo.ru/settings/channels" target="_blank">
                 {" "}
-                Go {"---->"}
+                Go to {"---->"}
               </Button>{" "}
             </li>
           </ol>
@@ -201,7 +198,7 @@ const ModalJivoIntegration: React.FC = () => {
         ) : (
           <div>{uniqueJivoURL.error}</div>
         )}
-      </div>
+      </>
     </Modal>
   );
 };

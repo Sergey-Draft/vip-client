@@ -1,41 +1,44 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
-import React, { useEffect } from "react";
+import React, { useContext, useEffect } from "react";
 import "./MessageSender.scss";
-import { Button, Input, Radio } from "antd";
+import { Radio } from "antd";
 import { useLocation, useParams } from "react-router-dom";
 import type { RadioChangeEvent } from 'antd';
 import uuid from "react-uuid";
-import { SendOutlined } from "@ant-design/icons";
 import mailChimpLogo from "../../assets/icons/mailchimp.svg";
 import jivosieLogo from "../../assets/icons/jivosite.png";
 import telegramLogo from "../../assets/icons/telegram.png";
 import { playersApi } from "../../api";
-
-const { TextArea } = Input;
+import EmailSenderJS from "../../components/EmailJS/EmailSenderJS";
+import { Context } from "../../helpers/Context";
 
 const MessageSender: React.FC = () => {
   const params = useParams();
   const location = useLocation();
+  const {setContext} = useContext(Context);
 
-  console.log(params, location.state);
+  // console.log(params, location.state);
 
   const [value, setValue] = React.useState("mailchimp");
   const [userHistory, setUserHistory] = React.useState([]);
 
   const onChatChange = (e: RadioChangeEvent) => {
-    console.log('radio checked', e.target.value);
+    // console.log('radio checked', e.target.value);
     setValue(e.target.value);
   };
 
   useEffect(() => {
     if(params) {
+      setContext({userID:params.id})
       playersApi.getHistory(params.id)
       .then(data=> {
-        console.log('userHistory',data)
+        // console.log('userHistory',data)
         setUserHistory(data.data)
       })
     }
-
+    return () => {
+      setContext({userID: null})
+    }
   }, [])
 
   return (
@@ -68,10 +71,7 @@ const MessageSender: React.FC = () => {
     
     
       </div>
-      <TextArea rows={8} placeholder="Hello" />
-      <div>
-        <Button icon={<SendOutlined />}>Send</Button>
-      </div>
+      <EmailSenderJS />
     </>
   );
 };

@@ -65,7 +65,9 @@ interface DataType {
   }
 
   useEffect(() => {
-    dispatch(fetchHostedUsers());
+    if(hosted.length === 0) {
+      dispatch(fetchHostedUsers());
+    }
   }, []);
 
   useEffect(() => {

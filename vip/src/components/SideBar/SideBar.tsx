@@ -1,16 +1,19 @@
 import React from "react";
+import "./SideBar.scss";
 
 import {
-  SettingOutlined,
   TeamOutlined,
   MailOutlined,
   HomeOutlined,
-  WechatOutlined,
   DatabaseOutlined,
 } from "@ant-design/icons";
 import { Menu, MenuProps } from "antd";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import Sider from "antd/es/layout/Sider";
+import tachyonLogo from "../../assets/icons/tachyon.png";
+import { Context } from "../../helpers/Context";
+
+
 
 type MenuItem = Required<MenuProps>["items"][number];
 
@@ -30,43 +33,44 @@ function getItem(
   } as MenuItem;
 }
 
-const items: MenuItem[] = [
-  getItem(
-    <NavLink to="app/dashboard">Dashboard</NavLink>,
-    "1",
-    <HomeOutlined />
-  ),
-  // getItem(<NavLink to="/app/players">Players</NavLink>, "2", <TeamOutlined />),
-  getItem("Players", "sub1", <TeamOutlined />, [
-    getItem(
-      <NavLink to="/app/players">All Players</NavLink>,
-      "2",
-      <TeamOutlined />
-    ),
-    getItem(
-      <NavLink to="/app/players-manager">Hosted</NavLink>,
-      "21",
-      <TeamOutlined />
-    ),
-  ]),
-  getItem(
-    <NavLink to="/app/message-sender">Messages</NavLink>,
-    "4",
-    <MailOutlined />
-  ),
-  getItem(
-    <NavLink to="/app/connections">Connections</NavLink>,
-    "10",
-    <DatabaseOutlined />
-  ),
-  // getItem("Support", "11", <WechatOutlined />, undefined, {
-  //   marginTop: "40px", disabled: true
-  // }),
-  // getItem("Settings", "12", <SettingOutlined />), 
-];
 
 const SideBar = () => {
   const [collapsed, setCollapsed] = React.useState(false);
+  const location = useLocation();
+  const { pathname } = location;
+  const {context}= React.useContext(Context);
+  console.log("context", context)
+  // console.log(pathname);
+
+  const items: MenuItem[] = [
+    getItem(
+      <NavLink to="/app/dashboard">Dashboard</NavLink>,
+      "/app/dashboard",
+      <HomeOutlined />
+    ),
+    getItem("Players", "sub1", <TeamOutlined />, [
+      getItem(
+        <NavLink to="/app/players">All Players</NavLink>,
+        "/app/players",
+        <TeamOutlined />
+      ),
+      getItem(
+        <NavLink to="/app/players-manager">Hosted</NavLink>,
+        "/app/players-manager",
+        <TeamOutlined />
+      ),
+    ]),
+    getItem(
+      <NavLink to="/app/message-sender">Messages</NavLink>,
+      !context.userID? "/app/message-sender" : `/app/message-sender/${context.userID}`,
+      <MailOutlined />
+    ),
+    getItem(
+      <NavLink to="/app/connections">Connections</NavLink>,
+      "/app/connections",
+      <DatabaseOutlined />
+    ),
+  ];
 
   return (
     <Sider
@@ -74,9 +78,11 @@ const SideBar = () => {
       collapsed={collapsed}
       onCollapse={(value) => setCollapsed(value)}
     >
-      <div className="logo" />
+      <div className="logo">
+        <img src={tachyonLogo} alt="tachyon-logo" />{" "}
+      </div>
       <Menu
-        // defaultOpenKeys={["1"]}
+        selectedKeys={[pathname]}
         theme="dark"
         // defaultSelectedKeys={["1"]}
         mode="inline"

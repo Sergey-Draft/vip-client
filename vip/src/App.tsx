@@ -9,6 +9,7 @@ import SideBar from "./components/SideBar/SideBar";
 import AppFooter from "./components/Footer/Footer";
 import AppHeader from "./components/Header/Header";
 import Breadcrumbs from "./components/Breadcrumb/Breadcrumbs";
+import { Context } from "./helpers/Context";
 
 const { Content } = Layout;
 
@@ -19,7 +20,15 @@ const App: React.FC = () => {
     setAuthToken(token);
   }
 
+  const [context, setContext] = React.useState({
+    userID: null
+  });
+  const value = React.useMemo(() => ({
+    context, setContext
+  }), [context]);
+
   return (
+    <Context.Provider value={value}>
     <Layout style={{ minHeight: "100vh" }}>
       <SideBar />
       <Layout className="site-layout">
@@ -31,6 +40,7 @@ const App: React.FC = () => {
         <AppFooter />
       </Layout>
     </Layout>
+    </Context.Provider>
   );
 };
 

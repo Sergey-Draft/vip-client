@@ -11,6 +11,7 @@ import HostedPlayers from '../views/HostedPlayers/HostedPlayers';
 import Players from '../views/Players/Players';
 import ProtectedRoutes from './ProtectedRoutes';
 import MessageSender from '../views/MessageSender/MessageSender';
+import SessionClose from '../views/SessionClose/SessionClose';
 
 
 
@@ -39,6 +40,8 @@ const AppRoutes: React.FC = () =>  (
         <Route path="/app/message-sender" element={<MessageSender />} />
         <Route path="/app/message-sender/:id" element={<MessageSender />} />
         <Route path="/app/connections" element={<Connections />} />
+        <Route path="/app/session-closed" element={<SessionClose />} />
+
         </Route>
         </Routes>
     )
