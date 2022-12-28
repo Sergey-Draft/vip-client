@@ -32,7 +32,7 @@ const FormClickHouse = ({
   const onFinish = (values: any) => {
     // console.log("values", values);
     const result = {
-      connection_id: dataForEditDatabase.connection_id,
+      // connection_id: dataForEditDatabase.connection_id,
       connector_type: "clickhouse",
       connection_name: values.connection_name,
       data: {
