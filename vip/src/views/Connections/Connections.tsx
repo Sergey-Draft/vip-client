@@ -103,7 +103,7 @@ const Connections = () => {
 
   const onDeleteQuery = (record: any) => {
     console.log("record delete", record);
-    connectionsApi.deleteQuery({connection_id: record.connection_id } );
+    connectionsApi.deleteQuery({ connection_id: record.connection_id });
     // setData((prev) =>
     //   prev.filter((item) => item.function_id !== record.function_id)
     // );
@@ -340,9 +340,7 @@ const Connections = () => {
           {showModal && (
             <ModalClickHouse dataForEditDatabase={dataForEditDatabase} />
           )}
-          {showJivoModal && (
-            <ModalJivoIntegration />
-          )}
+          {showJivoModal && <ModalJivoIntegration />}
         </div>
       )}
       <Title level={4}>Datasources table</Title>

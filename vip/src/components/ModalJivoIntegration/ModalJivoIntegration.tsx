@@ -6,7 +6,7 @@ import Title from "antd/es/typography/Title";
 import { ThunkDispatch } from "redux-thunk";
 import { AnyAction } from "redux";
 import { useDispatch } from "react-redux";
-import uuid from "react-uuid";
+// import uuid from "react-uuid";
 import { AppStateType } from "../../redux/store";
 import {
   sendConnections,
@@ -69,9 +69,8 @@ const ModalJivoIntegration: React.FC = () => {
 
   const handleCancel = () => {
     // connectionsApi.removeJivoURL({ url: uniqueJivoURL.URL });
-    setTestResult("")
+    setTestResult("");
     setIsModalOpen(false);
-    
   };
   const handleTest = () => {
     if (!connectionName) {
@@ -184,7 +183,11 @@ const ModalJivoIntegration: React.FC = () => {
             </li>
             <li key="settings_link">
               link to integration settings page :
-              <Button type="link" href="https://app.jivo.ru/settings/channels" target="_blank">
+              <Button
+                type="link"
+                href="https://app.jivo.ru/settings/channels"
+                target="_blank"
+              >
                 {" "}
                 Go to {"---->"}
               </Button>{" "}
