@@ -37,7 +37,7 @@ const App: React.FC = () => {
           <Breadcrumbs />
           <AppRoutes />
         </Content>
-        <AppFooter />
+        {/* <AppFooter /> */}
       </Layout>
     </Layout>
     </Context.Provider>
