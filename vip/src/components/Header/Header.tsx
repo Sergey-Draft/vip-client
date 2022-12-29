@@ -37,9 +37,9 @@ const AppHeader = () => {
             {" "}
             <Button type="link">Home</Button>{" "}
           </NavLink>
-          <span style={{ marginLeft: "200px", zIndex: "10000", display: "flex", flexDirection: "row" }}>
+          <span style={{ marginLeft: "160px", zIndex: "10000", display: "flex", flexDirection: "row" }}>
           <img src={snow} alt="snow" style={{ width : "150px", zIndex: "10000" }} />
-          <img src={mickey} alt="mickey" style={{ width : "150px" }} />
+          <img src={mickey} alt="mickey" style={{ width : "200px" }} />
         </span>
         </Col>
 
