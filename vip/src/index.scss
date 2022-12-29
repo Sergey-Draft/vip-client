@@ -30,7 +30,9 @@ body {
 }
 
 .ant-layout .site-layout {
-  background: rgb(236, 236, 236);
+  background: linear-gradient( rgba(255, 255, 255, 0.5) 40%, rgba(179, 179, 223, 1) 120%), url("../src/assets/pict/59.jpg") center top/cover  no-repeat;
+  // background: url("../src/assets/pict/happy-year2.png") center top/cover  no-repeat;
+// background: linear-gradient(0deg, rgba(2,0,36,1) 0%, rgba(36,36,115,1) 20%, rgba(255,255,255,1) 100%);
 }
 
 .site-layout .site-layout-background {
@@ -38,7 +40,9 @@ body {
 }
 [data-theme="dark"] .site-layout .site-layout-background {
   background: #141414;
+  
 }
+
 
 
 

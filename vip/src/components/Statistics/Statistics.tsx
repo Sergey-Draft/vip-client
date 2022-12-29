@@ -64,7 +64,7 @@ const Statistics: React.FC<StatisticsTypes> = ({ users }) => {
       //   formatter: (v: any) => `${v}`.replace(/\d{1,3}(?=(\d{3})+$)/g, (s) => `${s},`),
       // },
     },
-    color: COLOR_PLATE_10,
+    // color: COLOR_PLATE_10,
     // animation: {
     //   appear: {
     //     animation: 'path-in',
