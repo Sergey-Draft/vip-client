@@ -7,12 +7,14 @@ import { hostedReducer } from "./hostedReducer";
 import { uniqueTypesReducer } from "./uniqueTypesReducer";
 import { playersReducer } from "./playersReducer";
 import { connectionsReducer } from "./connectionsReducer";
+import { KPICommonReducer } from "./KPICommonReducer";
 
 export const rootReducer = combineReducers({
   hostedPlayers: hostedReducer,
   unique: uniqueTypesReducer,
   players: playersReducer,
   connections: connectionsReducer,
+  KPICommon: KPICommonReducer
 });
 
 // export type RootState = ReturnType<typeof rootReducer>;
