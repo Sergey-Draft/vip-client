@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.6c5a2998.css",
-    "main.js": "/static/js/main.8d7da1c6.js",
+    "main.js": "/static/js/main.905ae7c4.js",
     "static/media/mouse-christmas.png": "/static/media/mouse-christmas.f8b52c2202647bf82f14.png",
     "static/media/59.jpg": "/static/media/59.aa3c872788c3e7f2f9a3.jpg",
     "static/media/snow-fake.png": "/static/media/snow-fake.7553debb3332b09671cd.png",
@@ -17,6 +17,6 @@
   },
   "entrypoints": [
     "static/css/main.6c5a2998.css",
-    "static/js/main.8d7da1c6.js"
+    "static/js/main.905ae7c4.js"
   ]
 }
