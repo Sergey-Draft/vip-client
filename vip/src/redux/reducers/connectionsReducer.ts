@@ -78,6 +78,11 @@ export const connectionsReducer = (
     case ConnectionsActionTypes.UPDATE_CONNECTIONS_SUCCESS:
       return {
         ...state,
+        // payload: state.payload.connections.map((item) =>
+        //   item.connection_id === action.payload.connections.connection_id
+        //     ? action.payload
+        //     : item
+        // ),
         // connections: {
         //   connections: state.connections.connections.concat([action.payload]),
         //   datasources: state.connections.datasources,
