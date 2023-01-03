@@ -29,7 +29,11 @@ const FormClickHouse = ({
 
   console.log("dataForEditDatabase", dataForEditDatabase);
   if (dataForEditDatabase) {
-    console.log("connection_id", dataForEditDatabase.connection_id);
+    console.log(
+      "connection_id",
+      dataForEditDatabase.connection_id,
+      dataForEditDatabase.connection_name
+    );
   }
 
   const onFinish = (values: any) => {

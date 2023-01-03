@@ -66,10 +66,9 @@ const Connections = () => {
   const listServerConnections = data.connections;
   const listServerQueries = data.datasources;
 
-  console.log("data", data);
-  // console.log("dataForEditQuery >>>>>>>>>>", dataForEditQuery);
-
   const { connections } = useTypedSelector((state) => state.connections);
+
+  console.log("connections", connections);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -105,11 +104,6 @@ const Connections = () => {
     setIsEditingQuery((prev) => !prev);
     setDataForEditQuery({ ...record });
   };
-
-  // const resetEditing = () => {
-  //   setIsEditing(false);
-  //   setEditingDatabase(initialDataType);
-  // };
 
   const columns: ColumnsType<ListServerConnectionsType> = [
     {

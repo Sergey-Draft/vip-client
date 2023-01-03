@@ -83,10 +83,14 @@ export const connectionsReducer = (
         //     ? action.payload
         //     : item
         // ),
-        // connections: {
-        //   connections: state.connections.connections.concat([action.payload]),
-        //   datasources: state.connections.datasources,
-        // },
+        connections: {
+          connections: state.connections.connections.map((item: any) =>
+            item.connection_id === action.payload.connections.connection_id
+              ? action.payload
+              : item
+          ),
+          datasources: state.connections.datasources,
+        },
       };
     case ConnectionsActionTypes.UPDATE_CONNECTIONS_ERROR:
       return {
