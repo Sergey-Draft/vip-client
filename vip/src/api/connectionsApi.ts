@@ -5,10 +5,11 @@ export default {
   testConnections: (data: any) => axios.post("test_connections", data),
   saveConnections: (data: any) => axios.post("save_connections", data),
   updateConnections: (data: any) => axios.post("update_connections", data),
-  deleteConnections: (data: any) => axios.post("delete_connections", data),
+  deleteConnections: (id: any) =>
+    axios.get(`/connections/delete_connections?id=${id}`),
   testQuery: (data: any) => axios.post("test_query", data),
   saveQuery: (data: any) => axios.post("send_query", data),
   updateQuery: (data: any) => axios.post("update_query", data),
-  deleteQuery: (data: any) => axios.post("delete_query", data),
+  deleteQuery: (data: any) => axios.get("delete_query", data),
   // search: (id) => axios.get(`/receivable/search?contract_id=${id}`),
 };

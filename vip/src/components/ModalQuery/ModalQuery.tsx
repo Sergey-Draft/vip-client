@@ -27,6 +27,14 @@ const optionsFunction = [
     value: "Hosted players",
     label: "Hosted players",
   },
+  {
+    value: "Kpi",
+    label: "Kpi",
+  },
+  {
+    value: "All players",
+    label: "All players",
+  },
 ];
 
 type ModalClickHouseType = {
@@ -206,7 +214,9 @@ const ModalClickHouse = ({
           options={optionsFunction}
           disabled={isUpdate}
           defaultValue={
-            dataForEditQuery ? dataForEditQuery.connection_function : "Function"
+            dataForEditQuery
+              ? dataForEditQuery.connection_function.toLocaleUpperCase()
+              : "Function"
           }
           onChange={handleSelectFunctionChange}
           className="select"
