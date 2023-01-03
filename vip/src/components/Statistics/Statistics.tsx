@@ -47,12 +47,19 @@ const Statistics: React.FC<StatisticsTypes> = ({ users }) => {
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const { KPIData: data, loading, error } = useTypedSelector((state) => state.KPICommon );
+  // React.useEffect(() => {
+  //   if(data.length === 0) {
+  //     dispatch(fetchKPICommon());
+  //     // const reversed = KPIData.reverse();
+  //     console.log(data)
+  //   }
+  // }, []);
+
+
   React.useEffect(() => {
-    if(data.length === 0) {
       dispatch(fetchKPICommon());
       // const reversed = KPIData.reverse();
       console.log(data)
-    }
   }, []);
 
   const COLOR_PLATE_10 = [

@@ -62,10 +62,13 @@ const HostedPlayers: React.FC = () => {
     console.log("show KPI?", kpiToggle);
   };
 
+  // useEffect(() => {
+  //   if (hosted.length === 0) {
+  //     dispatch(fetchHostedUsers());
+  //   }
+  // }, []);
   useEffect(() => {
-    if (hosted.length === 0) {
-      dispatch(fetchHostedUsers());
-    }
+    dispatch(fetchHostedUsers());
   }, []);
 
   useEffect(() => {

@@ -6,6 +6,7 @@ import {
   MailOutlined,
   HomeOutlined,
   DatabaseOutlined,
+  WechatOutlined,
 } from "@ant-design/icons";
 import { Menu, MenuProps } from "antd";
 import { NavLink, useLocation } from "react-router-dom";
@@ -63,7 +64,7 @@ const SideBar = () => {
     getItem(
       <NavLink to="/app/message-sender">Messages</NavLink>,
       !context.userID? "/app/message-sender" : `/app/message-sender/${context.userID}`,
-      <MailOutlined />
+      <WechatOutlined />
     ),
     getItem(
       <NavLink to="/app/connections">Connections</NavLink>,
