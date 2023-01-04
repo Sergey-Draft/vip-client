@@ -124,6 +124,28 @@ export const connectionsReducer = (
         loading: true,
         error: action.payload,
       };
+    case ConnectionsActionTypes.UPDATE_QUERY:
+      return {
+        ...state,
+      };
+    case ConnectionsActionTypes.UPDATE_QUERY_SUCCESS:
+      return {
+        ...state,
+        connections: {
+          connections: state.connections.connections.map((item: any) =>
+            item.connection_id === action.payload.connection_id
+              ? action.payload
+              : item
+          ),
+          datasources: state.connections.datasources,
+        },
+      };
+    case ConnectionsActionTypes.UPDATE_QUERY_ERROR:
+      return {
+        ...state,
+        loading: true,
+        error: action.payload,
+      };
     default:
       return state;
   }
