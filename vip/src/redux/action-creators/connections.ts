@@ -148,8 +148,8 @@ export const updateQueries =
 
       dispatch({
         type: ConnectionsActionTypes.UPDATE_QUERY_SUCCESS,
-        // payload: response.data,
-        payload: dataQuery,
+        payload: response.data,
+        // payload: dataQuery,
       });
     } catch (e) {
       dispatch({

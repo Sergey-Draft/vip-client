@@ -162,12 +162,24 @@ const ModalClickHouse = ({
       connection_id: selectName.value,
       date: moment().format(),
       valid: true,
+      function_id: "" || dataForEditQuery?.function_id,
     };
+
+    // const testQueryResult = {
+    //   sql_query: inputValue,
+    //   connection_name: selectName.label || dataForEditQuery?.connection_name,
+    //   connection_function:
+    //     selectFunction || dataForEditQuery?.connection_function,
+    //   connection_id: selectName.value || dataForEditQuery?.connection_id,
+    //   function_id: dataForEditQuery?.function_id,
+    //   date: moment().format(),
+    //   valid: true,
+    // };
 
     dispatch(testQuery(testQueryResult));
     setTestAnswer(true);
 
-    console.log("testQueryResult", testQueryResult);
+    console.log("testQueryResult!!!!!!!!!!!!!!!", testQueryResult);
   };
 
   return (
