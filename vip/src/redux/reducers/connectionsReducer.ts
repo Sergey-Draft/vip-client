@@ -134,7 +134,7 @@ export const connectionsReducer = (
         connections: {
           connections: state.connections.connections,
           datasources: state.connections.datasources.map((item: any) =>
-            item.connection_id === action.payload.connection_id
+            item.function_id === action.payload.function_id
               ? action.payload
               : item
           ),

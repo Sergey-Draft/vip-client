@@ -72,6 +72,8 @@ const ModalClickHouse = ({
 
   const listServerConnections = data.connections;
 
+  console.log("dataForEditQuery >>>>>>", dataForEditQuery);
+
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   useEffect(() => {
@@ -123,16 +125,17 @@ const ModalClickHouse = ({
     console.log("UPDATE");
     const updateQueryResult = {
       sql_query: inputValue,
-      connection_name: selectName.label,
-      connection_function: selectFunction,
-      connection_id: selectName.value,
+      connection_name: dataForEditQuery?.connection_name,
+      connection_function: dataForEditQuery?.connection_function,
+      connection_id: dataForEditQuery?.connection_id,
+      function_id: dataForEditQuery?.function_id,
       date: moment().format(),
       valid: true,
     };
 
     dispatch(updateQueries(updateQueryResult));
 
-    console.log("updateQueryResult", updateQueryResult);
+    console.log("updateQueryResult >>>>>>>>>>>>", updateQueryResult);
   };
 
   const handleCancel = () => {
