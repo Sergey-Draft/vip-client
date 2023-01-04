@@ -14,6 +14,7 @@ import {
   fetchConnections,
   saveQuery,
   testQuery,
+  updateQueries,
 } from "../../redux/action-creators/connections";
 
 import "./ModalQuery.scss";
@@ -120,6 +121,18 @@ const ModalClickHouse = ({
   const handleUpdate = () => {
     setIsModalOpen(false);
     console.log("UPDATE");
+    const updateQueryResult = {
+      sql_query: inputValue,
+      connection_name: selectName.label,
+      connection_function: selectFunction,
+      connection_id: selectName.value,
+      date: moment().format(),
+      valid: true,
+    };
+
+    dispatch(updateQueries(updateQueryResult));
+
+    console.log("updateQueryResult", updateQueryResult);
   };
 
   const handleCancel = () => {
@@ -150,6 +163,8 @@ const ModalClickHouse = ({
 
     dispatch(testQuery(testQueryResult));
     setTestAnswer(true);
+
+    console.log("testQueryResult", testQueryResult);
   };
 
   return (

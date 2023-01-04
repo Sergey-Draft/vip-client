@@ -132,12 +132,12 @@ export const connectionsReducer = (
       return {
         ...state,
         connections: {
-          connections: state.connections.connections.map((item: any) =>
+          connections: state.connections.connections,
+          datasources: state.connections.datasources.map((item: any) =>
             item.connection_id === action.payload.connection_id
               ? action.payload
               : item
           ),
-          datasources: state.connections.datasources,
         },
       };
     case ConnectionsActionTypes.UPDATE_QUERY_ERROR:

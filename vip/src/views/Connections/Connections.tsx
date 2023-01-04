@@ -64,6 +64,7 @@ const Connections = () => {
   const [dataForEditDatabase, setDataForEditDatabase] = useState<any>();
 
   console.log("data", data);
+  console.log("dataForEditQuery", dataForEditQuery);
 
   let listServerConnections;
   let listServerQueries;
@@ -99,15 +100,6 @@ const Connections = () => {
   }
 
   const { connections } = useTypedSelector((state) => state.connections);
-
-  // console.log(
-  //   "listServerQueries",
-  //   listServerQueries.map(
-  //     (item: any) =>
-  //       item.connection_function.charAt(0).toUpperCase() +
-  //       item.connection_function.slice(1)
-  //   )
-  // );
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 

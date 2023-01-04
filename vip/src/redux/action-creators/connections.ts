@@ -138,17 +138,18 @@ export const saveQuery =
   };
 
 export const updateQueries =
-  (formData: any) => async (dispatch: Dispatch<ConnectionsAction>) => {
+  (dataQuery: any) => async (dispatch: Dispatch<ConnectionsAction>) => {
     try {
       dispatch({
         type: ConnectionsActionTypes.UPDATE_QUERY,
-        payload: formData,
+        payload: dataQuery,
       });
-      const response = await connectionsApi.updateConnections(formData);
+      const response = await connectionsApi.updateQuery(dataQuery);
+
       dispatch({
         type: ConnectionsActionTypes.UPDATE_QUERY_SUCCESS,
-        payload: response.data,
-        // payload: formData,
+        // payload: response.data,
+        payload: dataQuery,
       });
     } catch (e) {
       dispatch({
