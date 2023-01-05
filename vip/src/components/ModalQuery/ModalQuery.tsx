@@ -159,7 +159,7 @@ const ModalClickHouse = ({
       sql_query: inputValue,
       connection_name: selectName.label,
       connection_function: selectFunction,
-      connection_id: selectName.value,
+      connection_id: selectName.value || dataForEditQuery?.connection_id,
       date: moment().format(),
       valid: true,
       function_id: "" || dataForEditQuery?.function_id,
