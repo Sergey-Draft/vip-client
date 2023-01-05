@@ -10,6 +10,7 @@ import { useDispatch } from "react-redux";
 
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import Modal from "antd/es/modal/Modal";
+import { useLocation } from "react-router-dom";
 import clickHouse from "../../assets/icons/clickhouse.svg";
 import intercom from "../../assets/icons/intercom.svg";
 import jivosite from "../../assets/icons/jivosite.webp";
@@ -70,6 +71,10 @@ const Connections = () => {
   //   error: "",
   // });
 
+  const location = useLocation();
+
+  console.log("location", location);
+
   console.log("data", data);
 
   let listServerConnections;
@@ -118,7 +123,8 @@ const Connections = () => {
   }, [connections]);
 
   const onDeleteDatabase = (record: { connection_id: string }) => {
-    console.log("record delete", record);
+    console.log("record delete >>>>>", record);
+
     // setData((prev) =>
     //   prev.filter((item) => item.connection_id !== record.connection_id)
     // );
@@ -164,7 +170,7 @@ const Connections = () => {
           />
           <Popconfirm
             title="Sure to delete?"
-            onConfirm={() => onDeleteQuery(record)}
+            onConfirm={() => onDeleteDatabase(record)}
           >
             <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} />
           </Popconfirm>

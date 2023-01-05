@@ -52,7 +52,6 @@ const FormClickHouse = ({
       },
     };
 
-    console.log("values  >>>>>>>>>>>>", values);
     // const result = {
     //   connector_type: "clickhouse",
     //   ...values,
