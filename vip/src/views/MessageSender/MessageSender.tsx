@@ -31,7 +31,7 @@ const MessageSender: React.FC = () => {
     if (params) {
       setContext({ userID: params.id });
       playersApi.getHistory(params.id).then((data) => {
-        // console.log('userHistory',data)
+        console.log("userHistory", data);
         setUserHistory(data.data);
       });
     }

@@ -20,7 +20,10 @@ import ButtonIcon from "../../components/Button/Button";
 import ModalQuery from "../../components/ModalQuery/ModalQuery";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { AppStateType } from "../../redux/store";
-import { fetchConnections } from "../../redux/action-creators/connections";
+import {
+  deleteConnections,
+  fetchConnections,
+} from "../../redux/action-creators/connections";
 import ModalJivoIntegration from "../../components/ModalJivoIntegration/ModalJivoIntegration";
 import { connectionsApi } from "../../api";
 
@@ -124,6 +127,7 @@ const Connections = () => {
 
   const onDeleteDatabase = (record: { connection_id: string }) => {
     console.log("record delete >>>>>", record);
+    dispatch(deleteConnections(record.connection_id));
 
     // setData((prev) =>
     //   prev.filter((item) => item.connection_id !== record.connection_id)

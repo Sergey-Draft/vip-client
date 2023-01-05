@@ -95,6 +95,31 @@ export const updateConnections =
     }
   };
 
+export const deleteConnections =
+  (id: any) => async (dispatch: Dispatch<ConnectionsAction>) => {
+    try {
+      dispatch({
+        type: ConnectionsActionTypes.DELETE_CONNECTIONS,
+        payload: id,
+      });
+      // const response = await axios.post(
+      //   "https://jsonplaceholder.typicode.com/posts",
+      //   formData
+      // );
+      const response = await connectionsApi.deleteConnections(id);
+      dispatch({
+        type: ConnectionsActionTypes.DELETE_CONNECTIONS_SUCCESS,
+        payload: response.data,
+        // payload: formData,
+      });
+    } catch (e) {
+      dispatch({
+        type: ConnectionsActionTypes.UPDATE_CONNECTIONS_ERROR,
+        payload: "Error in update connections",
+      });
+    }
+  };
+
 export const testQuery =
   (dataQuery: any) => async (dispatch: Dispatch<ConnectionsAction>) => {
     try {
