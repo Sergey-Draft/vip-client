@@ -48,8 +48,11 @@ const FormClickHouse = ({
         password: values.password,
         port: values.port,
         host: values.host,
+        database: values.database,
       },
     };
+
+    console.log("values  >>>>>>>>>>>>", values);
     // const result = {
     //   connector_type: "clickhouse",
     //   ...values,
@@ -119,8 +122,8 @@ const FormClickHouse = ({
         name="database"
         initialValue={
           dataForEditDatabase
-            ? dataForEditDatabase.connection_name ||
-              dataForEditDatabase.data.data.connection_name
+            ? dataForEditDatabase.data.database ||
+              dataForEditDatabase.data.data.database
             : ""
         }
         rules={[{ required: true, message: "Please input database/schema!" }]}
