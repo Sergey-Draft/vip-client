@@ -3,7 +3,7 @@
 
 import axios from "axios";
 
-axios.defaults.baseURL = "https://acit.by/api/v1/";
+axios.defaults.baseURL = "https://acrm.vip/api/v1/";
 axios.defaults.headers.post["Content-Type"] = "application/json";
 axios.defaults.withCredentials = true;
 

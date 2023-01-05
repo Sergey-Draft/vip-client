@@ -2,12 +2,14 @@
 import React, { useState, useEffect } from "react";
 import "./HostedPlayers.scss";
 import {
+  Badge,
   Button,
   Divider,
   Input,
   Modal,
   Popconfirm,
   Table,
+  TableColumnsType,
   Typography,
 } from "antd";
 import { ColumnsType } from "antd/es/table";
@@ -28,18 +30,47 @@ const HostedPlayers: React.FC = () => {
   interface DataType {
     user_id: React.Key;
     last_purchase_date: string;
-    all_deposit: number;
-    last_30_days_revenue: number;
+    last_play_date: string;
+    payment_type: string;
+    activity: string;
+    total_deposit: number;
+    last_30_days_deposits: number;
+    last_30_days_withdraw: number;
+    avg_purchase_amount_30_day: number;
+    avg_bet_amount_7_days: number;
+    avg_bets_7_days: number;
+    ggr_7_days: number;
     comment: string;
   }
+
+
+  // interface ExpandedDataType {
+  //   last_30_days_deposits: number;
+  //   last_30_days_withdraw: number;
+  //   avg_purchase_amount_30_day: number;
+  //   avg_bet_amount_7_days: number;
+  //   avg_bets_7_days: number;
+  //   ggr_7_days: number;
+  // }
 
   const initialDataType = {
     user_id: null as unknown as number,
     last_purchase_date: "",
-    all_deposit: null as unknown as number,
-    last_30_days_revenue: null as unknown as number,
+    last_play_date: "",
+    payment_type: "",
+    activity: "",
+    total_deposit: null as unknown as number,
+    last_30_days_deposits: null as unknown as number,
+    last_30_days_withdraw: null as unknown as number,
+    avg_purchase_amount_30_day: null as unknown as number,
+    avg_bet_amount_7_days: null as unknown as number,
+    avg_bets_7_days: null as unknown as number,
+    ggr_7_days: null as unknown as number,
     comment: "",
   };
+
+
+
 
   const { Title } = Typography;
 
@@ -61,6 +92,7 @@ const HostedPlayers: React.FC = () => {
     setKPIToggle(!kpiToggle);
     console.log("show KPI?", kpiToggle);
   };
+
 
   // useEffect(() => {
   //   if (hosted.length === 0) {
@@ -105,40 +137,52 @@ const HostedPlayers: React.FC = () => {
     });
   };
 
-  const columns: ColumnsType<DataType> = [
+  const columns: TableColumnsType<DataType> = [
     {
       title: "ID",
       dataIndex: "user_id",
       sorter: true,
     },
     {
-      title: "all deposit",
-      dataIndex: "all_deposit",
+      title: "Last play",
+      dataIndex: "last_play_date",
       width: "fit-content",
-      sorter: (a, b) => a.last_30_days_revenue - b.last_30_days_revenue,
+      sorter: (a: any, b: any) => a.last_play_date - b.last_play_date,
       defaultSortOrder: "descend",
     },
 
     {
-      title: "last 30 days revenue",
+      title: "last purchase",
       width: "fit-content",
-      dataIndex: "last_30_days_revenue",
-      sorter: (a, b) => a.last_30_days_revenue - b.last_30_days_revenue,
+      dataIndex: "last_purchase_date",
+      sorter: (a: any, b: any) => a.last_purchase_date - b.last_purchase_date,
       defaultSortOrder: "descend",
     },
     {
-      title: "last purchase date",
-      dataIndex: "last_purchase_date",
-      sorter: (a: any, b: any) =>
-        new Date(a.last_purchase_date).getTime() -
-        new Date(b.last_purchase_date).getTime(),
+      title: "payment type",
+      width: "fit-content",
+      render: (record) => record.payment_type,
+    },
+    {
+      title: "activity",
+      width: "fit-content",
+      render: (record) => {
+        if( record.activity === "active") {
+          return <Badge status="success" text="Active" />
+        }
+          return <Badge status="warning" text="Sleep" />
+         
+      } 
+    },    {
+      title: "total deposit",
+      width: "fit-content",
+      dataIndex: "total_deposit",
+      sorter: (a: any, b: any) => a.total_deposit - b.total_deposit,
       defaultSortOrder: "descend",
-      // render: (record) =>
-      //   moment(record.slice(0, 19)).fromNow(),
     },
     {
       title: "Comment",
-      dataIndex: "name",
+      dataIndex: "comment",
     },
     {
       title: "Send message",
@@ -217,6 +261,8 @@ const HostedPlayers: React.FC = () => {
       <Divider style={{ marginTop: "6%" }} plain>
         Hosted Players
       </Divider>
+
+
       <Table
         rowSelection={{
           type: "checkbox",
@@ -228,13 +274,53 @@ const HostedPlayers: React.FC = () => {
             setRowData(record);
           },
         })}
+        expandable={{
+          // eslint-disable-next-line react/no-unstable-nested-components
+          expandedRowRender: (record) => (
+
+<table className="hosted-table">
+	<thead>
+		<tr>
+			<th>avg_bet_amount_7_days </th>
+			<th>avg_bets_7_days</th>
+			<th>avg_purchase_amount_30_day</th>
+			<th>ggr_7_days</th>
+			<th>last_30_days_deposits</th>
+			<th>last_30_days_withdraw</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>{record.avg_bet_amount_7_days}</td>
+			<td>{record.avg_bets_7_days}</td>
+			<td>{record.avg_purchase_amount_30_day}</td>
+			<td>{record.ggr_7_days}</td>
+			<td>{record.last_30_days_deposits}</td>
+			<td>{record.last_30_days_withdraw
+}</td>
+		</tr>
+	</tbody>
+</table>
+
+            // <ul>
+            //   <li> avg_bet_amount_7_days : {record.avg_bet_amount_7_days}</li>
+            //   <li> avg_bets_7_days : {record.avg_bets_7_days}</li>
+            //   <li>
+            //     {" "}
+            //     avg_purchase_amount_30_day : {record.avg_purchase_amount_30_day}
+            //   </li>
+            //   <li> ggr_7_days : {record.ggr_7_days}</li>
+            // </ul>
+          ),
+          // rowExpandable: (record) => record.name !== 'Not Expandable',
+        }}
         loading={data.length === 0}
         columns={columns}
         dataSource={data}
         onChange={onChange}
         scroll={{ y: "70vh" }}
         rowKey="user_id"
-        // bordered
+        bordered
         size="middle"
       />
       <Modal
@@ -257,11 +343,12 @@ const HostedPlayers: React.FC = () => {
         }}
       >
         <Input
-          value={editingPlayer?.user_id}
+          value={editingPlayer?.comment}
           onChange={(e) => {
+            console.log(editingPlayer)
             setEditingPlayer((prev) => ({
               ...prev,
-              name: e.target.value,
+              comment: e.target.value,
             }));
           }}
         />

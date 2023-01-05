@@ -30,10 +30,13 @@ const Players: React.FC = () => {
   interface DataType {
     manager: string;
     user_id: React.Key;
-    last_30_days_revenue: number,
-    last_7_days_revenue: number,
-    yesterday_revenue: number,
-    last_purchase_date: string;
+    last_30_days_deposits: number,
+    last_30_days_withdraw: number,
+    last_purchase_date: string,
+    avg_bets_7_days: number,
+    ggr_7_days: number,
+    total_deposits: number,
+
   }
 
   type DataIndex = keyof DataType;
@@ -296,34 +299,41 @@ const Players: React.FC = () => {
           // ...getColumnSearchProps("user_id"),
         },
         {
-          title: "last 30 days revenue",
+          title: "last 30 days deposits",
           width: "fit-content",
-          dataIndex: "last_30_days_revenue",
-          sorter: (a, b) => a.last_30_days_revenue - b.last_30_days_revenue,
+          dataIndex: "last_30_days_deposits",
+          sorter: (a, b) => a.last_30_days_deposits - b.last_30_days_deposits,
           defaultSortOrder: "descend",
-          ...getColumnSearchProps("last_30_days_revenue"),
+          ...getColumnSearchProps("last_30_days_deposits"),
         },
         {
-          title: "last 7 days revenue",
+          title: "last 30 days withdraw",
           width: "fit-content",
-          dataIndex: "last_7_days_revenue",
-          sorter: (a, b) => a.last_7_days_revenue - b.last_7_days_revenue,
+          dataIndex: "last_30_days_withdraw",
+          sorter: (a, b) => a.last_30_days_withdraw - b.last_30_days_withdraw,
           defaultSortOrder: "descend",
-          ...getColumnSearchProps("last_7_days_revenue"),
+          ...getColumnSearchProps("last_30_days_withdraw"),
         },
         {
-          title: "yesterday revenue",
+          title: "total deposits",
           width: "fit-content",
-          dataIndex: "yesterday_revenue",
-          sorter: (a, b) => a.yesterday_revenue - b.yesterday_revenue,
+          dataIndex: "total_deposits",
+          sorter: (a, b) => a.total_deposits - b.total_deposits,
           defaultSortOrder: "descend",
-          ...getColumnSearchProps("yesterday_revenue"),
+          ...getColumnSearchProps("total_deposits"),
         },
         {
           title: "last purchase date",
           dataIndex: "last_purchase_date",
+          sorter: (a, b) => a.total_deposits - b.total_deposits,
+          defaultSortOrder: "descend",
+          ...getColumnSearchProps("total_deposits"),
+        },
+        {
+          title: "ggr 7 days",
+          dataIndex: "ggr_7_days",
           sorter: (a: any, b: any) =>
-            new Date(a.last_purchase_date).getTime() - new Date(b.last_purchase_date).getTime(),
+            new Date(a.ggr_7_days).getTime() - new Date(b.last_purchase_date).getTime(),
           defaultSortOrder: "descend",
           // render: (record) =>
           //   moment(record.slice(0, 19)).fromNow(),

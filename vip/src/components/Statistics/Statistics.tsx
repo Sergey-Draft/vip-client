@@ -85,14 +85,39 @@ const Statistics: React.FC<StatisticsTypes> = ({ users }) => {
       //   formatter: (v: any) => `${v}`.replace(/\d{1,3}(?=(\d{3})+$)/g, (s) => `${s},`),
       // },
     },
+    areaStyle: {
+      fill: 'l(270) 0:#ffffff 0.5:#7ec2f3 1:#1890ff',
+    },
+    point: {
+      size: 3,
+      shape: 'diamond',
+      style: {
+        fill: 'white',
+        stroke: '#2593fc',
+        lineWidth: 2,
+      },
+    },
     columnStyle: {
-      radius: [20, 20, 0, 0],
+      // radius: [20, 20, 20, 20],
       color: COLOR_PLATE_10,
       backgrondColor: "#F9F9F9",
+      fill: 'red',
+      fillOpacity: 0.5,
+      stroke: 'black',
+      lineWidth: 1,
+      lineDash: [4,5],
+      strokeOpacity: 0.2,
+      shadowColor: 'black',
+      shadowBlur: 10,
+      shadowOffsetX: 5,
+      shadowOffsetY: 5,
+      cursor: 'pointer',
+      opacity: "0.3"
     },
     style: {
       backgroundColor: "#F9F9F9",
-      opacity: 0.5
+      borderRadius: "5px",
+      opacity: 0.9
     },
 
     // animation: {
@@ -122,3 +147,4 @@ const Statistics: React.FC<StatisticsTypes> = ({ users }) => {
   );
 };
 export default Statistics;
+

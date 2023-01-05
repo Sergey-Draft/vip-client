@@ -89,12 +89,11 @@ import React from "react";
     // },
     
     color: COLOR_PLATE_10,
-  //   animation: {
-  //     appear: {
-  //       animation: 'path-in',
-  //       duration: 5000,
-  //     },
-  // },
+    style: {
+      backgroundColor: "#F9F9F9",
+      borderRadius: "5px",
+      opacity: 0.9
+    },
 
     point: {
       // size: 3,
