@@ -137,16 +137,12 @@ const Connections = () => {
 
   const onEditDatabase = (record: any) => {
     setIsEditingDatabase((prev) => !prev);
-    // setEditingDatabase({ ...record });
     setDataForEditDatabase({ ...record });
   };
 
   const onDeleteQuery = (record: any) => {
-    console.log("record delete >>>>>>>>>>>>>", record);
-
     dispatch(deleteQuery(record.function_id));
 
-    // connectionsApi.deleteQuery({ connection_id: record.connection_id });
     // setData((prev) =>
     //   prev.filter((item) => item.function_id !== record.function_id)
     // );

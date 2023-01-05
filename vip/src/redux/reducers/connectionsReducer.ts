@@ -93,6 +93,28 @@ export const connectionsReducer = (
         loading: true,
         error: action.payload,
       };
+    case ConnectionsActionTypes.DELETE_CONNECTIONS:
+      return {
+        ...state,
+      };
+    case ConnectionsActionTypes.DELETE_CONNECTIONS_SUCCESS:
+      return {
+        ...state,
+        connections: {
+          connections: state.connections.connections.map((item: any) =>
+            item.connection_id === action.payload.connection_id
+              ? action.payload
+              : item
+          ),
+          datasources: state.connections.datasources,
+        },
+      };
+    case ConnectionsActionTypes.DELETE_CONNECTIONS_ERROR:
+      return {
+        ...state,
+        loading: true,
+        error: action.payload,
+      };
     case ConnectionsActionTypes.TEST_QUERY:
       return {
         ...state,
@@ -141,6 +163,29 @@ export const connectionsReducer = (
         },
       };
     case ConnectionsActionTypes.UPDATE_QUERY_ERROR:
+      return {
+        ...state,
+        loading: true,
+        error: action.payload,
+      };
+
+    case ConnectionsActionTypes.DELETE_QUERY:
+      return {
+        ...state,
+      };
+    case ConnectionsActionTypes.DELETE_QUERY_SUCCESS:
+      return {
+        ...state,
+        connections: {
+          connections: state.connections.connections,
+          datasources: state.connections.datasources.map((item: any) =>
+            item.function_id === action.payload.function_id
+              ? action.payload
+              : item
+          ),
+        },
+      };
+    case ConnectionsActionTypes.DELETE_QUERY_ERROR:
       return {
         ...state,
         loading: true,

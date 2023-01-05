@@ -77,10 +77,6 @@ export const updateConnections =
         type: ConnectionsActionTypes.UPDATE_CONNECTIONS,
         payload: formData,
       });
-      // const response = await axios.post(
-      //   "https://jsonplaceholder.typicode.com/posts",
-      //   formData
-      // );
       const response = await connectionsApi.updateConnections(formData);
       dispatch({
         type: ConnectionsActionTypes.UPDATE_CONNECTIONS_SUCCESS,
@@ -102,15 +98,10 @@ export const deleteConnections =
         type: ConnectionsActionTypes.DELETE_CONNECTIONS,
         payload: id,
       });
-      // const response = await axios.post(
-      //   "https://jsonplaceholder.typicode.com/posts",
-      //   formData
-      // );
       const response = await connectionsApi.deleteConnections(id);
       dispatch({
         type: ConnectionsActionTypes.DELETE_CONNECTIONS_SUCCESS,
-        payload: response.data,
-        // payload: formData,
+        payload: id,
       });
     } catch (e) {
       dispatch({
@@ -188,15 +179,10 @@ export const deleteQuery =
         type: ConnectionsActionTypes.DELETE_QUERY,
         payload: id,
       });
-      // const response = await axios.post(
-      //   "https://jsonplaceholder.typicode.com/posts",
-      //   formData
-      // );
       const response = await connectionsApi.deleteQuery(id);
       dispatch({
         type: ConnectionsActionTypes.DELETE_QUERY_SUCCESS,
-        payload: response.data,
-        // payload: formData,
+        payload: id,
       });
     } catch (e) {
       dispatch({
