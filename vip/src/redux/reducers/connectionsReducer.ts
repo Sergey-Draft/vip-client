@@ -78,10 +78,14 @@ export const connectionsReducer = (
     case ConnectionsActionTypes.UPDATE_CONNECTIONS_SUCCESS:
       return {
         ...state,
-        // connections: {
-        //   connections: state.connections.connections.concat([action.payload]),
-        //   datasources: state.connections.datasources,
-        // },
+        connections: {
+          connections: state.connections.connections.map((item: any) =>
+            item.connection_id === action.payload.connection_id
+              ? action.payload
+              : item
+          ),
+          datasources: state.connections.datasources,
+        },
       };
     case ConnectionsActionTypes.UPDATE_CONNECTIONS_ERROR:
       return {
@@ -115,6 +119,28 @@ export const connectionsReducer = (
         },
       };
     case ConnectionsActionTypes.SAVE_QUERY_ERROR:
+      return {
+        ...state,
+        loading: true,
+        error: action.payload,
+      };
+    case ConnectionsActionTypes.UPDATE_QUERY:
+      return {
+        ...state,
+      };
+    case ConnectionsActionTypes.UPDATE_QUERY_SUCCESS:
+      return {
+        ...state,
+        connections: {
+          connections: state.connections.connections,
+          datasources: state.connections.datasources.map((item: any) =>
+            item.function_id === action.payload.function_id
+              ? action.payload
+              : item
+          ),
+        },
+      };
+    case ConnectionsActionTypes.UPDATE_QUERY_ERROR:
       return {
         ...state,
         loading: true,

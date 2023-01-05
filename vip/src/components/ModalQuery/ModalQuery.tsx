@@ -14,6 +14,7 @@ import {
   fetchConnections,
   saveQuery,
   testQuery,
+  updateQueries,
 } from "../../redux/action-creators/connections";
 
 import "./ModalQuery.scss";
@@ -26,6 +27,14 @@ const optionsFunction = [
   {
     value: "Hosted players",
     label: "Hosted players",
+  },
+  {
+    value: "Kpi",
+    label: "Kpi",
+  },
+  {
+    value: "All players",
+    label: "All players",
   },
 ];
 
@@ -62,6 +71,8 @@ const ModalClickHouse = ({
   );
 
   const listServerConnections = data.connections;
+
+  console.log("dataForEditQuery >>>>>>", dataForEditQuery);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -112,6 +123,19 @@ const ModalClickHouse = ({
   const handleUpdate = () => {
     setIsModalOpen(false);
     console.log("UPDATE");
+    const updateQueryResult = {
+      sql_query: inputValue,
+      connection_name: dataForEditQuery?.connection_name,
+      connection_function: dataForEditQuery?.connection_function,
+      connection_id: dataForEditQuery?.connection_id,
+      function_id: dataForEditQuery?.function_id,
+      date: moment().format(),
+      valid: true,
+    };
+
+    dispatch(updateQueries(updateQueryResult));
+
+    console.log("updateQueryResult >>>>>>>>>>>>", updateQueryResult);
   };
 
   const handleCancel = () => {
@@ -138,10 +162,24 @@ const ModalClickHouse = ({
       connection_id: selectName.value,
       date: moment().format(),
       valid: true,
+      function_id: "" || dataForEditQuery?.function_id,
     };
+
+    // const testQueryResult = {
+    //   sql_query: inputValue,
+    //   connection_name: selectName.label || dataForEditQuery?.connection_name,
+    //   connection_function:
+    //     selectFunction || dataForEditQuery?.connection_function,
+    //   connection_id: selectName.value || dataForEditQuery?.connection_id,
+    //   function_id: dataForEditQuery?.function_id,
+    //   date: moment().format(),
+    //   valid: true,
+    // };
 
     dispatch(testQuery(testQueryResult));
     setTestAnswer(true);
+
+    console.log("testQueryResult!!!!!!!!!!!!!!!", testQueryResult);
   };
 
   return (
@@ -206,7 +244,9 @@ const ModalClickHouse = ({
           options={optionsFunction}
           disabled={isUpdate}
           defaultValue={
-            dataForEditQuery ? dataForEditQuery.connection_function : "Function"
+            dataForEditQuery
+              ? dataForEditQuery.connection_function.toLocaleUpperCase()
+              : "Function"
           }
           onChange={handleSelectFunctionChange}
           className="select"

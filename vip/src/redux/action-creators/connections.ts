@@ -136,3 +136,25 @@ export const saveQuery =
       });
     }
   };
+
+export const updateQueries =
+  (dataQuery: any) => async (dispatch: Dispatch<ConnectionsAction>) => {
+    try {
+      dispatch({
+        type: ConnectionsActionTypes.UPDATE_QUERY,
+        payload: dataQuery,
+      });
+      const response = await connectionsApi.updateQuery(dataQuery);
+
+      dispatch({
+        type: ConnectionsActionTypes.UPDATE_QUERY_SUCCESS,
+        payload: response.data,
+        // payload: dataQuery,
+      });
+    } catch (e) {
+      dispatch({
+        type: ConnectionsActionTypes.UPDATE_QUERY_ERROR,
+        payload: "Error in update queries",
+      });
+    }
+  };

@@ -28,11 +28,19 @@ const FormClickHouse = ({
   const { answer } = useTypedSelector((state) => state.connections);
 
   console.log("dataForEditDatabase", dataForEditDatabase);
+  if (dataForEditDatabase) {
+    console.log(
+      "connection_id",
+      dataForEditDatabase.connection_id,
+      dataForEditDatabase.connection_name
+    );
+  }
 
   const onFinish = (values: any) => {
-    // console.log("values", values);
     const result = {
-      connection_id: dataForEditDatabase.connection_id,
+      connection_id: dataForEditDatabase
+        ? dataForEditDatabase.connection_id
+        : "",
       connector_type: "clickhouse",
       connection_name: values.connection_name,
       data: {
@@ -81,7 +89,12 @@ const FormClickHouse = ({
       <Form.Item
         label="Host"
         name="host"
-        initialValue={dataForEditDatabase ? dataForEditDatabase.data.host : ""}
+        initialValue={
+          dataForEditDatabase
+            ? dataForEditDatabase.data.host ||
+              dataForEditDatabase.data.data.host // DELETE  data
+            : ""
+        }
         rules={[{ required: true, message: "Please input host!" }]}
       >
         <Input />
@@ -90,7 +103,12 @@ const FormClickHouse = ({
       <Form.Item
         label="Port"
         name="port"
-        initialValue={dataForEditDatabase ? dataForEditDatabase.data.port : ""}
+        initialValue={
+          dataForEditDatabase
+            ? dataForEditDatabase.data.port ||
+              dataForEditDatabase.data.data.port
+            : ""
+        }
         rules={[{ required: true, message: "Please input port!" }]}
       >
         <Input />
@@ -100,7 +118,10 @@ const FormClickHouse = ({
         label="Database/ Schema:"
         name="database"
         initialValue={
-          dataForEditDatabase ? dataForEditDatabase.connection_name : ""
+          dataForEditDatabase
+            ? dataForEditDatabase.connection_name ||
+              dataForEditDatabase.data.data.connection_name
+            : ""
         }
         rules={[{ required: true, message: "Please input database/schema!" }]}
       >
@@ -110,7 +131,12 @@ const FormClickHouse = ({
       <Form.Item
         label="Username"
         name="user"
-        initialValue={dataForEditDatabase ? dataForEditDatabase.data.user : ""}
+        initialValue={
+          dataForEditDatabase
+            ? dataForEditDatabase.data.user ||
+              dataForEditDatabase.data.data.user
+            : ""
+        }
         rules={[{ required: true, message: "Please input your username!" }]}
       >
         <Input />
@@ -120,7 +146,10 @@ const FormClickHouse = ({
         label="Password"
         name="password"
         initialValue={
-          dataForEditDatabase ? dataForEditDatabase.data.password : ""
+          dataForEditDatabase
+            ? dataForEditDatabase.data.password ||
+              dataForEditDatabase.data.data.password
+            : ""
         }
         rules={[{ required: true, message: "Please input your password!" }]}
       >

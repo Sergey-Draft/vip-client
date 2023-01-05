@@ -70,11 +70,41 @@ const Connections = () => {
   //   error: "",
   // });
 
-  const listServerConnections = data.connections;
-  const listServerQueries = data.datasources;
-
   console.log("data", data);
-  // console.log("dataForEditQuery >>>>>>>>>>", dataForEditQuery);
+  console.log("dataForEditQuery", dataForEditQuery);
+
+  let listServerConnections;
+  let listServerQueries;
+
+  if (data.connections) {
+    listServerConnections = data.connections.map((item: any) => ({
+      connection_id: item.connection_id,
+      connector_type:
+        item.connector_type.charAt(0).toUpperCase() +
+        item.connector_type.slice(1),
+      connection_name:
+        item.connection_name.charAt(0).toUpperCase() +
+        item.connection_name.slice(1),
+      // name: item.name.charAt(0).toUpperCase() + item.name.slice(1),
+      data: item.data,
+    }));
+  }
+
+  if (data.datasources) {
+    listServerQueries = data.datasources.map((item: any) => ({
+      connection_id: item.connection_id,
+      connection_function:
+        item.connection_function.charAt(0).toUpperCase() +
+        item.connection_function.slice(1),
+      connection_name:
+        item.connection_name.charAt(0).toUpperCase() +
+        item.connection_name.slice(1),
+      date: item.date,
+      function_id: item.function_id,
+      sql_query: item.sql_query,
+      valid: item.valid,
+    }));
+  }
 
   const { connections } = useTypedSelector((state) => state.connections);
 
@@ -113,11 +143,6 @@ const Connections = () => {
     setIsEditingQuery((prev) => !prev);
     setDataForEditQuery({ ...record });
   };
-
-  // const resetEditing = () => {
-  //   setIsEditing(false);
-  //   setEditingDatabase(initialDataType);
-  // };
 
   const columns: ColumnsType<ListServerConnectionsType> = [
     {
