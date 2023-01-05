@@ -15,7 +15,7 @@ import React from "react";
   const asyncFetch = React.useCallback(() => {
     if(data.length === 0) {
       setLoading(true)
-      fetch('https://acit.by/api/v1/kpi',  {
+      fetch('https://acrm.vip/api/v1/kpi',  {
         method: "GET", // POST, PUT, DELETE, etc.
         headers: {
           "Authorization" : `Bearer ${token}`
