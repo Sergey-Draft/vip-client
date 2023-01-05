@@ -22,6 +22,7 @@ import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { AppStateType } from "../../redux/store";
 import {
   deleteConnections,
+  deleteQuery,
   fetchConnections,
 } from "../../redux/action-creators/connections";
 import ModalJivoIntegration from "../../components/ModalJivoIntegration/ModalJivoIntegration";
@@ -141,8 +142,11 @@ const Connections = () => {
   };
 
   const onDeleteQuery = (record: any) => {
-    console.log("record delete", record);
-    connectionsApi.deleteQuery({ connection_id: record.connection_id });
+    console.log("record delete >>>>>>>>>>>>>", record);
+
+    dispatch(deleteQuery(record.function_id));
+
+    // connectionsApi.deleteQuery({ connection_id: record.connection_id });
     // setData((prev) =>
     //   prev.filter((item) => item.function_id !== record.function_id)
     // );

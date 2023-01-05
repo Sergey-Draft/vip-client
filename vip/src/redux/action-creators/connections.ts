@@ -180,3 +180,28 @@ export const updateQueries =
       });
     }
   };
+
+export const deleteQuery =
+  (id: any) => async (dispatch: Dispatch<ConnectionsAction>) => {
+    try {
+      dispatch({
+        type: ConnectionsActionTypes.DELETE_QUERY,
+        payload: id,
+      });
+      // const response = await axios.post(
+      //   "https://jsonplaceholder.typicode.com/posts",
+      //   formData
+      // );
+      const response = await connectionsApi.deleteQuery(id);
+      dispatch({
+        type: ConnectionsActionTypes.DELETE_QUERY_SUCCESS,
+        payload: response.data,
+        // payload: formData,
+      });
+    } catch (e) {
+      dispatch({
+        type: ConnectionsActionTypes.UPDATE_QUERY_ERROR,
+        payload: "Error in update connections",
+      });
+    }
+  };

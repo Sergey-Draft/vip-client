@@ -13,5 +13,4 @@ export default {
 
   getJivoURL: () => axios.get("get_url_jivosite"),
   removeJivoURL: (url: any) => axios.post("remove_jivosite_url", url),
-  // search: (id) => axios.get(`/receivable/search?contract_id=${id}`),
 };
