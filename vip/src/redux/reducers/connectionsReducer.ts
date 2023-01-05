@@ -101,10 +101,9 @@ export const connectionsReducer = (
       return {
         ...state,
         connections: {
-          connections: state.connections.connections.map((item: any) =>
-            item.connection_id === action.payload.connection_id
-              ? action.payload
-              : item
+          // payload: state.payload.filter((item) => item.id !== action.payload),
+          connections: state.connections.connections.filter(
+            (item: any) => item.connection_id !== action.payload
           ),
           datasources: state.connections.datasources,
         },
@@ -178,10 +177,8 @@ export const connectionsReducer = (
         ...state,
         connections: {
           connections: state.connections.connections,
-          datasources: state.connections.datasources.map((item: any) =>
-            item.function_id === action.payload.function_id
-              ? action.payload
-              : item
+          datasources: state.connections.datasources.filter(
+            (item: any) => item.function_id !== action.payload
           ),
         },
       };
