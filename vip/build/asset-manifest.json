@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.6c5a2998.css",
-    "main.js": "/static/js/main.ea93648e.js",
+    "main.css": "/static/css/main.861197ea.css",
+    "main.js": "/static/js/main.f2351d3f.js",
     "static/media/mouse-christmas.png": "/static/media/mouse-christmas.f8b52c2202647bf82f14.png",
     "static/media/59.jpg": "/static/media/59.aa3c872788c3e7f2f9a3.jpg",
     "static/media/snow-fake.png": "/static/media/snow-fake.7553debb3332b09671cd.png",
@@ -16,7 +16,7 @@
     "static/media/clickhouse.svg": "/static/media/clickhouse.57b884c9a1785bb3cb13d4e4a34d39d9.svg"
   },
   "entrypoints": [
-    "static/css/main.6c5a2998.css",
-    "static/js/main.ea93648e.js"
+    "static/css/main.861197ea.css",
+    "static/js/main.f2351d3f.js"
   ]
 }
