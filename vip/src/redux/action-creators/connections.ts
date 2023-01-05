@@ -5,7 +5,6 @@ import {
   ConnectionsAction,
   ConnectionsActionTypes,
 } from "../types/connections";
-// import getConnections from "../../api/connectionsApi";
 import { connectionsApi } from "../../api";
 
 /* eslint-disable import/prefer-default-export */
@@ -124,7 +123,6 @@ export const saveQuery =
         type: ConnectionsActionTypes.SAVE_QUERY,
       });
       const response = await connectionsApi.saveQuery(dataQuery);
-
       dispatch({
         type: ConnectionsActionTypes.SAVE_QUERY_SUCCESS,
         payload: dataQuery,
@@ -145,7 +143,6 @@ export const updateQueries =
         payload: dataQuery,
       });
       const response = await connectionsApi.updateQuery(dataQuery);
-
       dispatch({
         type: ConnectionsActionTypes.UPDATE_QUERY_SUCCESS,
         payload: response.data,

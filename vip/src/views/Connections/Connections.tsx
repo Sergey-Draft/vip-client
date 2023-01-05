@@ -71,7 +71,6 @@ const Connections = () => {
   // });
 
   console.log("data", data);
-  console.log("dataForEditQuery", dataForEditQuery);
 
   let listServerConnections;
   let listServerQueries;
@@ -212,7 +211,6 @@ const Connections = () => {
         <>
           <EditOutlined
             onClick={() => {
-              console.log("record", record);
               onEditQuery(record);
             }}
           />

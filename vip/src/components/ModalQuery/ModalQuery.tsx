@@ -122,7 +122,7 @@ const ModalClickHouse = ({
 
   const handleUpdate = () => {
     setIsModalOpen(false);
-    console.log("UPDATE");
+
     const updateQueryResult = {
       sql_query: inputValue,
       connection_name: dataForEditQuery?.connection_name,
@@ -134,8 +134,6 @@ const ModalClickHouse = ({
     };
 
     dispatch(updateQueries(updateQueryResult));
-
-    console.log("updateQueryResult >>>>>>>>>>>>", updateQueryResult);
   };
 
   const handleCancel = () => {
@@ -178,8 +176,6 @@ const ModalClickHouse = ({
 
     dispatch(testQuery(testQueryResult));
     setTestAnswer(true);
-
-    console.log("testQueryResult!!!!!!!!!!!!!!!", testQueryResult);
   };
 
   return (
