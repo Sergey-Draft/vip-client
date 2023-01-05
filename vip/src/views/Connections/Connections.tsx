@@ -254,7 +254,21 @@ const Connections = () => {
 
   return (
     <>
-      <Title level={4}>List of connections</Title>
+      <div
+        style={{
+          marginTop: "20px",
+          display: "flex",
+          justifyContent: "flex-start",
+          alignItems: "center",
+        }}
+      >
+        <Title level={4} style={{ margin: "10px" }}>
+          List of connections
+        </Title>
+        <Button type="primary" onClick={handleClick}>
+          Add connection
+        </Button>
+      </div>
       <Table
         columns={columns}
         dataSource={listServerConnections}
@@ -266,7 +280,7 @@ const Connections = () => {
       {isEditingDatabase && (
         <ModalClickHouse dataForEditDatabase={dataForEditDatabase} isUpdate />
       )}
-      {!isVisibleDatabase && (
+      {/* {!isVisibleDatabase && (
         <div
           style={{
             marginTop: "20px",
@@ -279,10 +293,10 @@ const Connections = () => {
             New connection
           </Title>
           <Button type="primary" onClick={handleClick}>
-            Go
+            Add connection
           </Button>
         </div>
-      )}
+      )} */}
       {isVisibleDatabase && (
         <div>
           <div>
@@ -366,7 +380,21 @@ const Connections = () => {
           {showJivoModal && <ModalJivoIntegration />}
         </div>
       )}
-      <Title level={4}>Datasources table</Title>
+      <div
+        style={{
+          marginTop: "20px",
+          display: "flex",
+          justifyContent: "flex-start",
+          alignItems: "center",
+        }}
+      >
+        <Title level={4} style={{ margin: "10px" }}>
+          Datasources table
+        </Title>
+        <Button type="primary" onClick={handleOpenModalClick}>
+          Add datasource
+        </Button>
+      </div>
       <Table
         columns={columnsQuery}
         dataSource={listServerQueries}
@@ -378,7 +406,7 @@ const Connections = () => {
       {isEditingQuery && (
         <ModalQuery dataForEditQuery={dataForEditQuery} isUpdate />
       )}
-      <div
+      {/* <div
         style={{
           marginTop: "20px",
           display: "flex",
@@ -390,9 +418,9 @@ const Connections = () => {
           New datasource
         </Title>
         <Button type="primary" onClick={handleOpenModalClick}>
-          Add
+          Add datasource
         </Button>
-      </div>
+      </div> */}
       {showModalQuery && (
         <ModalQuery
           isUpdate={false}
