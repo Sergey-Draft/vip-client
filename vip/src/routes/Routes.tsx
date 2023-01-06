@@ -9,6 +9,7 @@ import Players from "../views/Players/Players";
 import ProtectedRoutes from "./ProtectedRoutes";
 import MessageSender from "../views/MessageSender/MessageSender";
 import SessionClose from "../views/SessionClose/SessionClose";
+import ManagementUsers from "../views/ManagementUsers/ManagementUsers";
 
 const AppRoutes: React.FC = () => (
   <Routes>
@@ -25,6 +26,7 @@ const AppRoutes: React.FC = () => (
       <Route path="/app/connections" element={<Connections />} />
       <Route path="/app/connections/:id" element={<Connections />} />
       <Route path="/app/session-closed" element={<SessionClose />} />
+      <Route path="/app/management" element={<ManagementUsers />} />
     </Route>
   </Routes>
 );

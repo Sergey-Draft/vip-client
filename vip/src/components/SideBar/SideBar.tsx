@@ -7,14 +7,13 @@ import {
   HomeOutlined,
   DatabaseOutlined,
   WechatOutlined,
+  UserAddOutlined,
 } from "@ant-design/icons";
 import { Menu, MenuProps } from "antd";
 import { NavLink, useLocation } from "react-router-dom";
 import Sider from "antd/es/layout/Sider";
 import tachyonLogo from "../../assets/icons/tachyon.png";
 import { Context } from "../../helpers/Context";
-
-
 
 type MenuItem = Required<MenuProps>["items"][number];
 
@@ -34,13 +33,12 @@ function getItem(
   } as MenuItem;
 }
 
-
 const SideBar = () => {
   const [collapsed, setCollapsed] = React.useState(false);
   const location = useLocation();
   const { pathname } = location;
-  const {context}= React.useContext(Context);
-  console.log("context", context)
+  const { context } = React.useContext(Context);
+  console.log("context", context);
   // console.log(pathname);
 
   const items: MenuItem[] = [
@@ -63,13 +61,20 @@ const SideBar = () => {
     ]),
     getItem(
       <NavLink to="/app/message-sender">Messages</NavLink>,
-      !context.userID? "/app/message-sender" : `/app/message-sender/${context.userID}`,
+      !context.userID
+        ? "/app/message-sender"
+        : `/app/message-sender/${context.userID}`,
       <WechatOutlined />
     ),
     getItem(
       <NavLink to="/app/connections">Connections</NavLink>,
       "/app/connections",
       <DatabaseOutlined />
+    ),
+    getItem(
+      <NavLink to="/app/management">Users management</NavLink>,
+      "/app/management",
+      <UserAddOutlined />
     ),
   ];
 

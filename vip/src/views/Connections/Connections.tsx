@@ -77,8 +77,6 @@ const Connections = () => {
 
   const location = useLocation();
 
-  console.log("location", location);
-
   console.log("data", data);
 
   let listServerConnections;
