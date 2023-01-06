@@ -11,7 +11,7 @@ export const fetchKPICommon =
       const response = await KPIApi.getKPIDashboard();
       dispatch({
         type: KPICommonActionTypes.FETCH_KPI_COMMON_SUCCESS,
-        payload: response.data,
+        payload: response.data.reverse(),
       });
     } catch (e) {
       dispatch({

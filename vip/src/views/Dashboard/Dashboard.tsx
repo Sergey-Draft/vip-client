@@ -1,21 +1,20 @@
 /* eslint-disable import/order */
 import { Card, Col, Row } from "antd";
-import React, { useEffect } from "react";
+import React from "react";
 import './Dashboard.scss';
 import { useParams } from "react-router-dom";
 import CountUp from 'react-countup';
 import { DollarOutlined, PushpinOutlined, UserOutlined } from "@ant-design/icons";
 import PersonalChart from "../../components/PersonalChart/PersonalChart";
-import Statistics from "../../components/Statistics/Statistics";
-import { fakeData } from "../../api/fakeData";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
-import { fetchEntities } from "../../redux/action-creators/entities";
 import { useDispatch } from "react-redux";
 import { AnyAction } from "redux";
 import { ThunkDispatch } from "redux-thunk";
 import { AppStateType } from "../../redux/store";
 import Spinner from "../../components/Spinner/Spinner";
 import { fetchPlayers } from "../../redux/action-creators/players";
+import OutliersTable from "../../components/OutliersTable/OutliersTable";
+import KPICommon from "../../components/KPICommon/KPICommon";
 
 
 const Dashboard: React.FC = () => {
@@ -32,8 +31,8 @@ const Dashboard: React.FC = () => {
 const calcYesterdayErnings = (source: any) => {
   let summ = 0;
   // eslint-disable-next-line no-return-assign
-  source.map((item: { yesterday_revenue: number; }) => (
-    summ += item.yesterday_revenue
+  source.map((item: { total_deposits: number; }) => (
+    summ += item.total_deposits
   ))
   return summ;
 }
@@ -49,10 +48,6 @@ const calcHosted = (source: any) => {
 }
 
 
-
-  useEffect(() => {
-    dispatch(fetchEntities())
-  },[])
   React.useEffect(() => {
     dispatch(fetchPlayers())
   },[])
@@ -62,7 +57,6 @@ if(loading) return <Spinner />
 
   return (
     <div>
-    <h3>Card examples</h3>
 
     <div className="cards-wrapper" style={{backgroundColor: "#fbfbfb"}} >
     <Row gutter={16}>
@@ -98,7 +92,9 @@ if(loading) return <Spinner />
     </Row>
   </div>
 
-    <Statistics users = {players}  />
+    <OutliersTable />
+
+    <KPICommon users = {players}  />
     {id? <PersonalChart users = {players} id={id}/>: null}
     
   </div>

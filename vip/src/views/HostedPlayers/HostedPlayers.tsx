@@ -12,7 +12,6 @@ import {
   TableColumnsType,
   Typography,
 } from "antd";
-import { ColumnsType } from "antd/es/table";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { ThunkDispatch } from "redux-thunk";
 import { useDispatch } from "react-redux";
@@ -21,8 +20,8 @@ import { useNavigate } from "react-router-dom";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { AppStateType } from "../../redux/store";
 import Spinner from "../../components/Spinner/Spinner";
-import PersonalKPI2 from "../../components/personalKPI/personalKPI";
-import { fetchHostedUsers } from "../../redux/action-creators/user";
+import PersonalKPI from "../../components/personalKPI/personalKPI";
+import { fetchHostedUsers } from "../../redux/action-creators/hostedPlayers";
 
 const HostedPlayers: React.FC = () => {
   // console.log('RENDERED')
@@ -70,13 +69,13 @@ const HostedPlayers: React.FC = () => {
   };
 
 
-
-
   const { Title } = Typography;
 
   const { hosted, error, loading } = useTypedSelector(
     (state) => state.hostedPlayers
   );
+
+
   const navigate = useNavigate();
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
@@ -106,6 +105,12 @@ const HostedPlayers: React.FC = () => {
   useEffect(() => {
     setData(hosted);
   }, [hosted]);
+
+  if(JSON.stringify(hosted) === JSON.stringify({
+    error:"assignment"
+  }) ) {
+    return<h3 style={{textAlign: "center", marginTop: "10%"}} >you don&apos;t have hosted players</h3>
+  }
 
   if (loading) {
     return <Spinner />;
@@ -256,7 +261,7 @@ const HostedPlayers: React.FC = () => {
             : "kpi_wrapper personal_kpi-hide"
         }
       >
-        <PersonalKPI2 />
+        <PersonalKPI />
       </div>
       <Divider style={{ marginTop: "6%" }} plain>
         Hosted Players
@@ -296,21 +301,10 @@ const HostedPlayers: React.FC = () => {
 			<td>{record.avg_purchase_amount_30_day}</td>
 			<td>{record.ggr_7_days}</td>
 			<td>{record.last_30_days_deposits}</td>
-			<td>{record.last_30_days_withdraw
-}</td>
+			<td>{record.last_30_days_withdraw}</td>
 		</tr>
 	</tbody>
 </table>
-
-            // <ul>
-            //   <li> avg_bet_amount_7_days : {record.avg_bet_amount_7_days}</li>
-            //   <li> avg_bets_7_days : {record.avg_bets_7_days}</li>
-            //   <li>
-            //     {" "}
-            //     avg_purchase_amount_30_day : {record.avg_purchase_amount_30_day}
-            //   </li>
-            //   <li> ggr_7_days : {record.ggr_7_days}</li>
-            // </ul>
           ),
           // rowExpandable: (record) => record.name !== 'Not Expandable',
         }}
@@ -345,31 +339,13 @@ const HostedPlayers: React.FC = () => {
         <Input
           value={editingPlayer?.comment}
           onChange={(e) => {
-            console.log(editingPlayer)
+            // console.log(editingPlayer)
             setEditingPlayer((prev) => ({
               ...prev,
               comment: e.target.value,
             }));
           }}
         />
-        {/* <Input
-          value={editingPlayer?.username}
-          onChange={(e) => {
-            setEditingPlayer((prev) => ({
-              ...prev,
-              username: e.target.value,
-            }));
-          }}
-        />
-        <Input
-          value={editingPlayer?.email}
-          onChange={(e) => {
-            setEditingPlayer((prev) => ({
-              ...prev,
-              email: e.target.value,
-            }));
-          }}
-        /> */}
       </Modal>
     </>
   );
