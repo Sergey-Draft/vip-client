@@ -42,7 +42,6 @@ const HostedPlayers: React.FC = () => {
     comment: string;
   }
 
-
   // interface ExpandedDataType {
   //   last_30_days_deposits: number;
   //   last_30_days_withdraw: number;
@@ -68,13 +67,11 @@ const HostedPlayers: React.FC = () => {
     comment: "",
   };
 
-
   const { Title } = Typography;
 
   const { hosted, error, loading } = useTypedSelector(
     (state) => state.hostedPlayers
   );
-
 
   const navigate = useNavigate();
 
@@ -92,7 +89,6 @@ const HostedPlayers: React.FC = () => {
     console.log("show KPI?", kpiToggle);
   };
 
-
   // useEffect(() => {
   //   if (hosted.length === 0) {
   //     dispatch(fetchHostedUsers());
@@ -106,10 +102,17 @@ const HostedPlayers: React.FC = () => {
     setData(hosted);
   }, [hosted]);
 
-  if(JSON.stringify(hosted) === JSON.stringify({
-    error:"assignment"
-  }) ) {
-    return<h3 style={{textAlign: "center", marginTop: "10%"}} >you don&apos;t have hosted players</h3>
+  if (
+    JSON.stringify(hosted) ===
+    JSON.stringify({
+      error: "assignment",
+    })
+  ) {
+    return (
+      <h3 style={{ textAlign: "center", marginTop: "10%" }}>
+        you don&apos;t have hosted players
+      </h3>
+    );
   }
 
   if (loading) {
@@ -172,13 +175,13 @@ const HostedPlayers: React.FC = () => {
       title: "activity",
       width: "fit-content",
       render: (record) => {
-        if( record.activity === "active") {
-          return <Badge status="success" text="Active" />
+        if (record.activity === "active") {
+          return <Badge status="success" text="Active" />;
         }
-          return <Badge status="warning" text="Sleep" />
-         
-      } 
-    },    {
+        return <Badge status="warning" text="Sleep" />;
+      },
+    },
+    {
       title: "total deposit",
       width: "fit-content",
       dataIndex: "total_deposit",
@@ -267,56 +270,59 @@ const HostedPlayers: React.FC = () => {
         Hosted Players
       </Divider>
 
-
-      <Table
-        rowSelection={{
-          type: "checkbox",
-          ...rowSelection,
-        }}
-        onRow={(record, rowIndex) => ({
-          onClick: (event) => {
-            console.log(record, event);
-            setRowData(record);
-          },
-        })}
-        expandable={{
-          // eslint-disable-next-line react/no-unstable-nested-components
-          expandedRowRender: (record) => (
-
-<table className="hosted-table">
-	<thead>
-		<tr>
-			<th>avg_bet_amount_7_days </th>
-			<th>avg_bets_7_days</th>
-			<th>avg_purchase_amount_30_day</th>
-			<th>ggr_7_days</th>
-			<th>last_30_days_deposits</th>
-			<th>last_30_days_withdraw</th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td>{record.avg_bet_amount_7_days}</td>
-			<td>{record.avg_bets_7_days}</td>
-			<td>{record.avg_purchase_amount_30_day}</td>
-			<td>{record.ggr_7_days}</td>
-			<td>{record.last_30_days_deposits}</td>
-			<td>{record.last_30_days_withdraw}</td>
-		</tr>
-	</tbody>
-</table>
-          ),
-          // rowExpandable: (record) => record.name !== 'Not Expandable',
-        }}
-        loading={data.length === 0}
-        columns={columns}
-        dataSource={data}
-        onChange={onChange}
-        scroll={{ y: "70vh" }}
-        rowKey="user_id"
-        bordered
-        size="middle"
-      />
+      <div className="table-wrapper">
+        <div className="table-name">Hosted players</div>
+        <div className="table-container">
+          <Table
+            rowSelection={{
+              type: "checkbox",
+              ...rowSelection,
+            }}
+            onRow={(record, rowIndex) => ({
+              onClick: (event) => {
+                console.log(record, event);
+                setRowData(record);
+              },
+            })}
+            expandable={{
+              // eslint-disable-next-line react/no-unstable-nested-components
+              expandedRowRender: (record) => (
+                <table className="hosted-table">
+                  <thead>
+                    <tr>
+                      <th>avg_bet_amount_7_days </th>
+                      <th>avg_bets_7_days</th>
+                      <th>avg_purchase_amount_30_day</th>
+                      <th>ggr_7_days</th>
+                      <th>last_30_days_deposits</th>
+                      <th>last_30_days_withdraw</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>{record.avg_bet_amount_7_days}</td>
+                      <td>{record.avg_bets_7_days}</td>
+                      <td>{record.avg_purchase_amount_30_day}</td>
+                      <td>{record.ggr_7_days}</td>
+                      <td>{record.last_30_days_deposits}</td>
+                      <td>{record.last_30_days_withdraw}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              ),
+              // rowExpandable: (record) => record.name !== 'Not Expandable',
+            }}
+            loading={data.length === 0}
+            columns={columns}
+            dataSource={data}
+            onChange={onChange}
+            scroll={{ y: "70vh" }}
+            rowKey="user_id"
+            bordered
+            size="middle"
+          />
+        </div>
+      </div>
       <Modal
         title="Add comment"
         open={isEditing}

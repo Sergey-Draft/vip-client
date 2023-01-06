@@ -1,11 +1,7 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import React from "react";
 import "./OutliersTable.scss";
-import {
-  Divider,
-  Table,
-  Typography,
-} from "antd";
+import { Divider, Table, Typography } from "antd";
 import { ColumnsType, TableProps } from "antd/es/table";
 import { ThunkDispatch } from "redux-thunk";
 import { useDispatch } from "react-redux";
@@ -15,7 +11,6 @@ import { AppStateType } from "../../redux/store";
 import { outliersApi } from "../../api";
 
 const OutliersTable: React.FC = () => {
-
   interface DataType {
     id: React.Key;
     user_id: number;
@@ -24,7 +19,6 @@ const OutliersTable: React.FC = () => {
     event_value: number;
     reason: string;
   }
-
 
   // const initialDataType = {
   //   id:null as unknown as number,
@@ -35,31 +29,27 @@ const OutliersTable: React.FC = () => {
   //   reason: "",
   // };
 
-
   // const { hosted, error, loading } = useTypedSelector(
   //   (state) => state.hostedPlayers
   // );
-  
+
   const [tableData, setTData] = React.useState<any>(null);
   const [loading, setLoading] = React.useState<any>(null);
 
   React.useEffect(() => {
-    setLoading(true)
-    outliersApi.getOutliers()
-    .then(outliers =>  {
-      console.log(outliers)
+    setLoading(true);
+    outliersApi.getOutliers().then((outliers) => {
+      console.log(outliers);
       setTData(outliers.data);
-      setLoading(false)
-    })
-
-  }, [])
+      setLoading(false);
+    });
+  }, []);
 
   // const navigate = useNavigate();
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const [rowData, setRowData] = React.useState({});
-
 
   // if (loading) {
   //   return <Spinner />;
@@ -120,33 +110,39 @@ const OutliersTable: React.FC = () => {
       sorter: (a: any, b: any) => a.reason - b.reason,
       defaultSortOrder: "descend",
     },
-    
-  
   ];
 
-
-
-  const onChange: TableProps<DataType>['onChange'] = (pagination, filters, sorter, extra) => {
-    console.log('params', pagination, filters, sorter, extra);
+  const onChange: TableProps<DataType>["onChange"] = (
+    pagination,
+    filters,
+    sorter,
+    extra
+  ) => {
+    console.log("params", pagination, filters, sorter, extra);
   };
 
-
   return (
-    <><Divider plain>outliers</Divider><Table
-      onRow={(record, rowIndex) => ({
-        onClick: (event) => {
-          console.log(record, event);
-          setRowData(record);
-        },
-      })}
-      loading={loading}
-      columns={columns}
-      dataSource={tableData}
-      onChange={onChange}
-      scroll={{ y: "70vh" }}
-      rowKey="key"
-      bordered
-      size="middle" /></>
+    <div className="table-wrapper">
+      <div className="table-name">Outliers</div>
+      <div className="table-container">
+        <Table
+          onRow={(record, rowIndex) => ({
+            onClick: (event) => {
+              console.log(record, event);
+              setRowData(record);
+            },
+          })}
+          loading={loading}
+          columns={columns}
+          dataSource={tableData}
+          onChange={onChange}
+          scroll={{ y: "70vh" }}
+          rowKey="key"
+          bordered
+          size="small"
+        />
+      </div>
+    </div>
   );
 };
 

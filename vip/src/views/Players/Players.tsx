@@ -201,6 +201,12 @@ const Players: React.FC = () => {
   React.useEffect(() => {
     dispatch(fetchEntities())
   },[])
+  React.useEffect(() => {
+    if(players.length === 0) {
+      dispatch(fetchPlayers())
+    }
+    // console.log(players)
+  },[])
 
   const handleChange = (value: string) => {
     console.log(`selected ${value}`);
@@ -425,7 +431,9 @@ const Players: React.FC = () => {
   // }
 
   return (
-    <>
+    <div className="table-wrapper">
+    <div className="table-name">Players</div>
+    <div className="table-container">
       <Table
         rowSelection={{
           type: "checkbox",
@@ -490,7 +498,8 @@ const Players: React.FC = () => {
           options={users.length >0?users : fakeUsers}
         />
       </Modal>
-    </>
+    </div>
+    </div>
   );
 };
 
