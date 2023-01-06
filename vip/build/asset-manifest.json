@@ -1,8 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.861197ea.css",
-    "main.js": "/static/js/main.1eb24b57.js",
-    "static/media/59.jpg": "/static/media/59.aa3c872788c3e7f2f9a3.jpg",
+    "main.css": "/static/css/main.6b4f87a2.css",
+    "main.js": "/static/js/main.a990d4e6.js",
     "static/media/tachyon.png": "/static/media/tachyon.620c88e05994f3fe947c.png",
     "static/media/jivosite.png": "/static/media/jivosite.b0f2365c5bacd0701698.png",
     "static/media/telegram.png": "/static/media/telegram.2fbc24aa78451995429a.png",
@@ -14,7 +13,7 @@
     "static/media/clickhouse.svg": "/static/media/clickhouse.57b884c9a1785bb3cb13d4e4a34d39d9.svg"
   },
   "entrypoints": [
-    "static/css/main.861197ea.css",
-    "static/js/main.1eb24b57.js"
+    "static/css/main.6b4f87a2.css",
+    "static/js/main.a990d4e6.js"
   ]
 }
