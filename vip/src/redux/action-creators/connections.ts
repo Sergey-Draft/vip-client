@@ -141,7 +141,7 @@ export const saveQuery =
       const response = await connectionsApi.saveQuery(dataQuery);
       dispatch({
         type: ConnectionsActionTypes.SAVE_QUERY_SUCCESS,
-        payload: dataQuery,
+        payload: response.data,
       });
     } catch (e) {
       dispatch({
