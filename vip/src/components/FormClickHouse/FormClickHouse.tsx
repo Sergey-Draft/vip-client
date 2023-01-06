@@ -28,6 +28,7 @@ const FormClickHouse = ({
   const { answer } = useTypedSelector((state) => state.connections);
 
   console.log("dataForEditDatabase", dataForEditDatabase);
+
   if (dataForEditDatabase) {
     console.log(
       "connection_id",
