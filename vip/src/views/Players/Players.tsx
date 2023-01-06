@@ -18,6 +18,7 @@ import { fetchPlayers } from "../../redux/action-creators/players";
 import { AppStateType } from "../../redux/store";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { playersApi } from "../../api";
+import { fetchEntities } from "../../redux/action-creators/entities";
 
 
 const Players: React.FC = () => {
@@ -25,6 +26,9 @@ const Players: React.FC = () => {
   const { managers: users } = useTypedSelector(
     (state) => state.unique
   );
+
+
+
 
 
   interface DataType {
@@ -194,6 +198,10 @@ const Players: React.FC = () => {
 
   const {players, loading, error} = useTypedSelector(state => state.players)
 
+  React.useEffect(() => {
+    dispatch(fetchEntities())
+  },[])
+
   const handleChange = (value: string) => {
     console.log(`selected ${value}`);
     setManager(value);
@@ -202,7 +210,6 @@ const Players: React.FC = () => {
   const [tableData, setTableData] = React.useState<DataType[]>([]);
   // console.log('tableData', tableData)
   const [incomingData, setIncomingData] = React.useState<DataType[]>([]);
-  const [tableLoading, setLoading] = React.useState<boolean>(false);
   const [isEditing, setIsEditing] = React.useState<boolean>(false);
 
   const [rowKeys, setRowKeys] = React.useState([]);
@@ -241,23 +248,8 @@ const Players: React.FC = () => {
 
 
   React.useEffect(() => {
-    setLoading(true);
-        const summ = ((players.length > 0)?players : fakeData).reduce((acc: any, entry: any) => {
-          // eslint-disable-next-line @typescript-eslint/naming-convention
-          const { user_id } = entry;
-          const same = acc.find((element: { user_id: any }) => element.user_id === user_id);
-
-          if (same !== undefined) {
-            same.deposit += entry.deposit;
-            same.date = entry.date;
-          } else acc.push(entry);
-
-          return acc;
-        }, []);
-        setTableData(summ);
-        setIncomingData(summ);
-        setLoading(false);
-      
+        setTableData(players);
+        setIncomingData(players);
   }, [loading]);
 
   const columns: ColumnsType<DataType> = [
@@ -445,7 +437,7 @@ const Players: React.FC = () => {
         //   expandedRowRender: (record) => record.company.name,
         //   // rowExpandable: (record) => record.name !== 'Not Expandable',
         // }}
-        loading={tableLoading}
+        loading={loading}
         onChange={onChange}
         // scroll={{ y: "60vh" }}
         rowKey="user_id"

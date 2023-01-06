@@ -2,8 +2,6 @@ import { Header } from "antd/es/layout/layout";
 import React from "react";
 import { Col, Row, Avatar, Button } from "antd";
 import { NavLink, useNavigate } from "react-router-dom";
-import mickey from "../../assets/icons/mouse-christmas.png";
-import snow from "../../assets/icons/snow-fake.png";
 import isLoggedIn from "../../helpers/isLoggedIn";
 
 const AppHeader = () => {
@@ -37,10 +35,6 @@ const AppHeader = () => {
             {" "}
             <Button type="link">Home</Button>{" "}
           </NavLink>
-          <span style={{ marginLeft: "160px", zIndex: "10000", display: "flex", flexDirection: "row" }}>
-          <img src={snow} alt="snow" style={{ width : "150px", zIndex: "10000" }} />
-          <img src={mickey} alt="mickey" style={{ width : "200px" }} />
-        </span>
         </Col>
 
         <Col span={9} style={{ textAlign: "end" }}>

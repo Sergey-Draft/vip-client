@@ -4,3 +4,4 @@ export { default as loginApi } from "./loginApi";
 export { default as playersApi } from "./playersApi";
 export { default as entitiesApi } from "./entitiesApi";
 export { default as KPIApi } from "./KPIApi";
+export { default as outliersApi } from "./outliersApi";

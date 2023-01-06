@@ -4,6 +4,7 @@ import { HostedAction, HostedActionTypes } from "../types/hosted";
 
 /* eslint-disable import/prefer-default-export */
 
+
 export const fetchHostedUsers =
   () => async (dispatch: Dispatch<HostedAction>) => {
     try {
