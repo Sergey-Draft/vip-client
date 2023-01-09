@@ -15,10 +15,8 @@ interface ListUsersType {
 const ManagementUsers = () => {
   const [inputName, setInputName] = useState<string>("");
   const [inputEmail, setInputEmail] = useState<any>("");
-  const [selectCasino, setSelectCasino] = useState<string>("");
-  const [selectRole, setSelectRole] = useState<string>("");
-
-  console.log("select ", selectCasino, selectRole);
+  const [selectCasino, setSelectCasino] = useState<any>("");
+  const [selectRole, setSelectRole] = useState<any>("");
 
   const listCustomers = [
     {
