@@ -43,7 +43,6 @@ const HostedPlayers: React.FC = () => {
     comment: string;
   }
 
-
   // interface ExpandedDataType {
   //   last_30_days_deposits: number;
   //   last_30_days_withdraw: number;
@@ -69,9 +68,6 @@ const HostedPlayers: React.FC = () => {
     comment: "",
   };
 
-
-
-
   const { Title } = Typography;
 
   const { hosted, error, loading } = useTypedSelector(
@@ -92,7 +88,6 @@ const HostedPlayers: React.FC = () => {
     setKPIToggle(!kpiToggle);
     console.log("show KPI?", kpiToggle);
   };
-
 
   // useEffect(() => {
   //   if (hosted.length === 0) {
@@ -167,13 +162,13 @@ const HostedPlayers: React.FC = () => {
       title: "activity",
       width: "fit-content",
       render: (record) => {
-        if( record.activity === "active") {
-          return <Badge status="success" text="Active" />
+        if (record.activity === "active") {
+          return <Badge status="success" text="Active" />;
         }
-          return <Badge status="warning" text="Sleep" />
-         
-      } 
-    },    {
+        return <Badge status="warning" text="Sleep" />;
+      },
+    },
+    {
       title: "total deposit",
       width: "fit-content",
       dataIndex: "total_deposit",
@@ -262,7 +257,6 @@ const HostedPlayers: React.FC = () => {
         Hosted Players
       </Divider>
 
-
       <Table
         rowSelection={{
           type: "checkbox",
@@ -277,30 +271,28 @@ const HostedPlayers: React.FC = () => {
         expandable={{
           // eslint-disable-next-line react/no-unstable-nested-components
           expandedRowRender: (record) => (
-
-<table className="hosted-table">
-	<thead>
-		<tr>
-			<th>avg_bet_amount_7_days </th>
-			<th>avg_bets_7_days</th>
-			<th>avg_purchase_amount_30_day</th>
-			<th>ggr_7_days</th>
-			<th>last_30_days_deposits</th>
-			<th>last_30_days_withdraw</th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td>{record.avg_bet_amount_7_days}</td>
-			<td>{record.avg_bets_7_days}</td>
-			<td>{record.avg_purchase_amount_30_day}</td>
-			<td>{record.ggr_7_days}</td>
-			<td>{record.last_30_days_deposits}</td>
-			<td>{record.last_30_days_withdraw
-}</td>
-		</tr>
-	</tbody>
-</table>
+            <table className="hosted-table">
+              <thead>
+                <tr>
+                  <th>avg_bet_amount_7_days </th>
+                  <th>avg_bets_7_days</th>
+                  <th>avg_purchase_amount_30_day</th>
+                  <th>ggr_7_days</th>
+                  <th>last_30_days_deposits</th>
+                  <th>last_30_days_withdraw</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>{record.avg_bet_amount_7_days}</td>
+                  <td>{record.avg_bets_7_days}</td>
+                  <td>{record.avg_purchase_amount_30_day}</td>
+                  <td>{record.ggr_7_days}</td>
+                  <td>{record.last_30_days_deposits}</td>
+                  <td>{record.last_30_days_withdraw}</td>
+                </tr>
+              </tbody>
+            </table>
 
             // <ul>
             //   <li> avg_bet_amount_7_days : {record.avg_bet_amount_7_days}</li>
@@ -345,7 +337,7 @@ const HostedPlayers: React.FC = () => {
         <Input
           value={editingPlayer?.comment}
           onChange={(e) => {
-            console.log(editingPlayer)
+            console.log(editingPlayer);
             setEditingPlayer((prev) => ({
               ...prev,
               comment: e.target.value,

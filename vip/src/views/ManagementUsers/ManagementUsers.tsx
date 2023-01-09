@@ -54,7 +54,7 @@ const ManagementUsers = () => {
   return (
     <>
       <Title level={4} style={{ margin: "10px" }}>
-        List of connections
+        Add new user
       </Title>
       <div
         style={{
