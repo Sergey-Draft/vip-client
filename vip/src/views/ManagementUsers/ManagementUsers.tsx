@@ -1,7 +1,16 @@
 import React, { useState } from "react";
 import Title from "antd/es/typography/Title";
-import { Button, Input } from "antd";
+import { Button, Input, Table } from "antd";
+import { ColumnsType } from "antd/es/table";
 import SelectComponent from "../../components/SelectComponent/SelectComponent";
+
+interface ListUsersType {
+  user_id: string;
+  userName: string;
+  userEmail: string;
+  selectCasino: string;
+  selectRole: string;
+}
 
 const ManagementUsers = () => {
   const [inputName, setInputName] = useState<string>("");
@@ -26,6 +35,49 @@ const ManagementUsers = () => {
     {
       value: "VIP support",
       label: "VIP support",
+    },
+  ];
+
+  const listUsers = [
+    {
+      user_id: "1",
+      userName: "Julia",
+      userEmail: "julia.@gmail.com",
+      selectCasino: "Forcedrop",
+      selectRole: "Admin",
+    },
+    {
+      user_id: "2",
+      userName: "John",
+      userEmail: "john.@gmail.com",
+      selectCasino: "Forcedrop",
+      selectRole: "Admin",
+    },
+    {
+      user_id: "3",
+      userName: "Piotr",
+      userEmail: "piotr.@gmail.com",
+      selectCasino: "Forcedrop",
+      selectRole: "VIP host",
+    },
+  ];
+
+  const columns: ColumnsType<ListUsersType> = [
+    {
+      title: "User name",
+      dataIndex: "userName",
+    },
+    {
+      title: "User email",
+      dataIndex: "userEmail",
+    },
+    {
+      title: "Casino",
+      dataIndex: "selectCasino",
+    },
+    {
+      title: "User role",
+      dataIndex: "selectRole",
     },
   ];
 
@@ -101,6 +153,15 @@ const ManagementUsers = () => {
           Add connection
         </Button>
       </div>
+      <Table
+        columns={columns}
+        dataSource={listUsers}
+        scroll={{ y: "70vh" }}
+        rowKey="user_id"
+        pagination={false}
+        size="middle"
+        style={{ marginTop: "40px" }}
+      />
     </>
   );
 };

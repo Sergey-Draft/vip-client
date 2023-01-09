@@ -26,7 +26,6 @@ import {
   fetchConnections,
 } from "../../redux/action-creators/connections";
 import ModalJivoIntegration from "../../components/ModalJivoIntegration/ModalJivoIntegration";
-import { connectionsApi } from "../../api";
 
 interface DataType {
   connections: ListServerConnectionsType[];
