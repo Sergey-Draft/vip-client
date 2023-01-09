@@ -9,6 +9,8 @@ const ManagementUsers = () => {
   const [selectCasino, setSelectCasino] = useState<string>("");
   const [selectRole, setSelectRole] = useState<string>("");
 
+  console.log("select ", selectCasino, selectRole);
+
   const listCustomers = [
     {
       value: "Forcedrop",
@@ -48,7 +50,13 @@ const ManagementUsers = () => {
   };
 
   const handleClick = () => {
-    console.log("CREATE NEW USER");
+    const infoAboutUser = {
+      userName: inputName,
+      userEmail: inputEmail,
+      selectCasino: selectCasino.value,
+      selectRole: selectRole.value,
+    };
+    console.log("infoAboutUser", infoAboutUser);
   };
 
   return (
@@ -65,14 +73,16 @@ const ManagementUsers = () => {
         }}
       >
         <Input
-          placeholder="Basic usage"
+          placeholder="Enter the name"
           name={inputName}
           onChange={handleNameInputChange}
+          style={{ width: 200 }}
         />
         <Input
-          placeholder="Basic usage"
+          placeholder="Enter the email"
           name={inputEmail}
           onChange={handleEmailInputChange}
+          style={{ width: 200 }}
         />
         <SelectComponent
           options={listCustomers}
