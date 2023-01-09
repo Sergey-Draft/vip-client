@@ -1,4 +1,4 @@
-export interface managementUsersState {
+export interface ManagementUsersState {
   users: any;
   loading: boolean;
   error: null | string;
