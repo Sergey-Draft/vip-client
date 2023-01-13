@@ -22,6 +22,7 @@ import { AppStateType } from "../../redux/store";
 import Spinner from "../../components/Spinner/Spinner";
 import PersonalKPI from "../../components/personalKPI/personalKPI";
 import { fetchHostedUsers } from "../../redux/action-creators/hostedPlayers";
+import { playersApi } from "../../api";
 
 const HostedPlayers: React.FC = () => {
   // console.log('RENDERED')
@@ -191,6 +192,9 @@ const HostedPlayers: React.FC = () => {
     {
       title: "Comment",
       dataIndex: "comment",
+      ellipsis: {
+        showTitle: true,
+      },
     },
     {
       title: "Send message",
@@ -339,6 +343,7 @@ const HostedPlayers: React.FC = () => {
               return player;
             })
           );
+          playersApi.addComment({...editingPlayer})
           resetEditing();
         }}
       >

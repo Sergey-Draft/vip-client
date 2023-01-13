@@ -21,7 +21,7 @@ import React from "react";
         .then((response) => response.json())
         .then((json) =>   {
           setLoading(false);
-          const reversed = json.reverse();
+          const reversed = json;
           setData(reversed);
         })
         .catch((error) => {
@@ -59,12 +59,15 @@ import React from "react";
     xField: 'date',
     yField: 'value',
     seriesField: 'category',
-    // yAxis: {
-    //   label: {
-    //     formatter: (v: any) => `${v}`.replace(/\d{1,3}(?=(\d{3})+$)/g, (s) => `${s},`),
-    //   },
-      
-    // },
+    xAxis: {
+      label: {
+        rotate: 30,
+        offset: 35,
+        style: {
+          fontSize: 14,
+        },
+      },
+    },
     
     color: COLOR_PLATE_10,
     style: {

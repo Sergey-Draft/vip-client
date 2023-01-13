@@ -28,7 +28,8 @@ const MessageSender: React.FC = () => {
   };
 
   useEffect(() => {
-    if (params) {
+    if (Object.keys(params).length !== 0) {
+      console.log('params', params)
       setContext({ userID: params.id });
       playersApi.getHistory(params.id).then((data) => {
         console.log("userHistory", data);
