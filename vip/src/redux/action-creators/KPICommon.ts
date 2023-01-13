@@ -1,6 +1,6 @@
 import { Dispatch } from "react";
-import { KPICommonAction, KPICommonActionTypes } from "../types/KPICommon";
 import { KPIApi } from "../../api";
+import { KPICommonAction, KPICommonActionTypes } from "../types/KPICommon";
 
 /* eslint-disable import/prefer-default-export */
 
