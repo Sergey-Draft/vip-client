@@ -1,10 +1,12 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 import React, { useContext, useEffect } from "react";
 import "./MessageSender.scss";
-import { Radio } from "antd";
+import { Button, Radio, Tabs, TabsProps } from "antd";
 import { useLocation, useParams } from "react-router-dom";
 import type { RadioChangeEvent } from "antd";
 import uuid from "react-uuid";
+import TextArea from "antd/es/input/TextArea";
+import { SendOutlined } from "@ant-design/icons";
 import mailChimpLogo from "../../assets/icons/mailchimp.svg";
 import jivosieLogo from "../../assets/icons/jivosite.png";
 import telegramLogo from "../../assets/icons/telegram.png";
@@ -29,11 +31,11 @@ const MessageSender: React.FC = () => {
 
   useEffect(() => {
     if (Object.keys(params).length !== 0) {
-      console.log('params', params)
+      console.log("params", params);
       setContext({ userID: params.id });
       playersApi.getHistory(params.id).then((data) => {
         console.log("userHistory", data);
-        setUserHistory(data.data);
+        setUserHistory(data.data.database);
       });
     }
     return () => {
@@ -41,35 +43,122 @@ const MessageSender: React.FC = () => {
     };
   }, []);
 
+  const onChangeTabs = (key: string) => {
+    console.log(key);
+  };
+
+  const items: TabsProps["items"] = [
+    {
+      key: "1",
+      label: `Mailchimp`,
+      children: [
+        <TextArea
+          placeholder="Enter your message mailchimp"
+          bordered={false}
+          autoSize={{ minRows: 3, maxRows: 5 }}
+          maxLength={1000}
+        />,
+      ],
+    },
+    {
+      key: "2",
+      label: `Jivosite`,
+      children: [
+        <TextArea
+          placeholder="Enter your message jivosite"
+          bordered={false}
+          autoSize={{ minRows: 3, maxRows: 5 }}
+          maxLength={1000}
+        />,
+      ],
+    },
+    {
+      key: "3",
+      label: `Intercom`,
+      // children: `Intercom`,
+      disabled: true,
+    },
+    {
+      key: "4",
+      label: `Telegram`,
+      children: [
+        <TextArea
+          placeholder="Enter your telegram"
+          bordered={false}
+          autoSize={{ minRows: 3, maxRows: 5 }}
+          maxLength={1000}
+        />,
+      ],
+    },
+  ];
+
   return (
     <>
-      {location.state
-        ? Object.keys(location.state).map((key) => (
-            <ul key={uuid()}>
-              <li key={uuid()}>
-                {key} : {location.state[key]}
-              </li>
-            </ul>
-          ))
-        : "player not selected"}
-      <br />
-
-      <div className="user-history">
-        {userHistory.length > 0 ? (
-          userHistory.map((item: any) => (
-            <div key={item.time}>
-              <span>
-                {item.message} <i>{item.time}</i>{" "}
-              </span>
-              <span style={{ color: "tomato" }}>{item.user}</span>{" "}
-            </div>
-          ))
-        ) : (
-          <h2>message history is not available for this user</h2>
-        )}
+      <div className="chat-page-header">
+          Chat
       </div>
 
-      <div>
+      <div className="chat-page">
+        <div className="chat-area-wrapper">
+          <div className="chat-footer">
+            <div className="messengers-panel">
+              <Tabs
+                defaultActiveKey="1"
+                items={items}
+                onChange={onChangeTabs}
+                size="small"
+              />
+            </div>
+            {/* <div className="main-input-area"><TextArea placeholder="Enter your message" bordered={false} autoSize={{ minRows: 3, maxRows: 5 }}  maxLength={1000} /> </div> */}
+            <div className="controls-panel">
+              controls
+              <Button
+                shape="circle"
+                type="text"
+                style={{ color: "gray" }}
+                icon={<SendOutlined />}
+              />
+            </div>
+          </div>
+        </div>
+
+
+{/* Client part */}
+        <div className="client-area-wrapper">
+
+
+        <div>
+          {location.state
+            ? Object.keys(location.state).map((key) => (
+                 <ul key={uuid()}>
+                  <li key={uuid()}>
+                    {key} : {location.state[key]}
+                  </li>
+                </ul> 
+              ))
+            : "player not selected"}
+          <br />
+
+          <div className="user-history">
+            {userHistory.length > 0 ? (
+              userHistory.map((item: any) => (
+                <div key={item.time}>
+                  <span>
+                    {item.message} <i>{item.time}</i>{" "}
+                  </span>
+                  <span style={{ color: "tomato" }}>{item.user}</span>{" "}
+                </div>
+              ))
+            ) : (
+              <h2>message history is not available for this user</h2>
+            )}
+          </div>
+        </div>
+
+        </div>
+      </div>
+
+      {/* <div>
         <Radio.Group
           onChange={onChatChange}
           value={value}
@@ -95,7 +184,7 @@ const MessageSender: React.FC = () => {
           </Radio>
         </Radio.Group>
       </div>
-      <EmailSenderJS />
+      <EmailSenderJS /> */}
     </>
   );
 };
