@@ -3,8 +3,6 @@ import { Line } from '@ant-design/plots';
 import { Spin } from 'antd';
 import React from "react";
 
-// interface PersonalKPITypes {
-// }
 
  const PersonalKPI:React.FC = () => {
   const [data, setData] = React.useState<any>('');
@@ -23,7 +21,7 @@ import React from "react";
         .then((response) => response.json())
         .then((json) =>   {
           setLoading(false);
-          const reversed = json.reverse();
+          const reversed = json;
           setData(reversed);
         })
         .catch((error) => {
@@ -34,26 +32,6 @@ import React from "react";
 
 },[])
 
- 
-
-  // const asyncFetch = () => {
-  //   setLoading(true)
-  //   fetch('https://acit.by/api/v1/kpi',  {
-  //     method: "GET", // POST, PUT, DELETE, etc.
-  //     headers: {
-  //       "Authorization" : `Bearer ${token}`
-  //     }, credentials: "include"})
-  //     .then((response) => response.json())
-  //     .then((json) =>   {
-  //       setLoading(false);
-  //       const reversed = json.reverse();
-  //       setData(reversed);
-  //     })
-  //     .catch((error) => {
-  //       console.log('fetch data failed', error);
-  //       setLoading(false);
-  //     });
-  // };
 
 
   React.useEffect(() => {
@@ -64,11 +42,11 @@ import React from "react";
 
 
   const COLOR_PLATE_10 = [
-    // '#5B8FF9',
-    // '#5AD8A6',
-    // '#5D7092',
-    // '#F6BD16',
-    // '#E8684A',
+    '#5B8FF9',
+    '#5AD8A6',
+    '#5D7092',
+    '#F6BD16',
+    '#E8684A',
     '#6DC8EC',
     '#9270CA',
     '#FF9D4D',
@@ -81,12 +59,15 @@ import React from "react";
     xField: 'date',
     yField: 'value',
     seriesField: 'category',
-    // yAxis: {
-    //   label: {
-    //     formatter: (v: any) => `${v}`.replace(/\d{1,3}(?=(\d{3})+$)/g, (s) => `${s},`),
-    //   },
-      
-    // },
+    xAxis: {
+      label: {
+        rotate: 30,
+        offset: 35,
+        style: {
+          fontSize: 14,
+        },
+      },
+    },
     
     color: COLOR_PLATE_10,
     style: {
@@ -104,12 +85,6 @@ import React from "react";
       //   lineWidth: 2,
       // },
     },
-//  point: {
-//   shape: ( category: any ) => category === 'Средний чек' ? 'square' : 'circle',
-//   style: ( year: any ) => ({
-//       r: Number(year) % 4 ? 0 : 3,
-//     }),
-// },
 meta: {
   'value': {type: 'log', min: 1, sale: "auto" },
 },
@@ -119,5 +94,4 @@ meta: {
   return loading? <div><Spin style={{width: "100%"}} /> </div> : <Line {...config}  onReady={(chart) => console.log("chart", chart)} />;
 };
 
-const PersonalKPI2 = React.memo(PersonalKPI) 
-export default PersonalKPI2;
+export default React.memo(PersonalKPI) 

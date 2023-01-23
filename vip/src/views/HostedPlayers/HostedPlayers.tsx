@@ -12,7 +12,6 @@ import {
   TableColumnsType,
   Typography,
 } from "antd";
-import { ColumnsType } from "antd/es/table";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { ThunkDispatch } from "redux-thunk";
 import { useDispatch } from "react-redux";
@@ -21,8 +20,9 @@ import { useNavigate } from "react-router-dom";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { AppStateType } from "../../redux/store";
 import Spinner from "../../components/Spinner/Spinner";
-import PersonalKPI2 from "../../components/personalKPI/personalKPI";
-import { fetchHostedUsers } from "../../redux/action-creators/user";
+import PersonalKPI from "../../components/personalKPI/personalKPI";
+import { fetchHostedUsers } from "../../redux/action-creators/hostedPlayers";
+import { playersApi } from "../../api";
 
 const HostedPlayers: React.FC = () => {
   // console.log('RENDERED')
@@ -73,6 +73,7 @@ const HostedPlayers: React.FC = () => {
   const { hosted, error, loading } = useTypedSelector(
     (state) => state.hostedPlayers
   );
+
   const navigate = useNavigate();
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
@@ -101,6 +102,19 @@ const HostedPlayers: React.FC = () => {
   useEffect(() => {
     setData(hosted);
   }, [hosted]);
+
+  if (
+    JSON.stringify(hosted) ===
+    JSON.stringify({
+      error: "assignment",
+    })
+  ) {
+    return (
+      <h3 style={{ textAlign: "center", marginTop: "10%" }}>
+        you don&apos;t have hosted players
+      </h3>
+    );
+  }
 
   if (loading) {
     return <Spinner />;
@@ -178,6 +192,9 @@ const HostedPlayers: React.FC = () => {
     {
       title: "Comment",
       dataIndex: "comment",
+      ellipsis: {
+        showTitle: true,
+      },
     },
     {
       title: "Send message",
@@ -251,7 +268,7 @@ const HostedPlayers: React.FC = () => {
             : "kpi_wrapper personal_kpi-hide"
         }
       >
-        <PersonalKPI2 />
+        <PersonalKPI />
       </div>
       <Divider style={{ marginTop: "6%" }} plain>
         Hosted Players
@@ -331,37 +348,20 @@ const HostedPlayers: React.FC = () => {
               return player;
             })
           );
+          playersApi.addComment({ ...editingPlayer });
           resetEditing();
         }}
       >
         <Input
           value={editingPlayer?.comment}
           onChange={(e) => {
-            console.log(editingPlayer);
+            // console.log(editingPlayer)
             setEditingPlayer((prev) => ({
               ...prev,
               comment: e.target.value,
             }));
           }}
         />
-        {/* <Input
-          value={editingPlayer?.username}
-          onChange={(e) => {
-            setEditingPlayer((prev) => ({
-              ...prev,
-              username: e.target.value,
-            }));
-          }}
-        />
-        <Input
-          value={editingPlayer?.email}
-          onChange={(e) => {
-            setEditingPlayer((prev) => ({
-              ...prev,
-              email: e.target.value,
-            }));
-          }}
-        /> */}
       </Modal>
     </>
   );
