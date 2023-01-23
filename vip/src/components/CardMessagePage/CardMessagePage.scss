@@ -1,0 +1,26 @@
+.card-message-page-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  padding: 5px ;
+  height: 100px;
+  width: 150px;
+  background-color: #283144;
+  box-shadow: 5px 5px 10px;
+
+  color: #323c43;
+  color: #fff;
+  // box-shadow: 2px 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-message-page-data {
+  font-size: 18px;
+  font-weight: 700;
+  padding-bottom: 5px;
+}
+
+.card-message-page-text {
+  text-align: center;
+}
