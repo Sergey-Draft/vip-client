@@ -1,59 +1,117 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 import React, { useContext, useEffect } from "react";
 import "./MessageSender.scss";
-import { Button, Radio, Tabs, TabsProps } from "antd";
+import {
+  Button,
+  Checkbox,
+  Spin,
+  Tabs,
+  TabsProps,
+} from "antd";
 import { useLocation, useParams } from "react-router-dom";
 import type { RadioChangeEvent } from "antd";
 import uuid from "react-uuid";
 import TextArea from "antd/es/input/TextArea";
 import { SendOutlined } from "@ant-design/icons";
+import { CheckboxValueType } from "antd/es/checkbox/Group";
+import { ThunkDispatch } from "redux-thunk";
+import { AnyAction } from "redux";
+import { useDispatch } from "react-redux";
 import mailChimpLogo from "../../assets/icons/mailchimp.svg";
-import jivosieLogo from "../../assets/icons/jivosite.png";
-import telegramLogo from "../../assets/icons/telegram.png";
-import { playersApi } from "../../api";
-import EmailSenderJS from "../../components/EmailJS/EmailSenderJS";
+import jivochatLogo from "../../assets/icons/jivochat.png";
+import telegramLogo from "../../assets/icons/telegram.svg";
+import clickhouseLogo from "../../assets/icons/clickhouse.svg";
+import intercomLogo from "../../assets/icons/intercom.svg";
 import { Context } from "../../helpers/Context";
+import Message from "./Message";
+import { useTypedSelector } from "../../hooks/useTypedSelector";
+import { AppStateType } from "../../redux/store";
+import { fetchHistory, sendMsg } from "../../redux/action-creators/messages";
+import CardMessagePage from "../../components/CardMessagePage/CardMessagePage";
 
 const MessageSender: React.FC = () => {
+
   const params = useParams();
   const location = useLocation();
   const { setContext } = useContext(Context);
 
+  const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
+  const { history, loading, error } = useTypedSelector(
+    (state) => state.messages
+  );
+
   // console.log(params, location.state);
 
-  const [value, setValue] = React.useState("mailchimp");
-  const [userHistory, setUserHistory] = React.useState([]);
+  const [userHistory, setUserHistory] = React.useState<any[]>([]);
 
-  const onChatChange = (e: RadioChangeEvent) => {
-    // console.log('radio checked', e.target.value);
-    setValue(e.target.value);
+  const [tabKey, setTabKey] = React.useState<any>("intercom");
+
+  const initialInputsState = {
+    mailchimp: "",
+    jivosite: "",
+    clickhouse: "",
+    telegram: "",
+    intercom: "",
+  }
+  const [inputsState, setInputsState] = React.useState<any>(initialInputsState)
+  console.log(inputsState)
+
+  const inputsHandler = (event: { target: any; }) => {
+    console.log(event.target.name)
+    setInputsState({
+      ...inputsState, [event.target.name]: event.target.value
+    }
+    )
+    console.log(inputsState)
+  }
+
+  // eslint-disable-next-line consistent-return
+  const onPickedChatShown = (checkedValues: CheckboxValueType[]) => {
+    if (checkedValues) {
+      const filteredHistory: any[] = [];
+      checkedValues.forEach((value) =>
+        history.forEach((item: { key: string | number | boolean; }) => {
+          console.log(item);
+          if (item.key === value) filteredHistory.push(item);
+        })
+      );
+      setUserHistory(filteredHistory.sort((a, b) => a.time > b.time ? 1 : -1));
+    }
+
+    // console.log("checked = ", checkedValues);
   };
+  
 
   useEffect(() => {
     if (Object.keys(params).length !== 0) {
-      console.log("params", params);
+      // console.log("params", params);
       setContext({ userID: params.id });
-      playersApi.getHistory(params.id).then((data) => {
-        console.log("userHistory", data);
-        setUserHistory(data.data.database);
-      });
+      dispatch(fetchHistory(params.id as string));
     }
     return () => {
       setContext({ userID: null });
     };
   }, []);
 
+  useEffect(() => {
+    setUserHistory(history);
+  }, [history]);
+
   const onChangeTabs = (key: string) => {
     console.log(key);
+    setTabKey(key);
   };
 
   const items: TabsProps["items"] = [
     {
-      key: "1",
+      key: "mailchimp",
       label: `Mailchimp`,
       children: [
         <TextArea
           placeholder="Enter your message mailchimp"
+          name="mailchimp"
+          value={inputsState.mailchimp}
+          onChange = {inputsHandler}
           bordered={false}
           autoSize={{ minRows: 3, maxRows: 5 }}
           maxLength={1000}
@@ -61,11 +119,15 @@ const MessageSender: React.FC = () => {
       ],
     },
     {
-      key: "2",
+      key: "jivosite",
       label: `Jivosite`,
+      disabled: true,
       children: [
         <TextArea
           placeholder="Enter your message jivosite"
+          name="jivosite"
+          value={inputsState.jivosite}
+          onChange = {inputsHandler}
           bordered={false}
           autoSize={{ minRows: 3, maxRows: 5 }}
           maxLength={1000}
@@ -73,17 +135,29 @@ const MessageSender: React.FC = () => {
       ],
     },
     {
-      key: "3",
+      key: "intercom",
       label: `Intercom`,
-      // children: `Intercom`,
-      disabled: true,
+      children: [
+        <TextArea
+          placeholder="Enter your message intercom"
+          name="intercom"
+          value={inputsState.intercom}
+          onChange = {inputsHandler}
+          bordered={false}
+          autoSize={{ minRows: 3, maxRows: 5 }}
+          maxLength={1000}
+        />,
+      ],
     },
     {
-      key: "4",
+      key: "telegram",
       label: `Telegram`,
       children: [
         <TextArea
           placeholder="Enter your telegram"
+          name="telegram"
+          value={inputsState.telegram}
+          onChange = {inputsHandler}
           bordered={false}
           autoSize={{ minRows: 3, maxRows: 5 }}
           maxLength={1000}
@@ -92,18 +166,70 @@ const MessageSender: React.FC = () => {
     },
   ];
 
+  const messages = userHistory?.map((item: any) => (
+    <Message message={item} messenger={item.key || item.type} key={uuid()} />
+  ));
+
+  // const messages = userHistory.map((item) => <Message message={item} key={uuid()} /> )
+
+  if (loading) {
+    return (
+      <div
+        style={{
+          height: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Spin size="large" />
+      </div>
+    );
+  }
+
   return (
     <>
-      <div className="chat-page-header">
-          Chat
-      </div>
-
+      <div className="chat-page-header">Chat</div>
+      <div className="chat-messengers">
+            <Checkbox.Group style={{ width: "100%", display: "flex", flexDirection:"row", flexWrap:"wrap", alignItems: "center" }} onChange={onPickedChatShown} >
+                  <Checkbox value="mailchimp" key="mailchimp" >
+                    {" "}
+                    <div className="sender-logo">
+                      {" "}
+                      <img src={mailChimpLogo} alt="mailChimpLogo" style={{height: "100%"}} />{" "}
+                    </div>
+                  </Checkbox>
+                  <Checkbox value="jivosite" key="jivosite">
+                    <div className="sender-logo">
+                      {" "}
+                      <img src={jivochatLogo} alt="jivosite" style={{height: "100%"}}  />{" "}
+                    </div>
+                  </Checkbox>
+                  <Checkbox value="database" key="clickhouse">
+                    <div className="sender-logo">
+                      <img src={clickhouseLogo} alt="clickhouse" />{" "}
+                    </div>    
+                  </Checkbox>
+                  <Checkbox value="intercom" key="intercom">
+                    <div className="sender-logo">
+                      <img src={intercomLogo} alt="intercom" />{" "}
+                    </div>
+                  </Checkbox>
+                  <Checkbox value="telegram" key="telegram">
+                    <div className="sender-logo">
+                      <img src={telegramLogo} alt="telegram" />{" "}
+                    </div>
+                  </Checkbox>
+            </Checkbox.Group>
+          </div>
       <div className="chat-page">
         <div className="chat-area-wrapper">
+          <div className="chat-body">{messages}</div>
+
           <div className="chat-footer">
             <div className="messengers-panel">
               <Tabs
-                defaultActiveKey="1"
+                defaultActiveKey="mailchimp"
                 items={items}
                 onChange={onChangeTabs}
                 size="small"
@@ -117,74 +243,44 @@ const MessageSender: React.FC = () => {
                 type="text"
                 style={{ color: "gray" }}
                 icon={<SendOutlined />}
+                onClick={() => {
+                  // setUserHistory([
+                  //   ...history,
+                  //   {
+                  //     time: "2024-12-23T15:28:33",
+                  //     message: inputsState[tabKey],
+                  //     user: "agent",
+                  //     key: tabKey
+                  //   },
+                  // ]);
+                  const sendData = {
+                    user_id:[params.id],
+                    message: inputsState[tabKey]
+                  }
+                  // messagesApi.sendMsg(tabKey, sendData)
+                  // .then((data:any) => console.log(data))
+                  dispatch(sendMsg(tabKey, sendData))
+                  setInputsState(initialInputsState)
+                }}
               />
             </div>
           </div>
         </div>
 
-
-{/* Client part */}
+        {/* Client part */}
         <div className="client-area-wrapper">
+                <div className="client-area-name" > Clent information </div>
+            <div className="card-message-page-wrapper">
+              {location.state
+                ? Object.keys(location.state).map((keyItem) => (
+                    <CardMessagePage keyItem={keyItem} items={location.state} />
+                  ))
+                : "player not selected"}
+            </div>
 
-
-        <div>
-          {location.state
-            ? Object.keys(location.state).map((key) => (
-                 <ul key={uuid()}>
-                  <li key={uuid()}>
-                    {key} : {location.state[key]}
-                  </li>
-                </ul> 
-              ))
-            : "player not selected"}
-          <br />
-
-          <div className="user-history">
-            {userHistory.length > 0 ? (
-              userHistory.map((item: any) => (
-                <div key={item.time}>
-                  <span>
-                    {item.message} <i>{item.time}</i>{" "}
-                  </span>
-                  <span style={{ color: "tomato" }}>{item.user}</span>{" "}
-                </div>
-              ))
-            ) : (
-              <h2>message history is not available for this user</h2>
-            )}
-          </div>
-        </div>
 
         </div>
       </div>
-
-      {/* <div>
-        <Radio.Group
-          onChange={onChatChange}
-          value={value}
-          className="sender-messengers"
-        >
-          <Radio value="mailchimp">
-            <div className="sender-logo">
-              {" "}
-              <img src={mailChimpLogo} alt="mailChimpLogo" />{" "}
-            </div>
-          </Radio>
-          <Radio value="jivosite">
-            <div className="sender-logo">
-              {" "}
-              <img src={jivosieLogo} alt="jivosite" />{" "}
-            </div>
-          </Radio>
-          <Radio value="telegram">
-            <div className="sender-logo">
-              {" "}
-              <img src={telegramLogo} alt="telegram" />{" "}
-            </div>
-          </Radio>
-        </Radio.Group>
-      </div>
-      <EmailSenderJS /> */}
     </>
   );
 };

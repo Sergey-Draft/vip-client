@@ -305,9 +305,16 @@ const Players: React.FC = () => {
           ...getColumnSearchProps("last_30_days_withdraw"),
         },
         {
-          title: "total deposits",
+          title: "avg bets 7 days",
           width: "fit-content",
-          dataIndex: "total_deposits",
+          dataIndex: "avg_bets_7_days",
+          sorter: (a, b) => a.avg_bets_7_days - b.avg_bets_7_days,
+          defaultSortOrder: "descend",
+          ...getColumnSearchProps("avg_bets_7_days"),
+        },
+        {
+          title: "last purchase date",
+          dataIndex: "last_purchase_date",
           sorter: (a, b) => a.total_deposits - b.total_deposits,
           defaultSortOrder: "descend",
           ...getColumnSearchProps("total_deposits"),

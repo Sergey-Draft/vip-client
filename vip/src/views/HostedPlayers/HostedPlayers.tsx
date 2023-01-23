@@ -197,7 +197,7 @@ const HostedPlayers: React.FC = () => {
       },
     },
     {
-      title: "Send message",
+      title: "Communication",
       render: (record) => (
         <Button
           type="primary"
@@ -206,7 +206,7 @@ const HostedPlayers: React.FC = () => {
             handleSendMessage(record);
           }}
         >
-          Send e-mail
+          Communication
         </Button>
       ),
     },
