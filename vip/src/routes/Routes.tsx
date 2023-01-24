@@ -1,15 +1,15 @@
 import React from "react";
 import { Route, Routes } from "react-router-dom";
 import Connections from "../views/Connections/Connections";
-import Dashboard from "../views/Dashboard/Dashboard";
 import Groups from "../components/Groups";
 import LoginForm from "../views/LoginForm/LoginForm";
-import HostedPlayers from "../views/HostedPlayers/HostedPlayers";
 import Players from "../views/Players/Players";
 import ProtectedRoutes from "./ProtectedRoutes";
 import MessageSender from "../views/MessageSender/MessageSender";
 import SessionClose from "../views/SessionClose/SessionClose";
 import ManagementUsers from "../views/ManagementUsers/ManagementUsers";
+import Dashboard from "../views/Dashboard/Dashboard";
+import HostedPlayers from "../views/HostedPlayers/HostedPlayers";
 
 const AppRoutes: React.FC = () => (
   <Routes>
