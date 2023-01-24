@@ -117,7 +117,7 @@ const ManagementUsers = () => {
       <div
         style={{
           display: "flex",
-          justifyContent: "center",
+          justifyContent: "start",
           alignItems: "center",
           gap: "20px",
         }}
