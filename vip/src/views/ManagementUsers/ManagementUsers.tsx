@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import Title from "antd/es/typography/Title";
-import { Button, Input, Table } from "antd";
+import { Button, Input, Popconfirm, Table } from "antd";
 import { ColumnsType } from "antd/es/table";
+import { DeleteOutlined } from "@ant-design/icons";
 import SelectComponent from "../../components/SelectComponent/SelectComponent";
+import ModalDelete from "../../components/ModalDelete/ModalDelete";
 
 interface ListUsersType {
   user_id: string;
@@ -17,6 +19,9 @@ const ManagementUsers = () => {
   const [inputEmail, setInputEmail] = useState<any>("");
   const [selectCasino, setSelectCasino] = useState<any>("");
   const [selectRole, setSelectRole] = useState<any>("");
+  const [isModalDelete, setIsModalDelete] = useState<boolean>(false);
+
+  console.log("isModalDelete", isModalDelete);
 
   const listCustomers = [
     {
@@ -60,6 +65,17 @@ const ManagementUsers = () => {
     },
   ];
 
+  // const onDeleteUser = (record: any) => {
+  //   console.log("record", record.user_id);
+  // };
+
+  const openModalDelete = (record: any) => {
+    console.log("Open modal");
+    // setIsModalDelete(!isModalDelete);
+    // setIsModalDelete(true)
+    setIsModalDelete((prev) => !prev);
+  };
+
   const columns: ColumnsType<ListUsersType> = [
     {
       title: "User name",
@@ -76,6 +92,21 @@ const ManagementUsers = () => {
     {
       title: "User role",
       dataIndex: "selectRole",
+    },
+    {
+      title: "Actions",
+      render: (record) => (
+        <DeleteOutlined
+          style={{ color: "red", marginLeft: "10px" }}
+          onClick={() => openModalDelete(record)}
+        />
+        // <Popconfirm
+        //   title="Sure to delete?"
+        //   onConfirm={() => onDeleteUser(record)}
+        // >
+        //   <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} onClick={openModalDelete}/>
+        // </Popconfirm>
+      ),
     },
   ];
 
@@ -160,6 +191,8 @@ const ManagementUsers = () => {
         size="middle"
         style={{ marginTop: "40px" }}
       />
+      {/* <ModalDelete isModalDelete={isModalDelete} /> */}
+      {isModalDelete && <ModalDelete />}
     </>
   );
 };
