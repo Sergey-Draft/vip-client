@@ -12,7 +12,11 @@ import {
   TableColumnsType,
   Typography,
 } from "antd";
-import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import {
+  DeleteOutlined,
+  EditOutlined,
+  MessageOutlined,
+} from "@ant-design/icons";
 import { ThunkDispatch } from "redux-thunk";
 import { useDispatch } from "react-redux";
 import { AnyAction } from "redux";
@@ -196,20 +200,20 @@ const HostedPlayers: React.FC = () => {
         showTitle: true,
       },
     },
-    {
-      title: "Communication",
-      render: (record) => (
-        <Button
-          type="primary"
-          size="small"
-          onClick={() => {
-            handleSendMessage(record);
-          }}
-        >
-          Communication
-        </Button>
-      ),
-    },
+    // {
+    //   title: "Communication",
+    //   render: (record) => (
+    //     <Button
+    //       type="primary"
+    //       size="small"
+    //       onClick={() => {
+    //         handleSendMessage(record);
+    //       }}
+    //     >
+    //       Communication
+    //     </Button>
+    //   ),
+    // },
     {
       title: "Actions",
       render: (record) => (
@@ -219,12 +223,20 @@ const HostedPlayers: React.FC = () => {
               onEditPlayer(record);
             }}
           />
+
           <Popconfirm
             title="Sure to delete?"
             onConfirm={() => onDeletePlayer(record)}
           >
             <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} />
           </Popconfirm>
+
+          <MessageOutlined
+            style={{ marginLeft: "10px" }}
+            onClick={() => {
+              handleSendMessage(record);
+            }}
+          />
         </>
       ),
     },
