@@ -5,6 +5,7 @@ import Title from "antd/es/skeleton/Title";
 
 const ModalDelete: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(true);
+  const [selectValue, setSelectValue] = useState("");
 
   //   useEffect(() => {
   //     setIsModalOpen(!isModalDelete);
@@ -20,6 +21,7 @@ const ModalDelete: React.FC = () => {
 
   const handleChange = (value: string) => {
     console.log(`selected ${value}`);
+    setSelectValue(value);
   };
 
   const handleDelete = () => {
@@ -29,7 +31,7 @@ const ModalDelete: React.FC = () => {
 
   return (
     <Modal
-      title="Deleting players"
+      title="Deleting hosted"
       open={isModalOpen}
       onOk={handleOk}
       onCancel={handleCancel}
@@ -52,19 +54,23 @@ const ModalDelete: React.FC = () => {
         This user has 29 players.
       </p>
       <p style={{ fontWeight: "700", color: "#3E3F42" }}>
-        If you want to save their, select, please, who to transfer the players?
+        Do you want to remove or assign the players to new host?
       </p>
       <Select
         defaultValue="lucy"
-        style={{ width: 120, margin: "0 auto", display: "block" }}
+        style={{ width: 250, margin: "0 auto", display: "block" }}
         onChange={handleChange}
         options={[
-          { value: "0", label: "Nobody" },
+          { value: "0", label: "Remove assignment" },
           { value: "lucy", label: "Lucy" },
           { value: "Yiminghe", label: "yiminghe" },
-          { value: "disabled", label: "Disabled", disabled: true },
         ]}
       />
+      {selectValue === "0" && (
+        <p style={{ fontWeight: "700", color: "#ec2546" }}>
+          Players will be left without a host!
+        </p>
+      )}
     </Modal>
   );
 };
