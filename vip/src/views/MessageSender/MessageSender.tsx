@@ -6,7 +6,21 @@ import { useLocation, useParams } from "react-router-dom";
 import type { RadioChangeEvent } from "antd";
 import uuid from "react-uuid";
 import TextArea from "antd/es/input/TextArea";
-import { SendOutlined } from "@ant-design/icons";
+import {
+  AlertOutlined,
+  BankOutlined,
+  CalendarOutlined,
+  CoffeeOutlined,
+  CrownOutlined,
+  DeploymentUnitOutlined,
+  DollarCircleOutlined,
+  DollarOutlined,
+  EuroOutlined,
+  ExperimentOutlined,
+  ScheduleOutlined,
+  SendOutlined,
+  TeamOutlined,
+} from "@ant-design/icons";
 import { CheckboxValueType } from "antd/es/checkbox/Group";
 import { ThunkDispatch } from "redux-thunk";
 import { AnyAction } from "redux";
@@ -22,6 +36,45 @@ import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { AppStateType } from "../../redux/store";
 import { fetchHistory, sendMsg } from "../../redux/action-creators/messages";
 import CardMessagePage from "../../components/CardMessagePage/CardMessagePage";
+
+const iconsForCard = [
+  {
+    icon: <TeamOutlined />,
+  },
+  {
+    icon: <CalendarOutlined />,
+  },
+  {
+    icon: <ScheduleOutlined />,
+  },
+  {
+    icon: <DollarOutlined />,
+  },
+  {
+    icon: <AlertOutlined />,
+  },
+  {
+    icon: <DollarCircleOutlined />,
+  },
+  {
+    icon: <EuroOutlined />,
+  },
+  {
+    icon: <ExperimentOutlined />,
+  },
+  {
+    icon: <CrownOutlined />,
+  },
+  {
+    icon: <CoffeeOutlined />,
+  },
+  {
+    icon: <BankOutlined />,
+  },
+  {
+    icon: <DeploymentUnitOutlined />,
+  },
+];
 
 const MessageSender: React.FC = () => {
   const params = useParams();
