@@ -36,6 +36,28 @@ import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { AppStateType } from "../../redux/store";
 import { fetchHistory, sendMsg } from "../../redux/action-creators/messages";
 import CardMessagePage from "../../components/CardMessagePage/CardMessagePage";
+import ListItemUser from "../../components/ListItemUser/ListItemUser";
+
+const listOfUsers = [
+  {
+    id: "1234",
+    name_user: "John",
+    message: "Lorem ipsum dolor sit amet",
+    date: "Wensday",
+  },
+  {
+    id: "12435",
+    name_user: "Vikki",
+    message: "Lorem ipsum dolor sit amet",
+    date: "Sunday",
+  },
+  {
+    id: "2589",
+    name_user: "Alex",
+    message: "Lorem ipsum dolor sit amet",
+    date: "Today",
+  },
+];
 
 const MessageSender: React.FC = () => {
   const params = useParams();
@@ -43,6 +65,7 @@ const MessageSender: React.FC = () => {
   const { setContext } = useContext(Context);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
+
   const { history, loading, error } = useTypedSelector(
     (state) => state.messages
   );
@@ -190,15 +213,16 @@ const MessageSender: React.FC = () => {
       key: "2",
       label: `Last messages`,
       children: [
-        <TextArea
-          placeholder="Players not found"
-          name="jivosite"
-          value={inputsState.jivosite}
-          onChange={inputsHandler}
-          bordered={false}
-          autoSize={{ minRows: 3, maxRows: 5 }}
-          maxLength={1000}
-        />,
+        <div className="list-item-user__container">
+          {listOfUsers.map((item) => (
+            <ListItemUser
+              id={item.id}
+              name_user={item.name_user}
+              message={item.message}
+              date={item.date}
+            />
+          ))}
+        </div>,
       ],
     },
   ];
