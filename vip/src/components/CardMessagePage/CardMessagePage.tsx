@@ -22,42 +22,18 @@ interface CardMessagePagePropsType {
 }
 
 const iconsForCard = [
-  {
-    icon: <TeamOutlined />,
-  },
-  {
-    icon: <CalendarOutlined />,
-  },
-  {
-    icon: <ScheduleOutlined />,
-  },
-  {
-    icon: <DollarOutlined />,
-  },
-  {
-    icon: <AlertOutlined />,
-  },
-  {
-    icon: <DollarCircleOutlined />,
-  },
-  {
-    icon: <EuroOutlined />,
-  },
-  {
-    icon: <ExperimentOutlined />,
-  },
-  {
-    icon: <CrownOutlined />,
-  },
-  {
-    icon: <CoffeeOutlined />,
-  },
-  {
-    icon: <BankOutlined />,
-  },
-  {
-    icon: <DeploymentUnitOutlined />,
-  },
+  TeamOutlined,
+  CalendarOutlined,
+  ScheduleOutlined,
+  DollarOutlined,
+  AlertOutlined,
+  DollarCircleOutlined,
+  EuroOutlined,
+  ExperimentOutlined,
+  CrownOutlined,
+  CoffeeOutlined,
+  BankOutlined,
+  DeploymentUnitOutlined,
 ];
 
 const CardMessagePage: React.FC<CardMessagePagePropsType> = ({
@@ -69,9 +45,12 @@ const CardMessagePage: React.FC<CardMessagePagePropsType> = ({
 
   return keyItem !== "comment" ? (
     <div className="card-message-page__container">
-      {/* <div className="card-message-page__img">{icon.icon}</div> */}
-      {iconsForCard.map((icon) => (
-        <div className="card-message-page__img">{icon.icon}</div>
+      {/* <div className="card-message-page__img">{icon}</div> */}
+      {iconsForCard.map((Icon) => (
+        <div className="card-message-page__img">
+          {" "}
+          <Icon />
+        </div>
       ))}
       <div className="card-message-page__text">
         {keyItem.split("_").join(" ")}

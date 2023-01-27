@@ -3,7 +3,6 @@ import React, { useContext, useEffect } from "react";
 import "./MessageSender.scss";
 import { Button, Checkbox, Spin, Tabs, TabsProps } from "antd";
 import { useLocation, useParams } from "react-router-dom";
-import type { RadioChangeEvent } from "antd";
 import uuid from "react-uuid";
 import TextArea from "antd/es/input/TextArea";
 import {
@@ -25,6 +24,7 @@ import { CheckboxValueType } from "antd/es/checkbox/Group";
 import { ThunkDispatch } from "redux-thunk";
 import { AnyAction } from "redux";
 import { useDispatch } from "react-redux";
+import Icon from "@ant-design/icons/lib/components/Icon";
 import mailChimpLogo from "../../assets/icons/mailchimp.svg";
 import jivochatLogo from "../../assets/icons/jivochat.png";
 import telegramLogo from "../../assets/icons/telegram.svg";
@@ -37,45 +37,6 @@ import { AppStateType } from "../../redux/store";
 import { fetchHistory, sendMsg } from "../../redux/action-creators/messages";
 import CardMessagePage from "../../components/CardMessagePage/CardMessagePage";
 
-const iconsForCard = [
-  {
-    icon: <TeamOutlined />,
-  },
-  {
-    icon: <CalendarOutlined />,
-  },
-  {
-    icon: <ScheduleOutlined />,
-  },
-  {
-    icon: <DollarOutlined />,
-  },
-  {
-    icon: <AlertOutlined />,
-  },
-  {
-    icon: <DollarCircleOutlined />,
-  },
-  {
-    icon: <EuroOutlined />,
-  },
-  {
-    icon: <ExperimentOutlined />,
-  },
-  {
-    icon: <CrownOutlined />,
-  },
-  {
-    icon: <CoffeeOutlined />,
-  },
-  {
-    icon: <BankOutlined />,
-  },
-  {
-    icon: <DeploymentUnitOutlined />,
-  },
-];
-
 const MessageSender: React.FC = () => {
   const params = useParams();
   const location = useLocation();
@@ -86,12 +47,6 @@ const MessageSender: React.FC = () => {
     (state) => state.messages
   );
 
-  // console.log(params, location.state);
-
-  const [userHistory, setUserHistory] = React.useState<any[]>([]);
-
-  const [tabKey, setTabKey] = React.useState<any>("intercom");
-
   const initialInputsState = {
     mailchimp: "",
     jivosite: "",
@@ -99,8 +54,10 @@ const MessageSender: React.FC = () => {
     telegram: "",
     intercom: "",
   };
+
+  const [userHistory, setUserHistory] = React.useState<any[]>([]);
+  const [tabKey, setTabKey] = React.useState<any>("intercom");
   const [inputsState, setInputsState] = React.useState<any>(initialInputsState);
-  console.log(inputsState);
 
   const inputsHandler = (event: { target: any }) => {
     console.log(event.target.name);
@@ -213,6 +170,39 @@ const MessageSender: React.FC = () => {
     },
   ];
 
+  const titleTabs: TabsProps["items"] = [
+    {
+      key: "1",
+      label: `Player's information`,
+      children: [
+        <div className="card-message-page-wrapper">
+          {location.state ? (
+            Object.keys(location.state).map((keyItem) => (
+              <CardMessagePage keyItem={keyItem} items={location.state} />
+            ))
+          ) : (
+            <p>Player not selected</p>
+          )}
+        </div>,
+      ],
+    },
+    {
+      key: "2",
+      label: `Last messages`,
+      children: [
+        <TextArea
+          placeholder="Players not found"
+          name="jivosite"
+          value={inputsState.jivosite}
+          onChange={inputsHandler}
+          bordered={false}
+          autoSize={{ minRows: 3, maxRows: 5 }}
+          maxLength={1000}
+        />,
+      ],
+    },
+  ];
+
   const messages = userHistory?.map((item: any) => (
     <Message message={item} messenger={item.key || item.type} key={uuid()} />
   ));
@@ -233,6 +223,23 @@ const MessageSender: React.FC = () => {
       </div>
     );
   }
+
+  const iconsForCard = [
+    TeamOutlined,
+    CalendarOutlined,
+    ScheduleOutlined,
+    DollarOutlined,
+    AlertOutlined,
+    DollarCircleOutlined,
+    EuroOutlined,
+    ExperimentOutlined,
+    CrownOutlined,
+    CoffeeOutlined,
+    BankOutlined,
+    DeploymentUnitOutlined,
+  ];
+
+  console.log("location.state", location.state);
 
   return (
     <>
@@ -333,8 +340,14 @@ const MessageSender: React.FC = () => {
 
         {/* Client part */}
         <div className="client-area-wrapper">
-          {/* <div className="client-area-name"> Player&apos;s information </div> */}
-
+          <Tabs
+            defaultActiveKey="1"
+            items={titleTabs}
+            onChange={onChangeTabs}
+            size="small"
+            type="card"
+          />
+          {/* <div className="client-area-name"> Player&apos;s information </div>
           <div className="card-message-page-wrapper">
             {location.state ? (
               Object.keys(location.state).map((keyItem) => (
@@ -343,7 +356,7 @@ const MessageSender: React.FC = () => {
             ) : (
               <p>Player not selected</p>
             )}
-          </div>
+          </div> */}
         </div>
       </div>
     </>
