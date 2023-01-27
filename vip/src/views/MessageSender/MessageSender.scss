@@ -130,6 +130,7 @@
 }
 
 .card-message-page-wrapper {
+  position: relative;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -139,6 +140,11 @@
   padding: 25px;
   background-color: #fff;
   width: 100%;
+  p {
+    position: absolute;
+    top: 0;
+    left: 10px;
+  }
 }
 
 .chat-messengers {

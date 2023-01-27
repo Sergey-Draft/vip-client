@@ -333,13 +333,16 @@ const MessageSender: React.FC = () => {
 
         {/* Client part */}
         <div className="client-area-wrapper">
-          <div className="client-area-name"> Player&apos;s information </div>
+          {/* <div className="client-area-name"> Player&apos;s information </div> */}
+
           <div className="card-message-page-wrapper">
-            {location.state
-              ? Object.keys(location.state).map((keyItem) => (
-                  <CardMessagePage keyItem={keyItem} items={location.state} />
-                ))
-              : "player not selected"}
+            {location.state ? (
+              Object.keys(location.state).map((keyItem) => (
+                <CardMessagePage keyItem={keyItem} items={location.state} />
+              ))
+            ) : (
+              <p>Player not selected</p>
+            )}
           </div>
         </div>
       </div>
