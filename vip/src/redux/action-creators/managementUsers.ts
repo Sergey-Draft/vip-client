@@ -23,3 +23,5 @@ export const getUsers =
       });
     }
   };
+
+export const addUsers = () => {};

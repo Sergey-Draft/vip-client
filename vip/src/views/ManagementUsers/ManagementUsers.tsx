@@ -146,10 +146,10 @@ const ManagementUsers = () => {
 
   const handleClick = () => {
     const infoAboutUser = {
-      userName: inputName,
-      userEmail: inputEmail,
-      selectCasino: selectCasino.value,
-      selectRole: selectRole.value,
+      user_name: inputName,
+      user_email: inputEmail,
+      user_casino: selectCasino.value,
+      user_role: selectRole.value,
     };
     console.log("infoAboutUser", infoAboutUser);
   };
@@ -193,7 +193,7 @@ const ManagementUsers = () => {
           className="select"
         />
         <Button type="primary" onClick={handleClick}>
-          Add connection
+          Add user
         </Button>
       </div>
       <Table
