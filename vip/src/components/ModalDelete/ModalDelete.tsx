@@ -1,7 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from "react";
 import { Button, Modal, Select } from "antd";
-import Title from "antd/es/skeleton/Title";
 
 const ModalDelete: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(true);

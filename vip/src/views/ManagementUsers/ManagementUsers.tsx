@@ -1,10 +1,16 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Title from "antd/es/typography/Title";
 import { Button, Input, Popconfirm, Table } from "antd";
 import { ColumnsType } from "antd/es/table";
 import { DeleteOutlined } from "@ant-design/icons";
+import { useDispatch } from "react-redux";
+import { AnyAction } from "redux";
+import { ThunkDispatch } from "redux-thunk";
 import SelectComponent from "../../components/SelectComponent/SelectComponent";
 import ModalDelete from "../../components/ModalDelete/ModalDelete";
+import { AppStateType } from "../../redux/store";
+import { useTypedSelector } from "../../hooks/useTypedSelector";
+import { getUsers } from "../../redux/action-creators/managementUsers";
 
 interface ListUsersType {
   user_id: string;
@@ -22,6 +28,14 @@ const ManagementUsers = () => {
   const [isModalDelete, setIsModalDelete] = useState<boolean>(false);
 
   console.log("isModalDelete", isModalDelete);
+
+  const { users } = useTypedSelector((state) => state.managementUsers);
+
+  const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
+
+  useEffect(() => {
+    dispatch(getUsers());
+  }, []);
 
   const listCustomers = [
     {
