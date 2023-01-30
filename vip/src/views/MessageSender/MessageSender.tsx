@@ -59,6 +59,21 @@ const listOfUsers = [
   },
 ];
 
+const iconsForCard = [
+  TeamOutlined,
+  CalendarOutlined,
+  ScheduleOutlined,
+  DollarOutlined,
+  AlertOutlined,
+  DollarCircleOutlined,
+  EuroOutlined,
+  ExperimentOutlined,
+  CrownOutlined,
+  CoffeeOutlined,
+  BankOutlined,
+  DeploymentUnitOutlined,
+];
+
 const MessageSender: React.FC = () => {
   const params = useParams();
   const location = useLocation();
@@ -248,21 +263,6 @@ const MessageSender: React.FC = () => {
     );
   }
 
-  const iconsForCard = [
-    TeamOutlined,
-    CalendarOutlined,
-    ScheduleOutlined,
-    DollarOutlined,
-    AlertOutlined,
-    DollarCircleOutlined,
-    EuroOutlined,
-    ExperimentOutlined,
-    CrownOutlined,
-    CoffeeOutlined,
-    BankOutlined,
-    DeploymentUnitOutlined,
-  ];
-
   console.log("location.state", location.state);
 
   return (
@@ -371,8 +371,8 @@ const MessageSender: React.FC = () => {
             size="small"
             type="card"
           />
-          {/* <div className="client-area-name"> Player&apos;s information </div>
-          <div className="card-message-page-wrapper">
+          {/* <div className="client-area-name"> Player&apos;s information </div> */}
+          {/* <div className="card-message-page-wrapper">
             {location.state ? (
               Object.keys(location.state).map((keyItem) => (
                 <CardMessagePage keyItem={keyItem} items={location.state} />

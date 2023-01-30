@@ -52,6 +52,7 @@ const CardMessagePage: React.FC<CardMessagePagePropsType> = ({
           <Icon />
         </div>
       ))}
+      {/* <CardMessagePageIcon icon={icon} /> */}
       <div className="card-message-page__text">
         {keyItem.split("_").join(" ")}
       </div>
