@@ -27,6 +27,17 @@ export const managementUsersReducer = (
       return {
         ...state,
       };
+    case ManagementUsersActionTypes.SEND_USERS:
+      return { ...state, loading: true, error: null };
+    case ManagementUsersActionTypes.SEND_USERS_SUCCESS:
+      return {
+        ...state,
+        users: state.users.concat([action.payload]),
+      };
+    case ManagementUsersActionTypes.SEND_USERS_ERROR:
+      return {
+        ...state,
+      };
     default:
       return state;
   }

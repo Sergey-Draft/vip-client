@@ -8,6 +8,9 @@ export enum ManagementUsersActionTypes {
   GET_USERS = "GET_USERS",
   GET_USERS_SUCCESS = "GET_USERS_SUCCESS",
   GET_USERS_ERROR = "GET_USERS_ERROR",
+  SEND_USERS = "SEND_USERS",
+  SEND_USERS_SUCCESS = "SEND_USERS_SUCCESS",
+  SEND_USERS_ERROR = "SEND_USERS_ERROR",
 }
 
 interface GetManagementUsersAction {
@@ -24,7 +27,24 @@ interface GetManagementUsersErrorAction {
   payload: string;
 }
 
+interface SendUserAction {
+  type: ManagementUsersActionTypes.SEND_USERS;
+}
+
+interface SendUserSuccessAction {
+  type: ManagementUsersActionTypes.SEND_USERS_SUCCESS;
+  payload: any[];
+}
+
+interface SendUserErrorAction {
+  type: ManagementUsersActionTypes.SEND_USERS_ERROR;
+  payload: string;
+}
+
 export type ManagementUsersAction =
   | GetManagementUsersAction
   | GetManagementUsersSuccessAction
-  | GetManagementUsersErrorAction;
+  | GetManagementUsersErrorAction
+  | SendUserErrorAction
+  | SendUserSuccessAction
+  | SendUserAction;

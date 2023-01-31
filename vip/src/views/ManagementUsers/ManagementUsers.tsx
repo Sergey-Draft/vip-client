@@ -10,7 +10,10 @@ import SelectComponent from "../../components/SelectComponent/SelectComponent";
 import ModalDelete from "../../components/ModalDelete/ModalDelete";
 import { AppStateType } from "../../redux/store";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
-import { getUsers } from "../../redux/action-creators/managementUsers";
+import {
+  addUsers,
+  getUsers,
+} from "../../redux/action-creators/managementUsers";
 import { fetchEntitiesRole } from "../../redux/action-creators/entities";
 
 interface ListUsersType {
@@ -25,13 +28,18 @@ const ManagementUsers = () => {
   const [inputName, setInputName] = useState<string>("");
   const [inputEmail, setInputEmail] = useState<any>("");
   const [selectCasino, setSelectCasino] = useState<any>("");
-  const [selectRole, setSelectRole] = useState<any>("");
+  const [selectRole, setSelectRole] = useState<any>({ value: "", label: "" });
   const [isModalDelete, setIsModalDelete] = useState<boolean>(false);
 
   console.log("isModalDelete", isModalDelete);
 
   const { users } = useTypedSelector((state) => state.managementUsers);
   const { roles } = useTypedSelector((state) => state.unique);
+
+  const newRoles = roles.map((role) => ({
+    value: role.value,
+    label: role.label.charAt(0).toUpperCase() + role.label.slice(1),
+  }));
 
   console.log("roles", roles);
   console.log("users", users);
@@ -58,30 +66,6 @@ const ManagementUsers = () => {
     {
       value: "VIP support",
       label: "VIP support",
-    },
-  ];
-
-  const listUsers = [
-    {
-      user_id: "1",
-      userName: "Julia",
-      userEmail: "julia.@gmail.com",
-      selectCasino: "Forcedrop",
-      selectRole: "Admin",
-    },
-    {
-      user_id: "2",
-      userName: "John",
-      userEmail: "john.@gmail.com",
-      selectCasino: "Forcedrop",
-      selectRole: "Admin",
-    },
-    {
-      user_id: "3",
-      userName: "Piotr",
-      userEmail: "piotr.@gmail.com",
-      selectCasino: "Forcedrop",
-      selectRole: "VIP host",
     },
   ];
 
@@ -143,7 +127,8 @@ const ManagementUsers = () => {
   ];
 
   const handleSelectRoleChange = (value: any, label: any) => {
-    setSelectRole(label);
+    setSelectRole({ value, label });
+    console.log(value, label);
   };
 
   const handleSelectCasinoChange = (value: any, label: any) => {
@@ -162,13 +147,17 @@ const ManagementUsers = () => {
     setInputEmail(event.target.value);
   };
 
+  // {name: "Julia",  user_email: "julia.@gmail.com",  user_casino: "Forcedrop", user_role: "Admin", user_role_id: “123“}
+
   const handleClick = () => {
     const infoAboutUser = {
-      user_name: inputName,
+      name: inputName,
       user_email: inputEmail,
       user_casino: selectCasino.value,
-      user_role: selectRole.value,
+      user_role: selectRole.label.label,
+      user_role_id: selectRole.value,
     };
+    dispatch(addUsers(infoAboutUser));
     console.log("infoAboutUser", infoAboutUser);
   };
 
@@ -204,7 +193,7 @@ const ManagementUsers = () => {
           onChange={handleSelectCasinoChange}
         />
         <SelectComponent
-          options={listRoles}
+          options={newRoles}
           disabled={false}
           defaultValue="Choose role"
           onChange={handleSelectRoleChange}
@@ -229,3 +218,27 @@ const ManagementUsers = () => {
   );
 };
 export default ManagementUsers;
+
+// const listUsers = [
+//   {
+//     user_id: "1",
+//     userName: "Julia",
+//     userEmail: "julia.@gmail.com",
+//     selectCasino: "Forcedrop",
+//     selectRole: "Admin",
+//   },
+//   {
+//     user_id: "2",
+//     userName: "John",
+//     userEmail: "john.@gmail.com",
+//     selectCasino: "Forcedrop",
+//     selectRole: "Admin",
+//   },
+//   {
+//     user_id: "3",
+//     userName: "Piotr",
+//     userEmail: "piotr.@gmail.com",
+//     selectCasino: "Forcedrop",
+//     selectRole: "VIP host",
+//   },
+// ];

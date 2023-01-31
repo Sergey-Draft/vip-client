@@ -24,4 +24,22 @@ export const getUsers =
     }
   };
 
-export const addUsers = () => {};
+export const addUsers =
+  (infoAboutUser: any) => async (dispatch: Dispatch<ManagementUsersAction>) => {
+    try {
+      dispatch({
+        type: ManagementUsersActionTypes.SEND_USERS,
+        // payload: infoAboutUser,
+      });
+      const response = await managementUsersApi.addUsers(infoAboutUser);
+      dispatch({
+        type: ManagementUsersActionTypes.SEND_USERS_SUCCESS,
+        payload: response.data,
+      });
+    } catch (e) {
+      dispatch({
+        type: ManagementUsersActionTypes.SEND_USERS_ERROR,
+        payload: "Error in adding users",
+      });
+    }
+  };
