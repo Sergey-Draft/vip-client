@@ -112,6 +112,18 @@ const ManagementUsers = () => {
     {
       title: "User role",
       dataIndex: "user_role",
+      render: (record) => {
+        if (record === "admin") {
+          return "Admin";
+        }
+        if (record === "support") {
+          return "VIP support";
+        }
+        if (record === "guest") {
+          return "Guest";
+        }
+        return record;
+      },
     },
     {
       title: "Actions",
