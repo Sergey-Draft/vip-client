@@ -21,6 +21,7 @@ export const managementUsersReducer = (
     case ManagementUsersActionTypes.GET_USERS_SUCCESS:
       return {
         ...state,
+        users: action.payload,
       };
     case ManagementUsersActionTypes.GET_USERS_ERROR:
       return {

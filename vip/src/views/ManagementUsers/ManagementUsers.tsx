@@ -11,6 +11,7 @@ import ModalDelete from "../../components/ModalDelete/ModalDelete";
 import { AppStateType } from "../../redux/store";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { getUsers } from "../../redux/action-creators/managementUsers";
+import { fetchEntitiesRole } from "../../redux/action-creators/entities";
 
 interface ListUsersType {
   user_id: string;
@@ -30,11 +31,16 @@ const ManagementUsers = () => {
   console.log("isModalDelete", isModalDelete);
 
   const { users } = useTypedSelector((state) => state.managementUsers);
+  const { roles } = useTypedSelector((state) => state.unique);
+
+  console.log("roles", roles);
+  console.log("users", users);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   useEffect(() => {
     dispatch(getUsers());
+    dispatch(fetchEntitiesRole());
   }, []);
 
   const listCustomers = [
@@ -93,19 +99,19 @@ const ManagementUsers = () => {
   const columns: ColumnsType<ListUsersType> = [
     {
       title: "User name",
-      dataIndex: "userName",
+      dataIndex: "name",
     },
     {
       title: "User email",
-      dataIndex: "userEmail",
+      dataIndex: "user_email",
     },
     {
       title: "Casino",
-      dataIndex: "selectCasino",
+      dataIndex: "user_casino",
     },
     {
       title: "User role",
-      dataIndex: "selectRole",
+      dataIndex: "user_role",
     },
     {
       title: "Actions",
@@ -198,7 +204,7 @@ const ManagementUsers = () => {
       </div>
       <Table
         columns={columns}
-        dataSource={listUsers}
+        dataSource={users}
         scroll={{ y: "70vh" }}
         rowKey="user_id"
         pagination={false}

@@ -9,7 +9,7 @@ import { ThunkDispatch } from "redux-thunk";
 import loginAPI from "../../api/loginApi";
 import { setAuthToken } from "../../configs/axiosConfigDefault";
 import { AppStateType } from "../../redux/store";
-
+import { fetchEntities } from "../../redux/action-creators/entities";
 
 const LoginForm: React.FC = () => {
   const navigate = useNavigate();
@@ -17,6 +17,8 @@ const LoginForm: React.FC = () => {
   const [open, setOpen] = React.useState(true);
   const [confirmLoading, setConfirmLoading] = React.useState(false);
   // const [modalText, setModalText] = React.useState("Content of the modal");
+
+  const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const handleOk = () => {
     // setModalText("The modal will be closed after two seconds");
@@ -55,7 +57,6 @@ const LoginForm: React.FC = () => {
     const loginPayload = new FormData();
     loginPayload.append("username", values.username);
     loginPayload.append("password", values.password);
-
 
     loginAPI
       .AuthMe(loginPayload)

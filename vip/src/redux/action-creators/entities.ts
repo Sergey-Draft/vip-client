@@ -20,3 +20,20 @@ export const fetchEntities =
       });
     }
   };
+
+export const fetchEntitiesRole =
+  () => async (dispatch: Dispatch<EntitiesAction>) => {
+    try {
+      dispatch({ type: EntitiesActionTypes.FETCH_ENTITIES_ROLE });
+      const response = await entitiesApi.getManagers();
+      dispatch({
+        type: EntitiesActionTypes.FETCH_ENTITIES_ROLE_SUCCESS,
+        payload: response.data.roles,
+      });
+    } catch (e) {
+      dispatch({
+        type: EntitiesActionTypes.FETCH_ENTITIES_ROLE_ERROR,
+        payload: "Unique types(managers) loading error",
+      });
+    }
+  };
