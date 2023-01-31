@@ -2,6 +2,7 @@ export interface ManagementUsersState {
   users: any;
   loading: boolean;
   error: null | string;
+  password: null | string;
 }
 
 export enum ManagementUsersActionTypes {
@@ -33,7 +34,7 @@ interface SendUserAction {
 
 interface SendUserSuccessAction {
   type: ManagementUsersActionTypes.SEND_USERS_SUCCESS;
-  payload: any[];
+  payload: any;
 }
 
 interface SendUserErrorAction {

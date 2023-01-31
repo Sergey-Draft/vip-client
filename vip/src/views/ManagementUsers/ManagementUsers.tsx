@@ -15,6 +15,7 @@ import {
   getUsers,
 } from "../../redux/action-creators/managementUsers";
 import { fetchEntitiesRole } from "../../redux/action-creators/entities";
+import ModalAddUser from "../../components/ModalAddUser/ModalAddUser";
 
 interface ListUsersType {
   user_id: string;
@@ -30,11 +31,13 @@ const ManagementUsers = () => {
   const [selectCasino, setSelectCasino] = useState<any>("");
   const [selectRole, setSelectRole] = useState<any>({ value: "", label: "" });
   const [isModalDelete, setIsModalDelete] = useState<boolean>(false);
+  const [isModalAddUser, setIsModalAddUser] = useState<boolean>(false);
 
   console.log("isModalDelete", isModalDelete);
 
   const { users } = useTypedSelector((state) => state.managementUsers);
   const { roles } = useTypedSelector((state) => state.unique);
+  const { password } = useTypedSelector((state) => state.managementUsers);
 
   const newRoles = roles.map((role) => ({
     value: role.value,
@@ -55,17 +58,6 @@ const ManagementUsers = () => {
     {
       value: "Forcedrop",
       label: "Forcedrop",
-    },
-  ];
-
-  const listRoles = [
-    {
-      value: "Admin",
-      label: "Admin",
-    },
-    {
-      value: "VIP support",
-      label: "VIP support",
     },
   ];
 
@@ -147,8 +139,6 @@ const ManagementUsers = () => {
     setInputEmail(event.target.value);
   };
 
-  // {name: "Julia",  user_email: "julia.@gmail.com",  user_casino: "Forcedrop", user_role: "Admin", user_role_id: “123“}
-
   const handleClick = () => {
     const infoAboutUser = {
       name: inputName,
@@ -158,7 +148,8 @@ const ManagementUsers = () => {
       user_role_id: selectRole.value,
     };
     dispatch(addUsers(infoAboutUser));
-    console.log("infoAboutUser", infoAboutUser);
+
+    setIsModalAddUser((prev) => !prev);
   };
 
   return (
@@ -212,8 +203,10 @@ const ManagementUsers = () => {
         size="middle"
         style={{ marginTop: "40px" }}
       />
-      {/* <ModalDelete isModalDelete={isModalDelete} /> */}
       {isModalDelete && <ModalDelete />}
+      {isModalAddUser && (
+        <ModalAddUser name={inputName} password={password} email={inputEmail} />
+      )}
     </>
   );
 };

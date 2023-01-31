@@ -9,6 +9,7 @@ const initialState: ManagementUsersState = {
   users: [],
   loading: false,
   error: null,
+  password: null,
 };
 
 export const managementUsersReducer = (
@@ -33,6 +34,7 @@ export const managementUsersReducer = (
       return {
         ...state,
         users: state.users.concat([action.payload]),
+        password: action.payload.password,
       };
     case ManagementUsersActionTypes.SEND_USERS_ERROR:
       return {
