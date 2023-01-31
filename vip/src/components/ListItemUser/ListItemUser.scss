@@ -41,16 +41,16 @@
     }
   }
   &__name {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 700;
   }
   &__message {
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 400;
   }
   &__date {
     color: #002140;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 400;
     &:hover {
       color: #ffffff;
@@ -61,11 +61,15 @@
   }
 }
 
-.ant-avatar,
-.ant-avatar-lg,
-.ant-avatar-circle,
-.ant-avatar-icon,
-.css-dev-only-do-not-override-1dsa5t3 {
+// .ant-avatar,
+// .ant-avatar-lg,
+// .ant-avatar-circle,
+// .ant-avatar-icon,
+// .css-dev-only-do-not-override-1dsa5t3 {
+//   background-color: #002140;
+// }
+
+.ant-avatar-circle {
   background-color: #002140;
 }
 
