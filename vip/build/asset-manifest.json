@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "/static/css/main.193ab968.css",
+    "main.css": "/static/css/main.ed8114b0.css",
     "main.js": "/static/js/main.054962cb.js",
     "static/media/tachyon.png": "/static/media/tachyon.620c88e05994f3fe947c.png",
     "static/media/mailchimp.svg": "/static/media/mailchimp.20965664b630474857752681cd882220.svg",
@@ -13,7 +13,7 @@
     "static/media/clickhouse.svg": "/static/media/clickhouse.57b884c9a1785bb3cb13d4e4a34d39d9.svg"
   },
   "entrypoints": [
-    "static/css/main.193ab968.css",
+    "static/css/main.ed8114b0.css",
     "static/js/main.054962cb.js"
   ]
 }
