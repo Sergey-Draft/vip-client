@@ -40,6 +40,27 @@ export const managementUsersReducer = (
       return {
         ...state,
       };
+
+    case ManagementUsersActionTypes.DELETE_USER:
+      return {
+        ...state,
+      };
+    case ManagementUsersActionTypes.DELETE_USER_SUCCESS:
+      return {
+        ...state,
+        users: {
+          // payload: state.payload.filter((item) => item.id !== action.payload),
+          connections: state.users.filter(
+            (item: any) => item.user_id !== action.payload
+          ),
+        },
+      };
+    case ManagementUsersActionTypes.DELETE_USER_ERROR:
+      return {
+        ...state,
+        loading: true,
+        error: action.payload,
+      };
     default:
       return state;
   }

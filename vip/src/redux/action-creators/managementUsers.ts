@@ -43,3 +43,23 @@ export const addUsers =
       });
     }
   };
+
+export const deleteUser =
+  (id: any) => async (dispatch: Dispatch<ManagementUsersAction>) => {
+    try {
+      dispatch({
+        type: ManagementUsersActionTypes.DELETE_USER,
+        payload: id,
+      });
+      const response = await managementUsersApi.deleteUser(id);
+      dispatch({
+        type: ManagementUsersActionTypes.DELETE_USER_SUCCESS,
+        payload: id,
+      });
+    } catch (e) {
+      dispatch({
+        type: ManagementUsersActionTypes.DELETE_USER_ERROR,
+        payload: "Error in delete user",
+      });
+    }
+  };

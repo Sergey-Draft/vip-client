@@ -12,6 +12,9 @@ export enum ManagementUsersActionTypes {
   SEND_USERS = "SEND_USERS",
   SEND_USERS_SUCCESS = "SEND_USERS_SUCCESS",
   SEND_USERS_ERROR = "SEND_USERS_ERROR",
+  DELETE_USER = "DELETE_USER",
+  DELETE_USER_SUCCESS = "DELETE_USER_SUCCESS",
+  DELETE_USER_ERROR = "DELETE_USER_ERROR",
 }
 
 interface GetManagementUsersAction {
@@ -42,10 +45,27 @@ interface SendUserErrorAction {
   payload: string;
 }
 
+interface DeleteUserAction {
+  type: ManagementUsersActionTypes.DELETE_USER;
+}
+
+interface DeleteUserSuccessAction {
+  type: ManagementUsersActionTypes.DELETE_USER_SUCCESS;
+  payload: any;
+}
+
+interface DeleteUserErrorAction {
+  type: ManagementUsersActionTypes.DELETE_USER_ERROR;
+  payload: string;
+}
+
 export type ManagementUsersAction =
   | GetManagementUsersAction
   | GetManagementUsersSuccessAction
   | GetManagementUsersErrorAction
   | SendUserErrorAction
   | SendUserSuccessAction
-  | SendUserAction;
+  | SendUserAction
+  | DeleteUserAction
+  | DeleteUserSuccessAction
+  | DeleteUserErrorAction;
