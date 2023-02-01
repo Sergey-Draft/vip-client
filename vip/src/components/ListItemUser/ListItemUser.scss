@@ -1,0 +1,113 @@
+.list-item-user {
+  &__container {
+    background-color: #e7e7e7;
+    gap: 15px;
+  }
+  &__wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 4px 4px 8px 0px rgba(34, 60, 80, 0.2);
+    color: #002140;
+    gap: 5px;
+    cursor: pointer;
+    transition: all 0.5s ease-out;
+    &:hover {
+      background-color: #06447e;
+    }
+    &:active {
+      background-color: #031b30;
+    }
+  }
+  &__about-user {
+    margin-left: 10px;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+  }
+  &__content {
+    margin-left: 10px;
+    color: #002140;
+    transition: all 1s ease-in-out;
+    &:hover {
+      color: #ffffff;
+    }
+    &:active {
+      color: #ffffff;
+    }
+  }
+  &__name {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  &__message {
+    font-size: 14px;
+    font-weight: 400;
+  }
+  &__date {
+    color: #002140;
+    font-size: 12px;
+    font-weight: 400;
+    &:hover {
+      color: #ffffff;
+    }
+    &:active {
+      color: #ffffff;
+    }
+  }
+}
+
+// .ant-avatar,
+// .ant-avatar-lg,
+// .ant-avatar-circle,
+// .ant-avatar-icon,
+// .css-dev-only-do-not-override-1dsa5t3 {
+//   background-color: #002140;
+// }
+
+.ant-avatar-circle {
+  background-color: #002140;
+}
+
+// .list-item-user {
+//   &__container {
+//     background-color: #002140;
+//   }
+//   &__wrapper {
+//     display: flex;
+//     justify-content: space-between;
+//     align-items: start;
+//     cursor: pointer;
+//     &:hover {
+//       background-color: #06447e;
+//     }
+//   }
+//   &__about-user {
+//     margin-left: 10px;
+//     display: flex;
+//     justify-content: start;
+//     align-items: center;
+//   }
+//   &__content {
+//     margin-left: 10px;
+//     color: #ffffff;
+//   }
+//   &__name {
+//     font-size: 18px;
+//     font-weight: 700;
+//   }
+//   &__message {
+//     font-size: 16px;
+//     font-weight: 400;
+//   }
+//   &__date {
+//     margin-left: 40px;
+//     color: #ffffff;
+//     font-size: 14px;
+//     font-weight: 400;
+//   }
+// }
