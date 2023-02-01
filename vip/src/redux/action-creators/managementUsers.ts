@@ -49,7 +49,7 @@ export const deleteUser =
     try {
       dispatch({
         type: ManagementUsersActionTypes.DELETE_USER,
-        payload: id,
+        // payload: id,
       });
       const response = await managementUsersApi.deleteUser(id);
       dispatch({

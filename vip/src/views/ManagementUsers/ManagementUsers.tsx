@@ -211,27 +211,3 @@ const ManagementUsers = () => {
   );
 };
 export default ManagementUsers;
-
-// const listUsers = [
-//   {
-//     user_id: "1",
-//     userName: "Julia",
-//     userEmail: "julia.@gmail.com",
-//     selectCasino: "Forcedrop",
-//     selectRole: "Admin",
-//   },
-//   {
-//     user_id: "2",
-//     userName: "John",
-//     userEmail: "john.@gmail.com",
-//     selectCasino: "Forcedrop",
-//     selectRole: "Admin",
-//   },
-//   {
-//     user_id: "3",
-//     userName: "Piotr",
-//     userEmail: "piotr.@gmail.com",
-//     selectCasino: "Forcedrop",
-//     selectRole: "VIP host",
-//   },
-// ];
