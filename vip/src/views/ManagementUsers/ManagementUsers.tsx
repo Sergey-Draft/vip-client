@@ -32,8 +32,10 @@ const ManagementUsers = () => {
   const [selectRole, setSelectRole] = useState<any>({ value: "", label: "" });
   const [isModalDelete, setIsModalDelete] = useState<boolean>(false);
   const [isModalAddUser, setIsModalAddUser] = useState<boolean>(false);
+  const [infoDeleteUser, setInfoDeleteUser] = useState<any>("");
 
   console.log("isModalDelete", isModalDelete);
+  console.log("infoDeleteUser >>>>>>", infoDeleteUser);
 
   const { users } = useTypedSelector((state) => state.managementUsers);
   const { roles } = useTypedSelector((state) => state.unique);
@@ -66,10 +68,15 @@ const ManagementUsers = () => {
   // };
 
   const openModalDelete = (record: any) => {
-    console.log("Open modal");
+    console.log("Open modal delete >>>>", record.user_id, record.count_players);
     // setIsModalDelete(!isModalDelete);
     // setIsModalDelete(true)
     setIsModalDelete((prev) => !prev);
+    const infoAboutDeleteUser = {
+      user_id: record.user_id,
+      count_players: record.count_players,
+    };
+    setInfoDeleteUser(infoAboutDeleteUser);
   };
 
   const columns: ColumnsType<ListUsersType> = [
@@ -203,7 +210,7 @@ const ManagementUsers = () => {
         size="middle"
         style={{ marginTop: "40px" }}
       />
-      {isModalDelete && <ModalDelete />}
+      {isModalDelete && <ModalDelete infoDeleteUser={infoDeleteUser} />}
       {isModalAddUser && (
         <ModalAddUser name={inputName} password={password} email={inputEmail} />
       )}
