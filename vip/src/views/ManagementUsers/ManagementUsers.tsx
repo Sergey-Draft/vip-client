@@ -34,9 +34,6 @@ const ManagementUsers = () => {
   const [isModalAddUser, setIsModalAddUser] = useState<boolean>(false);
   const [infoDeleteUser, setInfoDeleteUser] = useState<any>("");
 
-  console.log("isModalDelete", isModalDelete);
-  console.log("infoDeleteUser >>>>>>", infoDeleteUser);
-
   const { users } = useTypedSelector((state) => state.managementUsers);
   const { roles } = useTypedSelector((state) => state.unique);
   const { password } = useTypedSelector((state) => state.managementUsers);
@@ -45,9 +42,6 @@ const ManagementUsers = () => {
     value: role.value,
     label: role.label.charAt(0).toUpperCase() + role.label.slice(1),
   }));
-
-  console.log("roles", roles);
-  console.log("users", users);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -63,13 +57,7 @@ const ManagementUsers = () => {
     },
   ];
 
-  // const onDeleteUser = (record: any) => {
-  //   console.log("record", record.user_id);
-  // };
-
   const openModalDelete = (record: any) => {
-    // setIsModalDelete(!isModalDelete);
-    // setIsModalDelete(true)
     setIsModalDelete((prev) => !prev);
     const infoAboutDeleteUser = {
       user_id: record.user_id,
@@ -114,19 +102,12 @@ const ManagementUsers = () => {
           style={{ color: "red", marginLeft: "10px" }}
           onClick={() => openModalDelete(record)}
         />
-        // <Popconfirm
-        //   title="Sure to delete?"
-        //   onConfirm={() => onDeleteUser(record)}
-        // >
-        //   <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} onClick={openModalDelete}/>
-        // </Popconfirm>
       ),
     },
   ];
 
   const handleSelectRoleChange = (value: any, label: any) => {
     setSelectRole({ value, label });
-    console.log(value, label);
   };
 
   const handleSelectCasinoChange = (value: any, label: any) => {
