@@ -2,12 +2,27 @@ import React, { useState } from "react";
 import { Button, Input, Modal } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import Title from "antd/es/typography/Title";
+import { ThunkDispatch } from "redux-thunk";
+import { AnyAction } from "redux";
+import { useDispatch } from "react-redux";
+import { AppStateType } from "../../redux/store";
+import {
+  sendConnections,
+  testConnections,
+} from "../../redux/action-creators/connections";
+import { useTypedSelector } from "../../hooks/useTypedSelector";
 
 const ModalBigQuery = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
   const [inputValue, setInputValue] = useState<string>("");
   const [inputConnectorType, setInputConnectorType] = useState<string>("");
   const [inputConnectorName, setInputConnectorName] = useState<string>("");
+  const [inputProjectId, setInputProjectId] = useState<string>("");
+  const [testAnswer, setTestAnswer] = useState<boolean>(false);
+
+  const { answer } = useTypedSelector((state) => state.connections);
+
+  const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const handleOk = () => {
     setIsModalOpen(false);
@@ -22,19 +37,19 @@ const ModalBigQuery = () => {
   };
 
   const handleTestQuery = () => {
-    console.log("Test Query");
-    // const testQueryResult = {
-    //   sql_query: inputValue,
-    //   connection_name: selectName.label,
-    //   connection_function: selectFunction,
-    //   connection_id: selectName.value || dataForEditQuery?.connection_id,
-    //   date: moment().format(),
-    //   valid: true,
-    //   function_id: "" || dataForEditQuery?.function_id,
-    // };
+    const testBigQueryResult = {
+      connector_type: inputConnectorType,
+      connection_name: inputConnectorName,
+      data: {
+        credentials: inputValue,
+      },
+      project_id: inputProjectId,
+    };
 
-    // dispatch(testQuery(testQueryResult));
-    // setTestAnswer(true);
+    console.log("testBigQueryResult", testBigQueryResult);
+
+    dispatch(testConnections(testBigQueryResult));
+    setTestAnswer(true);
   };
 
   const handleFinish = () => {
@@ -49,6 +64,17 @@ const ModalBigQuery = () => {
 
     // dispatch(saveQuery(testQueryResult));
     setIsModalOpen(false);
+
+    const sendBigQueryResult = {
+      connector_type: inputConnectorType,
+      connection_name: inputConnectorName,
+      data: {
+        credentials: inputValue,
+      },
+      project_id: inputProjectId,
+    };
+
+    dispatch(sendConnections(sendBigQueryResult));
   };
 
   const handleUpdate = () => {
@@ -77,6 +103,12 @@ const ModalBigQuery = () => {
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
     setInputConnectorName(event.target.value);
+  };
+
+  const handleProjectIdInputChange = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    setInputProjectId(event.target.value);
   };
 
   return (
@@ -128,15 +160,24 @@ const ModalBigQuery = () => {
         }}
       >
         <Input
+          key={1}
           placeholder="Enter the connector type"
           name={inputConnectorType}
           onChange={handleConnectorTypeInputChange}
           style={{ width: 200 }}
         />
         <Input
+          key={2}
           placeholder="Enter the connector name"
           name={inputConnectorName}
           onChange={handleConnectorNameInputChange}
+          style={{ width: 200 }}
+        />
+        <Input
+          key={3}
+          placeholder="Enter the project id"
+          name={inputProjectId}
+          onChange={handleProjectIdInputChange}
           style={{ width: 200 }}
         />
       </div>
@@ -149,9 +190,9 @@ const ModalBigQuery = () => {
           onChange={handleInputChange}
           name={inputValue}
         />
-        {/* {testAnswer && (
+        {testAnswer && (
           <div className="text__form">{`Answer from server: ${answer}`}</div>
-        )} */}
+        )}
       </div>
     </Modal>
   );
