@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import React, { useState } from "react";
 import { Button, Input, Modal } from "antd";
 import TextArea from "antd/es/input/TextArea";
@@ -9,10 +10,11 @@ import { AppStateType } from "../../redux/store";
 import {
   sendConnections,
   testConnections,
+  updateConnections,
 } from "../../redux/action-creators/connections";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 
-const ModalBigQuery = () => {
+const ModalBigQuery = ({ dataForEditDatabase, isUpdate }) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
   const [inputValue, setInputValue] = useState<string>("");
   const [inputConnectorType, setInputConnectorType] = useState<string>("");
@@ -23,6 +25,8 @@ const ModalBigQuery = () => {
   const { answer } = useTypedSelector((state) => state.connections);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
+
+  console.log("dataForEditDatabase", dataForEditDatabase);
 
   const handleOk = () => {
     setIsModalOpen(false);
@@ -53,16 +57,6 @@ const ModalBigQuery = () => {
   };
 
   const handleFinish = () => {
-    // const testQueryResult = {
-    //   sql_query: inputValue,
-    //   connection_name: selectName.label,
-    //   connection_function: selectFunction,
-    //   connection_id: selectName.value,
-    //   date: moment().format(),
-    //   valid: true,
-    // };
-
-    // dispatch(saveQuery(testQueryResult));
     setIsModalOpen(false);
 
     const sendBigQueryResult = {
@@ -80,6 +74,15 @@ const ModalBigQuery = () => {
   const handleUpdate = () => {
     setIsModalOpen(false);
 
+    const updateQueryResult = {
+      connector_type: dataForEditDatabase.connector_type,
+      connection_name: dataForEditDatabase.connection_name,
+      data: {
+        credentials: dataForEditDatabase.data.credentials,
+      },
+      project_id: dataForEditDatabase.data.project_id,
+    };
+
     // const updateQueryResult = {
     //   sql_query: inputValue,
     //   connection_name: dataForEditQuery?.connection_name,
@@ -90,7 +93,7 @@ const ModalBigQuery = () => {
     //   valid: true,
     // };
 
-    // dispatch(updateQueries(updateQueryResult));
+    dispatch(updateConnections(updateQueryResult));
   };
 
   const handleConnectorTypeInputChange = (
@@ -135,15 +138,15 @@ const ModalBigQuery = () => {
               Cancel
             </Button>
 
-            {/* {isUpdate ? (
+            {isUpdate ? (
               <Button key="submit" type="primary" onClick={handleUpdate}>
                 Update
               </Button>
-            ) : ( */}
-            <Button key="submit" type="primary" onClick={handleFinish}>
-              Save
-            </Button>
-            {/* )} */}
+            ) : (
+              <Button key="submit" type="primary" onClick={handleFinish}>
+                Save
+              </Button>
+            )}
           </div>
         </div>,
       ]}

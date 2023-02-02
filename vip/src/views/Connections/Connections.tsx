@@ -463,7 +463,9 @@ const Connections = () => {
           }}
         />
       )}
-      {showModalBigQuery && <ModalBigQuery />}
+      {showModalBigQuery && (
+        <ModalBigQuery dataForEditDatabase={dataForEditDatabase} isUpdate />
+      )}
     </>
   );
 };
