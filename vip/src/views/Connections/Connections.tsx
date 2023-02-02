@@ -26,6 +26,7 @@ import {
   fetchConnections,
 } from "../../redux/action-creators/connections";
 import ModalJivoIntegration from "../../components/ModalJivoIntegration/ModalJivoIntegration";
+import ModalBigQuery from "../../components/ModalBigQuery/ModalBigQuery";
 
 interface DataType {
   connections: ListServerConnectionsType[];
@@ -47,7 +48,7 @@ interface ListServerQueriesType {
 
 const listIcons = [
   // { icon: clickHouse },
-  { icon: bigquery },
+  // { icon: bigquery },
   // { icon: jivosite },
   { icon: intercom },
 ];
@@ -69,6 +70,7 @@ const Connections = () => {
     useState<DataType>(initialDataType);
   const [dataForEditQuery, setDataForEditQuery] = useState<any>();
   const [dataForEditDatabase, setDataForEditDatabase] = useState<any>();
+  const [showModalBigQuery, setShowModalBigQuery] = useState<boolean>(false);
   // const [uniqueJivoURL, setJivoURL] = useState({
   //   URL: "",
   //   error: "",
@@ -259,6 +261,10 @@ const Connections = () => {
     //   });
   };
 
+  const handleBigQueryClick = () => {
+    setShowModalBigQuery((prev) => !prev);
+  };
+
   return (
     <>
       <div
@@ -326,7 +332,7 @@ const Connections = () => {
                   display: "flex",
                 }}
               >
-                <img src={clickHouse} alt={clickHouse} />
+                <img src={clickHouse} alt={clickHouse} title="ClickHouse" />
                 {/* {listIcons.map((item) => (
                   <img
                     key={item.icon}
@@ -348,7 +354,7 @@ const Connections = () => {
                   display: "flex",
                 }}
               >
-                <img src={jivosite} alt={jivosite} />
+                <img src={jivosite} alt={jivosite} title="Jivosite" />
                 {/* {listIcons.map((item) => (
                   <img
                     key={item.icon}
@@ -357,6 +363,21 @@ const Connections = () => {
                     alt={item.icon}
                   />
                 ))} */}
+              </div>
+            </ButtonIcon>
+            <ButtonIcon
+              onClick={handleBigQueryClick}
+              className="button__connections"
+            >
+              <div
+                style={{
+                  marginLeft: "10px",
+                  width: "60px",
+                  height: "60px",
+                  display: "flex",
+                }}
+              >
+                <img src={bigquery} alt={bigquery} title="BigQuery" />
               </div>
             </ButtonIcon>
             <ButtonIcon
@@ -374,7 +395,7 @@ const Connections = () => {
                   <img
                     key={item.icon}
                     src={item.icon}
-                    style={{ width: "100%", marginLeft: "20px" }}
+                    style={{ width: "100%", marginLeft: "10px" }}
                     alt={item.icon}
                   />
                 ))}
@@ -442,6 +463,7 @@ const Connections = () => {
           }}
         />
       )}
+      {showModalBigQuery && <ModalBigQuery />}
     </>
   );
 };
