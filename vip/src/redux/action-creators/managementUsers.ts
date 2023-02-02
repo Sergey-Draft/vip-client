@@ -45,16 +45,17 @@ export const addUsers =
   };
 
 export const deleteUser =
-  (id: any) => async (dispatch: Dispatch<ManagementUsersAction>) => {
+  (deleteUserInfo: any) =>
+  async (dispatch: Dispatch<ManagementUsersAction>) => {
     try {
       dispatch({
         type: ManagementUsersActionTypes.DELETE_USER,
-        // payload: id,
+        payload: deleteUserInfo,
       });
-      const response = await managementUsersApi.deleteUser(id);
+      const response = await managementUsersApi.deleteUser(deleteUserInfo);
       dispatch({
         type: ManagementUsersActionTypes.DELETE_USER_SUCCESS,
-        payload: id,
+        payload: deleteUserInfo,
       });
     } catch (e) {
       dispatch({

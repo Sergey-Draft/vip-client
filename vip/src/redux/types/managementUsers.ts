@@ -47,6 +47,7 @@ interface SendUserErrorAction {
 
 interface DeleteUserAction {
   type: ManagementUsersActionTypes.DELETE_USER;
+  payload: any;
 }
 
 interface DeleteUserSuccessAction {

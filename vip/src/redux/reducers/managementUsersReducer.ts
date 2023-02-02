@@ -48,12 +48,9 @@ export const managementUsersReducer = (
     case ManagementUsersActionTypes.DELETE_USER_SUCCESS:
       return {
         ...state,
-        users: {
-          // payload: state.payload.filter((item) => item.id !== action.payload),
-          connections: state.users.filter(
-            (item: any) => item.user_id !== action.payload
-          ),
-        },
+        users: state.users.filter(
+          (item: any) => item.user_id !== action.payload.user_id
+        ),
       };
     case ManagementUsersActionTypes.DELETE_USER_ERROR:
       return {

@@ -101,7 +101,6 @@ export const connectionsReducer = (
       return {
         ...state,
         connections: {
-          // payload: state.payload.filter((item) => item.id !== action.payload),
           connections: state.connections.connections.filter(
             (item: any) => item.connection_id !== action.payload
           ),

@@ -68,7 +68,6 @@ const ManagementUsers = () => {
   // };
 
   const openModalDelete = (record: any) => {
-    console.log("Open modal delete >>>>", record.user_id, record.count_players);
     // setIsModalDelete(!isModalDelete);
     // setIsModalDelete(true)
     setIsModalDelete((prev) => !prev);
