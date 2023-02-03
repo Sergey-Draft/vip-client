@@ -27,6 +27,7 @@ import {
 } from "../../redux/action-creators/connections";
 import ModalJivoIntegration from "../../components/ModalJivoIntegration/ModalJivoIntegration";
 import ModalBigQuery from "../../components/ModalBigQuery/ModalBigQuery";
+import { BIGQUERY, CLICKHOUSE, JIVOSITE } from "../../helpers/ConnectorTypes";
 
 interface DataType {
   connections: ListServerConnectionsType[];
@@ -71,6 +72,7 @@ const Connections = () => {
   const [dataForEditQuery, setDataForEditQuery] = useState<any>();
   const [dataForEditDatabase, setDataForEditDatabase] = useState<any>();
   const [showModalBigQuery, setShowModalBigQuery] = useState<boolean>(false);
+  const [connectorType, setConnectorType] = useState("");
   // const [uniqueJivoURL, setJivoURL] = useState({
   //   URL: "",
   //   error: "",
@@ -136,7 +138,8 @@ const Connections = () => {
 
   const onEditDatabase = (record: any) => {
     setIsEditingDatabase((prev) => !prev);
-    setDataForEditDatabase({ ...record });
+    if (record.connector_type === "clickhouse")
+      setDataForEditDatabase({ ...record });
   };
 
   const onDeleteQuery = (record: any) => {
@@ -240,6 +243,7 @@ const Connections = () => {
 
   const handleModalClick = () => {
     setShowModal((prev) => !prev);
+    setConnectorType(CLICKHOUSE);
   };
 
   const handleOpenModalClick = () => {
@@ -248,6 +252,7 @@ const Connections = () => {
 
   const handleJivoClick = () => {
     setShowJivoModal((prev) => !prev);
+    setConnectorType(JIVOSITE);
     // connectionsApi
     //   .getJivoURL()
     //   .then((response) => {
@@ -263,6 +268,7 @@ const Connections = () => {
 
   const handleBigQueryClick = () => {
     setShowModalBigQuery((prev) => !prev);
+    setConnectorType(BIGQUERY);
   };
 
   return (
@@ -293,6 +299,7 @@ const Connections = () => {
       {isEditingDatabase && (
         <ModalClickHouse dataForEditDatabase={dataForEditDatabase} isUpdate />
       )}
+
       {/* {!isVisibleDatabase && (
         <div
           style={{
