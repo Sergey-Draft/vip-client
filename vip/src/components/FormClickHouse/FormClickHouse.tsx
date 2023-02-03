@@ -11,6 +11,7 @@ import { AppStateType } from "../../redux/store";
 import { testConnections } from "../../redux/action-creators/connections";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import "./FormClickHouse.scss";
+import { CLICKHOUSE } from "../../helpers/ConnectorTypes";
 
 interface FormClickHouseType {
   dataConnection: (data: any) => void;
@@ -42,7 +43,7 @@ const FormClickHouse = ({
       connection_id: dataForEditDatabase
         ? dataForEditDatabase.connection_id
         : "",
-      connector_type: "clickhouse",
+      connector_type: CLICKHOUSE,
       connection_name: values.connection_name,
       data: {
         user: values.user,

@@ -73,6 +73,8 @@ const Connections = () => {
   const [dataForEditDatabase, setDataForEditDatabase] = useState<any>();
   const [showModalBigQuery, setShowModalBigQuery] = useState<boolean>(false);
   const [connectorType, setConnectorType] = useState("");
+  const [isUpdate, setIsUpdate] = useState<boolean>(false);
+
   // const [uniqueJivoURL, setJivoURL] = useState({
   //   URL: "",
   //   error: "",
@@ -137,17 +139,25 @@ const Connections = () => {
   };
 
   const onEditDatabase = (record: any) => {
-    setIsEditingDatabase((prev) => !prev);
-    if (record.connector_type === "clickhouse")
-      setDataForEditDatabase({ ...record });
+    setIsUpdate((prev) => !prev);
+
+    if (record.connector_type === CLICKHOUSE) {
+      setShowModal((prev) => !prev);
+      setIsEditingDatabase((prev) => !prev);
+      console.log("CLICKHOUSE MODAL");
+    }
+    if (record.connector_type === JIVOSITE) {
+      setShowJivoModal((prev) => !prev);
+    }
+    if (record.connector_type === BIGQUERY) {
+      setShowModalBigQuery((prev) => !prev);
+      console.log("BIGQUERY MODAL");
+    }
+    setDataForEditDatabase({ ...record });
   };
 
   const onDeleteQuery = (record: any) => {
     dispatch(deleteQuery(record.function_id));
-
-    // setData((prev) =>
-    //   prev.filter((item) => item.function_id !== record.function_id)
-    // );
   };
 
   const onEditQuery = (record: any) => {
@@ -471,7 +481,10 @@ const Connections = () => {
         />
       )}
       {showModalBigQuery && (
-        <ModalBigQuery dataForEditDatabase={dataForEditDatabase} isUpdate />
+        <ModalBigQuery
+          dataForEditDatabase={dataForEditDatabase}
+          isUpdate={isUpdate}
+        />
       )}
     </>
   );

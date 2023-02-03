@@ -13,8 +13,17 @@ import {
   updateConnections,
 } from "../../redux/action-creators/connections";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
+import { BIGQUERY } from "../../helpers/ConnectorTypes";
 
-const ModalBigQuery = ({ dataForEditDatabase, isUpdate }) => {
+interface ModalBigQueryPropsType {
+  dataForEditDatabase: any;
+  isUpdate: boolean;
+}
+
+const ModalBigQuery = ({
+  dataForEditDatabase,
+  isUpdate,
+}: ModalBigQueryPropsType) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
   const [inputValue, setInputValue] = useState<string>("");
   const [inputConnectorType, setInputConnectorType] = useState<string>("");
@@ -25,8 +34,9 @@ const ModalBigQuery = ({ dataForEditDatabase, isUpdate }) => {
   const { answer } = useTypedSelector((state) => state.connections);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
+  console.log("isUpdate", isUpdate);
 
-  console.log("dataForEditDatabase", dataForEditDatabase);
+  // console.log("dataForEditDatabase", dataForEditDatabase);
 
   const handleOk = () => {
     setIsModalOpen(false);
@@ -42,7 +52,7 @@ const ModalBigQuery = ({ dataForEditDatabase, isUpdate }) => {
 
   const handleTestQuery = () => {
     const testBigQueryResult = {
-      connector_type: inputConnectorType,
+      connector_type: BIGQUERY,
       connection_name: inputConnectorName,
       data: {
         credentials: inputValue,
@@ -60,7 +70,7 @@ const ModalBigQuery = ({ dataForEditDatabase, isUpdate }) => {
     setIsModalOpen(false);
 
     const sendBigQueryResult = {
-      connector_type: inputConnectorType,
+      connector_type: BIGQUERY,
       connection_name: inputConnectorName,
       data: {
         credentials: inputValue,
@@ -75,7 +85,7 @@ const ModalBigQuery = ({ dataForEditDatabase, isUpdate }) => {
     setIsModalOpen(false);
 
     const updateQueryResult = {
-      connector_type: dataForEditDatabase.connector_type,
+      connector_type: BIGQUERY,
       connection_name: dataForEditDatabase.connection_name,
       data: {
         credentials: dataForEditDatabase.data.credentials,
@@ -162,13 +172,6 @@ const ModalBigQuery = ({ dataForEditDatabase, isUpdate }) => {
           gap: "20px",
         }}
       >
-        <Input
-          key={1}
-          placeholder="Enter the connector type"
-          name={inputConnectorType}
-          onChange={handleConnectorTypeInputChange}
-          style={{ width: 200 }}
-        />
         <Input
           key={2}
           placeholder="Enter the connector name"
