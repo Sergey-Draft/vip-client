@@ -34,9 +34,8 @@ const ModalBigQuery = ({
   const { answer } = useTypedSelector((state) => state.connections);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
-  console.log("isUpdate", isUpdate);
 
-  // console.log("dataForEditDatabase", dataForEditDatabase);
+  console.log("dataForEditDatabase", dataForEditDatabase);
 
   const handleOk = () => {
     setIsModalOpen(false);
@@ -85,12 +84,21 @@ const ModalBigQuery = ({
     setIsModalOpen(false);
 
     const updateQueryResult = {
+      // connector_type: BIGQUERY,
+      // connection_name: dataForEditDatabase.connection_name,
+      // data: {
+      //   credentials: dataForEditDatabase.data.credentials,
+      // },
+      // project_id: dataForEditDatabase.data.project_id,
       connector_type: BIGQUERY,
-      connection_name: dataForEditDatabase.connection_name,
+      connection_name:
+        inputConnectorName || dataForEditDatabase.connection_name,
       data: {
-        credentials: dataForEditDatabase.data.credentials,
+        credentials: inputValue || dataForEditDatabase.data.credentials,
+        project_id: inputProjectId || dataForEditDatabase.data.project_id,
       },
-      project_id: dataForEditDatabase.data.project_id,
+
+      connection_id: dataForEditDatabase.connection_id,
     };
 
     // const updateQueryResult = {
@@ -174,6 +182,9 @@ const ModalBigQuery = ({
       >
         <Input
           key={2}
+          defaultValue={
+            dataForEditDatabase ? dataForEditDatabase.connection_name : ""
+          }
           placeholder="Enter the connector name"
           name={inputConnectorName}
           onChange={handleConnectorNameInputChange}
@@ -181,6 +192,9 @@ const ModalBigQuery = ({
         />
         <Input
           key={3}
+          defaultValue={
+            dataForEditDatabase ? dataForEditDatabase.data.project_id : ""
+          }
           placeholder="Enter the project id"
           name={inputProjectId}
           onChange={handleProjectIdInputChange}
@@ -191,7 +205,9 @@ const ModalBigQuery = ({
         <TextArea
           style={{ marginTop: "20px" }}
           rows={6}
-          //   defaultValue="Enter credentials"
+          defaultValue={
+            dataForEditDatabase ? dataForEditDatabase.data.credentials : ""
+          }
           placeholder="Enter credentials:"
           onChange={handleInputChange}
           name={inputValue}

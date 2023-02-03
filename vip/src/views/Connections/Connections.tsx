@@ -72,7 +72,6 @@ const Connections = () => {
   const [dataForEditQuery, setDataForEditQuery] = useState<any>();
   const [dataForEditDatabase, setDataForEditDatabase] = useState<any>();
   const [showModalBigQuery, setShowModalBigQuery] = useState<boolean>(false);
-  const [connectorType, setConnectorType] = useState("");
   const [isUpdate, setIsUpdate] = useState<boolean>(false);
 
   // const [uniqueJivoURL, setJivoURL] = useState({
@@ -253,7 +252,6 @@ const Connections = () => {
 
   const handleModalClick = () => {
     setShowModal((prev) => !prev);
-    setConnectorType(CLICKHOUSE);
   };
 
   const handleOpenModalClick = () => {
@@ -262,7 +260,6 @@ const Connections = () => {
 
   const handleJivoClick = () => {
     setShowJivoModal((prev) => !prev);
-    setConnectorType(JIVOSITE);
     // connectionsApi
     //   .getJivoURL()
     //   .then((response) => {
@@ -278,7 +275,6 @@ const Connections = () => {
 
   const handleBigQueryClick = () => {
     setShowModalBigQuery((prev) => !prev);
-    setConnectorType(BIGQUERY);
   };
 
   return (
