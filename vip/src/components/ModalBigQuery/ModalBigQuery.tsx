@@ -55,8 +55,8 @@ const ModalBigQuery = ({
       connection_name: inputConnectorName,
       data: {
         credentials: inputValue,
+        project_id: inputProjectId,
       },
-      project_id: inputProjectId,
     };
 
     console.log("testBigQueryResult", testBigQueryResult);

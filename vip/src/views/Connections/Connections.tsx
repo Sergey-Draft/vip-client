@@ -143,16 +143,15 @@ const Connections = () => {
     if (record.connector_type === CLICKHOUSE) {
       setShowModal((prev) => !prev);
       setIsEditingDatabase((prev) => !prev);
-      console.log("CLICKHOUSE MODAL");
     }
     if (record.connector_type === JIVOSITE) {
       setShowJivoModal((prev) => !prev);
     }
     if (record.connector_type === BIGQUERY) {
       setShowModalBigQuery((prev) => !prev);
-      console.log("BIGQUERY MODAL");
     }
     setDataForEditDatabase({ ...record });
+    console.log("RECORD >>>>>>", record);
   };
 
   const onDeleteQuery = (record: any) => {
