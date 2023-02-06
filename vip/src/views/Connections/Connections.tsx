@@ -67,12 +67,12 @@ const Connections = () => {
   const [data, setData] = useState<any>([]);
   const [isEditingDatabase, setIsEditingDatabase] = useState<boolean>(false);
   const [isEditingQuery, setIsEditingQuery] = useState<boolean>(false);
-  const [editingDatabase, setEditingDatabase] =
-    useState<DataType>(initialDataType);
   const [dataForEditQuery, setDataForEditQuery] = useState<any>();
-  const [dataForEditDatabase, setDataForEditDatabase] = useState<any>();
+  const [dataForEditDatabase, setDataForEditDatabase] = useState<any>("");
   const [showModalBigQuery, setShowModalBigQuery] = useState<boolean>(false);
-  const [isUpdate, setIsUpdate] = useState<boolean>(false);
+  // const [isUpdate, setIsUpdate] = useState<boolean>(false);
+  const [isEditingModalBigQuery, setIsEditingModalBigQuery] =
+    useState<boolean>(false);
 
   // const [uniqueJivoURL, setJivoURL] = useState({
   //   URL: "",
@@ -129,29 +129,23 @@ const Connections = () => {
   }, [connections]);
 
   const onDeleteDatabase = (record: { connection_id: string }) => {
-    console.log("record delete >>>>>", record);
     dispatch(deleteConnections(record.connection_id));
-
-    // setData((prev) =>
-    //   prev.filter((item) => item.connection_id !== record.connection_id)
-    // );
   };
 
   const onEditDatabase = (record: any) => {
-    setIsUpdate((prev) => !prev);
+    // setIsUpdate((prev) => !prev);
+    // setIsUpdate(true);
 
     if (record.connector_type === CLICKHOUSE) {
-      setShowModal((prev) => !prev);
       setIsEditingDatabase((prev) => !prev);
     }
     if (record.connector_type === JIVOSITE) {
       setShowJivoModal((prev) => !prev);
     }
     if (record.connector_type === BIGQUERY) {
-      setShowModalBigQuery((prev) => !prev);
+      setIsEditingModalBigQuery((prev) => !prev);
     }
     setDataForEditDatabase({ ...record });
-    console.log("RECORD >>>>>>", record);
   };
 
   const onDeleteQuery = (record: any) => {
@@ -178,7 +172,6 @@ const Connections = () => {
         <>
           <EditOutlined
             onClick={() => {
-              console.log("record", record);
               onEditDatabase(record);
             }}
           />
@@ -251,6 +244,8 @@ const Connections = () => {
 
   const handleModalClick = () => {
     setShowModal((prev) => !prev);
+    console.log("Modal clicked >>>>>>>>>>>>>>>");
+    // setDataForEditDatabase("");
   };
 
   const handleOpenModalClick = () => {
@@ -478,8 +473,11 @@ const Connections = () => {
       {showModalBigQuery && (
         <ModalBigQuery
           dataForEditDatabase={dataForEditDatabase}
-          isUpdate={isUpdate}
+          isUpdate={false}
         />
+      )}
+      {isEditingModalBigQuery && (
+        <ModalBigQuery dataForEditDatabase={dataForEditDatabase} isUpdate />
       )}
     </>
   );

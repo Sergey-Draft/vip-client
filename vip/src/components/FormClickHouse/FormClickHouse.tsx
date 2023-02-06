@@ -93,12 +93,7 @@ const FormClickHouse = ({
       <Form.Item
         label="Host"
         name="host"
-        initialValue={
-          dataForEditDatabase
-            ? dataForEditDatabase.data.host ||
-              dataForEditDatabase.data.data.host // DELETE  data
-            : ""
-        }
+        initialValue={dataForEditDatabase ? dataForEditDatabase?.data.host : ""}
         rules={[{ required: true, message: "Please input host!" }]}
       >
         <Input />
@@ -107,12 +102,7 @@ const FormClickHouse = ({
       <Form.Item
         label="Port"
         name="port"
-        initialValue={
-          dataForEditDatabase
-            ? dataForEditDatabase.data.port ||
-              dataForEditDatabase.data.data.port
-            : ""
-        }
+        initialValue={dataForEditDatabase ? dataForEditDatabase?.data.port : ""}
         rules={[{ required: true, message: "Please input port!" }]}
       >
         <Input />
@@ -122,10 +112,7 @@ const FormClickHouse = ({
         label="Database/ Schema:"
         name="database"
         initialValue={
-          dataForEditDatabase
-            ? dataForEditDatabase.data.database ||
-              dataForEditDatabase.data.data.database
-            : ""
+          dataForEditDatabase ? dataForEditDatabase?.data.database : ""
         }
         rules={[{ required: true, message: "Please input database/schema!" }]}
       >
@@ -135,12 +122,7 @@ const FormClickHouse = ({
       <Form.Item
         label="Username"
         name="user"
-        initialValue={
-          dataForEditDatabase
-            ? dataForEditDatabase.data.user ||
-              dataForEditDatabase.data.data.user
-            : ""
-        }
+        initialValue={dataForEditDatabase ? dataForEditDatabase?.data.user : ""}
         rules={[{ required: true, message: "Please input your username!" }]}
       >
         <Input />
@@ -150,10 +132,7 @@ const FormClickHouse = ({
         label="Password"
         name="password"
         initialValue={
-          dataForEditDatabase
-            ? dataForEditDatabase.data.password ||
-              dataForEditDatabase.data.data.password
-            : ""
+          dataForEditDatabase ? dataForEditDatabase?.data.password : ""
         }
         rules={[{ required: true, message: "Please input your password!" }]}
       >

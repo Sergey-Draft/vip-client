@@ -26,7 +26,7 @@ const ModalBigQuery = ({
 }: ModalBigQueryPropsType) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
   const [inputValue, setInputValue] = useState<string>("");
-  const [inputConnectorType, setInputConnectorType] = useState<string>("");
+  // const [inputConnectorType, setInputConnectorType] = useState<string>("");
   const [inputConnectorName, setInputConnectorName] = useState<string>("");
   const [inputProjectId, setInputProjectId] = useState<string>("");
   const [testAnswer, setTestAnswer] = useState<boolean>(false);
@@ -73,8 +73,8 @@ const ModalBigQuery = ({
       connection_name: inputConnectorName,
       data: {
         credentials: inputValue,
+        project_id: inputProjectId,
       },
-      project_id: inputProjectId,
     };
 
     dispatch(sendConnections(sendBigQueryResult));
@@ -83,21 +83,24 @@ const ModalBigQuery = ({
   const handleUpdate = () => {
     setIsModalOpen(false);
 
+    // const updateQueryResult = {
+    //   connector_type: BIGQUERY,
+    //   connection_name:
+    //     inputConnectorName || dataForEditDatabase.connection_name,
+    //   data: {
+    //     credentials: inputValue || dataForEditDatabase.data.credentials,
+    //     project_id: inputProjectId || dataForEditDatabase.data.project_id,
+    //   },
+    //   connection_id: dataForEditDatabase.connection_id,
+    // };
     const updateQueryResult = {
-      // connector_type: BIGQUERY,
-      // connection_name: dataForEditDatabase.connection_name,
-      // data: {
-      //   credentials: dataForEditDatabase.data.credentials,
-      // },
-      // project_id: dataForEditDatabase.data.project_id,
       connector_type: BIGQUERY,
       connection_name:
-        inputConnectorName || dataForEditDatabase.connection_name,
+        inputConnectorName || dataForEditDatabase?.connection_name,
       data: {
-        credentials: inputValue || dataForEditDatabase.data.credentials,
-        project_id: inputProjectId || dataForEditDatabase.data.project_id,
+        credentials: inputValue || dataForEditDatabase?.data.credentials,
+        project_id: inputProjectId || dataForEditDatabase?.data.project_id,
       },
-
       connection_id: dataForEditDatabase.connection_id,
     };
 
@@ -114,11 +117,11 @@ const ModalBigQuery = ({
     dispatch(updateConnections(updateQueryResult));
   };
 
-  const handleConnectorTypeInputChange = (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    setInputConnectorType(event.target.value);
-  };
+  // const handleConnectorTypeInputChange = (
+  //   event: React.ChangeEvent<HTMLInputElement>
+  // ) => {
+  //   setInputConnectorType(event.target.value);
+  // };
 
   const handleConnectorNameInputChange = (
     event: React.ChangeEvent<HTMLInputElement>

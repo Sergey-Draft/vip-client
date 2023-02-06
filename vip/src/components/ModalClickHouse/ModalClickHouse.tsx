@@ -18,7 +18,7 @@ const ModalClickHouse = ({ dataForEditDatabase, isUpdate }: any) => {
     null
   );
 
-  console.log("formData", formData);
+  console.log("isUpdate >>>>>>>>", isUpdate);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
