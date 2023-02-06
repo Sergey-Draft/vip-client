@@ -138,6 +138,8 @@ const Connections = () => {
     // setIsUpdate((prev) => !prev);
     // setIsUpdate(true);
 
+    console.log("EDITING >>>>>>>>>>>>>>", record.connector_type);
+
     if (record.connector_type === CLICKHOUSE) {
       setIsEditingDatabase((prev) => !prev);
       // setIsEditModalClickHouse((prev) => !prev);
@@ -299,7 +301,9 @@ const Connections = () => {
         pagination={false}
         size="middle"
       />
-
+      {isEditingDatabase && (
+        <ModalClickHouse dataForEditDatabase={dataForEditDatabase} isUpdate />
+      )}
       {/* {!isVisibleDatabase && (
         <div
           style={{
@@ -426,15 +430,6 @@ const Connections = () => {
               isUpdate={false}
             />
           )}
-          {isEditingDatabase && (
-            <ModalClickHouse
-              dataForEditDatabase={dataForEditDatabase}
-              isUpdate
-            />
-          )}
-          {/* {isEditModalClickHouse && (
-            <ModalClickHouse dataForEditDatabase={dataForEditDatabase} />
-          )} */}
           {showJivoModal && <ModalJivoIntegration />}
         </div>
       )}
