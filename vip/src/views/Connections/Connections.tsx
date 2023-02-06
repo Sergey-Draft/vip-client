@@ -73,6 +73,8 @@ const Connections = () => {
   // const [isUpdate, setIsUpdate] = useState<boolean>(false);
   const [isEditingModalBigQuery, setIsEditingModalBigQuery] =
     useState<boolean>(false);
+  // const [isEditModalClickHouse, setIsEditModalClickHouse] =
+  //   useState<boolean>(false);
 
   // const [uniqueJivoURL, setJivoURL] = useState({
   //   URL: "",
@@ -138,6 +140,7 @@ const Connections = () => {
 
     if (record.connector_type === CLICKHOUSE) {
       setIsEditingDatabase((prev) => !prev);
+      // setIsEditModalClickHouse((prev) => !prev);
     }
     if (record.connector_type === JIVOSITE) {
       setShowJivoModal((prev) => !prev);
@@ -296,9 +299,6 @@ const Connections = () => {
         pagination={false}
         size="middle"
       />
-      {isEditingDatabase && (
-        <ModalClickHouse dataForEditDatabase={dataForEditDatabase} isUpdate />
-      )}
 
       {/* {!isVisibleDatabase && (
         <div
@@ -410,8 +410,31 @@ const Connections = () => {
             </ButtonIcon>
           </div>
           {showModal && (
-            <ModalClickHouse dataForEditDatabase={dataForEditDatabase} />
+            <ModalClickHouse
+              dataForEditDatabase={{
+                connection_name: "",
+                connection_id: "",
+                connector_type: CLICKHOUSE,
+                data: {
+                  database: "",
+                  host: "",
+                  password: "",
+                  port: "",
+                  user: "",
+                },
+              }}
+              isUpdate={false}
+            />
           )}
+          {isEditingDatabase && (
+            <ModalClickHouse
+              dataForEditDatabase={dataForEditDatabase}
+              isUpdate
+            />
+          )}
+          {/* {isEditModalClickHouse && (
+            <ModalClickHouse dataForEditDatabase={dataForEditDatabase} />
+          )} */}
           {showJivoModal && <ModalJivoIntegration />}
         </div>
       )}
@@ -472,7 +495,16 @@ const Connections = () => {
       )}
       {showModalBigQuery && (
         <ModalBigQuery
-          dataForEditDatabase={dataForEditDatabase}
+          // dataForEditDatabase={dataForEditDatabase}
+          dataForEditDatabase={{
+            connection_id: "",
+            connection_name: "",
+            connector_type: BIGQUERY,
+            data: {
+              project_id: "",
+              credentials: "",
+            },
+          }}
           isUpdate={false}
         />
       )}
