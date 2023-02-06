@@ -164,7 +164,12 @@ const ModalBigQuery = ({
                 Update
               </Button>
             ) : (
-              <Button key="submit" type="primary" onClick={handleFinish}>
+              <Button
+                key="submit"
+                type="primary"
+                onClick={handleFinish}
+                disabled={!inputValue || !inputConnectorName || !inputProjectId}
+              >
                 Save
               </Button>
             )}
