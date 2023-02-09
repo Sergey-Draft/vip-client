@@ -10,6 +10,8 @@ import AppFooter from "./components/Footer/Footer";
 import AppHeader from "./components/Header/Header";
 import Breadcrumbs from "./components/Breadcrumb/Breadcrumbs";
 import { Context } from "./helpers/Context";
+import MainPage from "./views/MainPage/MainPage";
+import LandingRoute from "./routes/LandingRoute";
 
 const { Content } = Layout;
 
@@ -21,25 +23,30 @@ const App: React.FC = () => {
   }
 
   const [context, setContext] = React.useState({
-    userID: null
+    userID: null,
   });
-  const value = React.useMemo(() => ({
-    context, setContext
-  }), [context]);
+  const value = React.useMemo(
+    () => ({
+      context,
+      setContext,
+    }),
+    [context]
+  );
 
   return (
     <Context.Provider value={value}>
-    <Layout style={{ minHeight: "100vh" }}>
-      <SideBar />
-      <Layout className="site-layout">
-        <AppHeader />
-        <Content style={{ margin: "0 16px" }}>
-          <Breadcrumbs />
-          <AppRoutes />
-        </Content>
-        {/* <AppFooter /> */}
+      <LandingRoute />
+      <Layout style={{ minHeight: "100vh" }}>
+        <SideBar />
+        <Layout className="site-layout">
+          <AppHeader />
+          <Content style={{ margin: "0 16px" }}>
+            <Breadcrumbs />
+            <AppRoutes />
+          </Content>
+          {/* <AppFooter /> */}
+        </Layout>
       </Layout>
-    </Layout>
     </Context.Provider>
   );
 };

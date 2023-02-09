@@ -10,10 +10,13 @@ import SessionClose from "../views/SessionClose/SessionClose";
 import ManagementUsers from "../views/ManagementUsers/ManagementUsers";
 import Dashboard from "../views/Dashboard/Dashboard";
 import HostedPlayers from "../views/HostedPlayers/HostedPlayers";
+import MainPage from "../views/MainPage/MainPage";
 
 const AppRoutes: React.FC = () => (
   <Routes>
-    <Route path="/" element={<LoginForm />} />
+    {/* <Route path="/" element={<MainPage />} /> */}
+    <Route path="/login-form" element={<LoginForm />} />
+    {/* <Route path="/" element={<LoginForm />} /> */}
     <Route element={<ProtectedRoutes />}>
       <Route path="/app" element={<Dashboard />} />
       <Route path="/app/dashboard/:id" element={<Dashboard />} />
