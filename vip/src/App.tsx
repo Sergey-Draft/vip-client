@@ -33,21 +33,39 @@ const App: React.FC = () => {
     [context]
   );
 
+  const landing = true;
+
   return (
     <Context.Provider value={value}>
-      {/* <LandingRoute /> */}
-      <Layout style={{ minHeight: "100vh" }}>
-        <SideBar />
-        <Layout className="site-layout">
-          <AppHeader />
-          <Content style={{ margin: "0 16px" }}>
-            <Breadcrumbs />
-            <AppRoutes />
-          </Content>
-          {/* <AppFooter /> */}
+      {landing ? (
+        <LandingRoute />
+      ) : (
+        <Layout style={{ minHeight: "100vh" }}>
+          <SideBar />
+          <Layout className="site-layout">
+            <AppHeader />
+            <Content style={{ margin: "0 16px" }}>
+              <Breadcrumbs />
+              <AppRoutes />
+            </Content>
+          </Layout>
         </Layout>
-      </Layout>
+      )}
     </Context.Provider>
+    // <Context.Provider value={value}>
+    //   {/* <LandingRoute /> */}
+    //   <Layout style={{ minHeight: "100vh" }}>
+    //     <SideBar />
+    //     <Layout className="site-layout">
+    //       <AppHeader />
+    //       <Content style={{ margin: "0 16px" }}>
+    //         <Breadcrumbs />
+    //         <AppRoutes />
+    //       </Content>
+    //       {/* <AppFooter /> */}
+    //     </Layout>
+    //   </Layout>
+    // </Context.Provider>
   );
 };
 
