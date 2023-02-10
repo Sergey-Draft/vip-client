@@ -24,6 +24,7 @@ const App: React.FC = () => {
 
   const [context, setContext] = React.useState({
     userID: null,
+    landing: true,
   });
   const value = React.useMemo(
     () => ({
@@ -33,11 +34,11 @@ const App: React.FC = () => {
     [context]
   );
 
-  const landing = true;
+  // const landing = true;
 
   return (
     <Context.Provider value={value}>
-      {landing ? (
+      {value.context.landing ? (
         <LandingRoute />
       ) : (
         <Layout style={{ minHeight: "100vh" }}>
