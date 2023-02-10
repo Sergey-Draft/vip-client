@@ -14,10 +14,16 @@ import { Context } from "../../helpers/Context";
 const MainPage = () => {
   const [isOpen, setIsOpen] = useState(true);
   const { setContext } = useContext(Context);
+  const [isOpenLogin, setIsOpenlogin] = useState(true);
 
   const handleButtonClick = () => {
-    setIsOpen(false);
+    setIsOpen((prev) => !prev);
     setContext({ ...Context, landing: isOpen });
+  };
+
+  const handleLoginClick = () => {
+    setIsOpenlogin(true);
+    setContext({ ...Context, isOpenLogin });
   };
 
   return (
@@ -29,7 +35,7 @@ const MainPage = () => {
             <a href="#">
               <div>Contacts</div>
             </a>
-            <button className="button button__login">
+            <button className="button button__login" onClick={handleLoginClick}>
               <p>Login</p>
             </button>
             <button className="button button__cta" onClick={handleButtonClick}>

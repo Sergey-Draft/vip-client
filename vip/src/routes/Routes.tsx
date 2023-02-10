@@ -13,7 +13,6 @@ import HostedPlayers from "../views/HostedPlayers/HostedPlayers";
 import MainPage from "../views/MainPage/MainPage";
 import { Context } from "../helpers/Context";
 
-// const landing = true;
 const AppRoutes: React.FC = () => {
   const { context } = React.useContext(Context);
   console.log("context >>", context);

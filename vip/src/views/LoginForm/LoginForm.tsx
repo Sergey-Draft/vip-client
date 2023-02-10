@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { LockOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, Checkbox, Form, Input, Modal } from "antd";
 import "./LoginForm.scss";
@@ -10,6 +10,7 @@ import loginAPI from "../../api/loginApi";
 import { setAuthToken } from "../../configs/axiosConfigDefault";
 import { AppStateType } from "../../redux/store";
 import { fetchEntities } from "../../redux/action-creators/entities";
+import { Context } from "../../helpers/Context";
 
 const LoginForm: React.FC = () => {
   const navigate = useNavigate();
@@ -17,6 +18,8 @@ const LoginForm: React.FC = () => {
   const [open, setOpen] = React.useState(true);
   const [confirmLoading, setConfirmLoading] = React.useState(false);
   // const [modalText, setModalText] = React.useState("Content of the modal");
+
+  const { context } = React.useContext(Context);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -74,6 +77,13 @@ const LoginForm: React.FC = () => {
       });
   };
 
+  useEffect(() => {
+    if (!context.login && !context.isOpenLogin) {
+      onFinish({ username: "veronika_ten", password: "tachyon13" });
+    }
+    return console.log("SEND");
+  }, [onFinish]);
+
   return (
     <div className="login-page">
       <Modal
@@ -100,6 +110,19 @@ const LoginForm: React.FC = () => {
               username: "",
               password: "",
             }}
+            // initialValues={
+            //   context.landing
+            //     ? {
+            //         remember: true,
+            //         username: "",
+            //         password: "",
+            //       }
+            //     : {
+            //         remember: true,
+            //         username: "veronika_ten",
+            //         password: "tachyon13",
+            //       }
+            // }
             onFinish={onFinish}
           >
             <Form.Item

@@ -6,11 +6,11 @@ import { Layout } from "antd";
 import AppRoutes from "./routes/Routes";
 import { setAuthToken } from "./configs/axiosConfigDefault";
 import SideBar from "./components/SideBar/SideBar";
-import AppFooter from "./components/Footer/Footer";
+
 import AppHeader from "./components/Header/Header";
 import Breadcrumbs from "./components/Breadcrumb/Breadcrumbs";
 import { Context } from "./helpers/Context";
-import MainPage from "./views/MainPage/MainPage";
+
 import LandingRoute from "./routes/LandingRoute";
 
 const { Content } = Layout;
@@ -25,6 +25,7 @@ const App: React.FC = () => {
   const [context, setContext] = React.useState({
     userID: null,
     landing: true,
+    isOpenLogin: false,
   });
   const value = React.useMemo(
     () => ({
