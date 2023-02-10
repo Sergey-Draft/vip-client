@@ -110,19 +110,6 @@ const LoginForm: React.FC = () => {
               username: "",
               password: "",
             }}
-            // initialValues={
-            //   context.landing
-            //     ? {
-            //         remember: true,
-            //         username: "",
-            //         password: "",
-            //       }
-            //     : {
-            //         remember: true,
-            //         username: "veronika_ten",
-            //         password: "tachyon13",
-            //       }
-            // }
             onFinish={onFinish}
           >
             <Form.Item
