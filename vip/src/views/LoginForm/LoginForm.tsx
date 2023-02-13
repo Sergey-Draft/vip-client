@@ -79,7 +79,7 @@ const LoginForm: React.FC = () => {
 
   useEffect(() => {
     if (!context.login && !context.isOpenLogin) {
-      onFinish({ username: "veronika_ten", password: "tachyon13" });
+      onFinish({ username: "pilot", password: "pilot_user" });
     }
 
     // if (!context.login && context.isOpenLogin) {

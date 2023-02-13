@@ -35,6 +35,8 @@ const App: React.FC = () => {
     [context]
   );
 
+  console.log("context >>>", context);
+
   // const landing = true;
 
   return (

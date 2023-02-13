@@ -13,17 +13,22 @@ import { Context } from "../../helpers/Context";
 
 const MainPage = () => {
   const [isOpen, setIsOpen] = useState(true);
-  const { setContext } = useContext(Context);
   const [isOpenLogin, setIsOpenlogin] = useState(true);
+
+  const { setContext } = useContext(Context);
+  const { context } = React.useContext(Context);
 
   const handleButtonClick = () => {
     setIsOpen((prev) => !prev);
-    setContext({ ...Context, landing: isOpen });
+    setContext({ ...context, landing: isOpen });
   };
 
+  console.log("context >>>>>>", context);
+
   const handleLoginClick = () => {
+    setIsOpen(false);
     setIsOpenlogin(true);
-    setContext({ ...Context, isOpenLogin });
+    setContext({ ...context, isOpenLogin, landing: isOpen });
   };
 
   return (

@@ -1,10 +1,14 @@
 import { Header } from "antd/es/layout/layout";
-import React from "react";
+import React, { useContext, useState } from "react";
 import { Col, Row, Avatar, Button } from "antd";
 import { NavLink, useNavigate } from "react-router-dom";
 import isLoggedIn from "../../helpers/isLoggedIn";
+import { Context } from "../../helpers/Context";
 
 const AppHeader = () => {
+  const [isOpenLogin, setIsOpenLogin] = useState(true);
+  const { setContext } = useContext(Context);
+  const { context } = React.useContext(Context);
   const navigate = useNavigate();
   // const [openLogin, setOpenLogin] = useState(false);
   const handleLogout: React.MouseEventHandler<HTMLButtonElement> = () => {
@@ -12,8 +16,11 @@ const AppHeader = () => {
     localStorage.removeItem("acrm-vip-user-password");
     localStorage.removeItem("jwt");
     navigate("/");
-    // navigate("/login-form");
+    setIsOpenLogin(true);
+    setContext({ ...context, isOpenLogin });
   };
+
+  console.log("header context", context);
 
   const handleLogin: React.MouseEventHandler<HTMLButtonElement> = () => {
     // setOpenLogin(true);
