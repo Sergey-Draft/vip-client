@@ -64,7 +64,7 @@ const LoginForm: React.FC = () => {
     loginAPI
       .AuthMe(loginPayload)
       .then((response: any) => {
-        console.log(response.data.access_token);
+        console.log("TOKEN >>>>", response.data.access_token);
         const token = response.data.access_token;
         setJwtTokenToStorage(token);
         // console.log('from storage now', JSON.parse(getJwtTokenFromStorage() || ""))
