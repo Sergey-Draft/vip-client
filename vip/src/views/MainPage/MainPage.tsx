@@ -69,41 +69,41 @@ const MainPage = () => {
               sapiente quam ullam fugit quidem commodi eligendi esse architecto
               consequatur tenetur voluptas facere voluptatem at quisquam atque!
             </div>
-            <table>
-              <tr>
-                <th>Mounce</th>
-                <th>Basket 1</th>
-                <th>Basket 2</th>
-                <th>Basket 3</th>
-                <th>Basket 4</th>
+            <table className="table__landing">
+              <tr className="tr__landing">
+                <th className="th__landing">Mounce</th>
+                <th className="th__landing">Basket 1</th>
+                <th className="th__landing">Basket 2</th>
+                <th className="th__landing">Basket 3</th>
+                <th className="th__landing">Basket 4</th>
               </tr>
-              <tr>
-                <td>January</td>
-                <td>0</td>
-                <td>0</td>
-                <td>1</td>
-                <td>0</td>
+              <tr className="tr__landing">
+                <td className="td__landing">January</td>
+                <td className="td__landing">0</td>
+                <td className="td__landing">0</td>
+                <td className="td__landing">1</td>
+                <td className="td__landing">0</td>
               </tr>
-              <tr>
-                <td>February</td>
-                <td>0</td>
-                <td>1</td>
-                <td>1</td>
-                <td>2</td>
+              <tr className="tr__landing">
+                <td className="td__landing">February</td>
+                <td className="td__landing">0</td>
+                <td className="td__landing">1</td>
+                <td className="td__landing">1</td>
+                <td className="td__landing">2</td>
               </tr>
-              <tr>
-                <td>March</td>
-                <td>0</td>
-                <td>0</td>
-                <td>1</td>
-                <td>1</td>
+              <tr className="tr__landing">
+                <td className="td__landing">March</td>
+                <td className="td__landing">0</td>
+                <td className="td__landing">0</td>
+                <td className="td__landing">1</td>
+                <td className="td__landing">1</td>
               </tr>
-              <tr>
-                <td>April</td>
-                <td>0</td>
-                <td>1</td>
-                <td>2</td>
-                <td>2</td>
+              <tr className="tr__landing">
+                <td className="td__landing">April</td>
+                <td className="td__landing">0</td>
+                <td className="td__landing">1</td>
+                <td className="td__landing">2</td>
+                <td className="td__landing">2</td>
               </tr>
             </table>
           </div>
