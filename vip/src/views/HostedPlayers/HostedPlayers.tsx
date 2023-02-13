@@ -47,14 +47,6 @@ const HostedPlayers: React.FC = () => {
     comment: string;
   }
 
-  // interface ExpandedDataType {
-  //   last_30_days_deposits: number;
-  //   last_30_days_withdraw: number;
-  //   avg_purchase_amount_30_day: number;
-  //   avg_bet_amount_7_days: number;
-  //   avg_bets_7_days: number;
-  //   ggr_7_days: number;
-  // }
 
   const initialDataType = {
     user_id: null as unknown as number,
@@ -200,20 +192,6 @@ const HostedPlayers: React.FC = () => {
         showTitle: true,
       },
     },
-    // {
-    //   title: "Communication",
-    //   render: (record) => (
-    //     <Button
-    //       type="primary"
-    //       size="small"
-    //       onClick={() => {
-    //         handleSendMessage(record);
-    //       }}
-    //     >
-    //       Communication
-    //     </Button>
-    //   ),
-    // },
     {
       title: "Actions",
       render: (record) => (

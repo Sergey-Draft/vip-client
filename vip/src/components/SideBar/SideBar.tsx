@@ -14,6 +14,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import Sider from "antd/es/layout/Sider";
 import tachyonLogo from "../../assets/icons/tachyon.png";
 import { Context } from "../../helpers/Context";
+import UserCheckList from "../UserCheckList/UserCheckList";
 
 type MenuItem = Required<MenuProps>["items"][number];
 
@@ -94,6 +95,7 @@ const SideBar = () => {
         mode="inline"
         items={items}
       />
+          <UserCheckList />
     </Sider>
   );
 };

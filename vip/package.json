@@ -22,6 +22,8 @@
     "antv": "^0.2.2",
     "axios": "^1.2.0",
     "eslint-config-airbnb-typescript": "^17.0.0",
+    "intro.js": "^6.0.0",
+    "intro.js-react": "^0.7.1",
     "moment": "^2.29.4",
     "node-sass": "6",
     "react": "^18.2.0",

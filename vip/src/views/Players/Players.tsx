@@ -217,9 +217,9 @@ const Players: React.FC = () => {
       style={{ display: "flex", width: "25%" }}
       onChange={(e:React.ChangeEvent<HTMLInputElement>) => {
         const currentValue = e.target.value;
-        if(!Number(currentValue)) {
-          return
-        }
+        // if(!Number(currentValue)) {
+        //   return
+        // }
         console.log(e.target.value);
         setSearchField(currentValue);
       }}
@@ -362,6 +362,7 @@ const Players: React.FC = () => {
         },
         {
           title: "Actions",
+          className: "table-actions",
           render: (record) => (
             <EditOutlined
               onClick={() => {

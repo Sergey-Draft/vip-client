@@ -29,8 +29,12 @@ const AppHeader = () => {
         boxShadow: "0px 6px 16px -3px rgba(34, 60, 80, 0.28)",
       }}
     >
-      <Row >
-        <Col span={15} style={{ textAlign: "start", display: "flex", flexDirection: "row" }}>
+      
+      <Row>
+        <Col
+          span={15}
+          style={{ textAlign: "start", display: "flex", flexDirection: "row" }}
+        >
           <NavLink to="/">
             {" "}
             <Button type="link">Home</Button>{" "}
@@ -40,7 +44,6 @@ const AppHeader = () => {
         <Col span={9} style={{ textAlign: "end" }}>
           {isLoggedIn() ? (
             <>
-           
               <Avatar
                 style={{
                   color: "#f56a00",
