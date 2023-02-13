@@ -81,6 +81,10 @@ const LoginForm: React.FC = () => {
     if (!context.login && !context.isOpenLogin) {
       onFinish({ username: "veronika_ten", password: "tachyon13" });
     }
+
+    // if (!context.login && context.isOpenLogin) {
+    //   onFinish({ username: "", password: "" });
+    // }
     return console.log("SEND");
   }, [onFinish]);
 

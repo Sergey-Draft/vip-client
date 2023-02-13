@@ -199,28 +199,34 @@ body {
   color: white;
   padding: 10px 20px;
 }
-.tr__landing,
-.th__landing:last-child {
+.tr__landing .th__landing:last-child {
   border-top-right-radius: 10px;
   border-right: none;
 }
+.td__landing_cell,
 .th__landing,
-.td__landing .tr__landing {
+.td__landing,
+.tr__landing {
   border-style: solid;
   border-width: 0 1px 1px 0;
   border-color: white;
 }
-.td__landing .tr__landing {
+
+.td__landing_cell {
   background: #8ed1fc;
 }
-.th__landing:first-child,
-.td__landing:first-child {
+.td__landing,
+.tr__landing {
+  background: #8ed1fc;
+}
+.th__landing:first-child .td__landing:first-child {
   text-align: left;
 }
 .tr__landing:last-child .td__landing:first-child {
   border-radius: 0 0 0 10px;
 }
-.tr__landing:last-child .td__landing:last-child {
+.tr__landing:last-child,
+.td__landing:last-child {
   border-radius: 0 0 10px 0;
 }
 

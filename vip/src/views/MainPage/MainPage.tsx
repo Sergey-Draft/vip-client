@@ -79,31 +79,31 @@ const MainPage = () => {
               </tr>
               <tr className="tr__landing">
                 <td className="td__landing">January</td>
-                <td className="td__landing">0</td>
-                <td className="td__landing">0</td>
-                <td className="td__landing">1</td>
-                <td className="td__landing">0</td>
+                <td className="td__landing_cell">0</td>
+                <td className="td__landing_cell">0</td>
+                <td className="td__landing_cell">1</td>
+                <td className="td__landing_cell">0</td>
               </tr>
               <tr className="tr__landing">
                 <td className="td__landing">February</td>
-                <td className="td__landing">0</td>
-                <td className="td__landing">1</td>
-                <td className="td__landing">1</td>
-                <td className="td__landing">2</td>
+                <td className="td__landing_cell">0</td>
+                <td className="td__landing_cell">1</td>
+                <td className="td__landing_cell">1</td>
+                <td className="td__landing_cell">2</td>
               </tr>
               <tr className="tr__landing">
                 <td className="td__landing">March</td>
-                <td className="td__landing">0</td>
-                <td className="td__landing">0</td>
-                <td className="td__landing">1</td>
-                <td className="td__landing">1</td>
+                <td className="td__landing_cell">0</td>
+                <td className="td__landing_cell">0</td>
+                <td className="td__landing_cell">1</td>
+                <td className="td__landing_cell">1</td>
               </tr>
               <tr className="tr__landing">
                 <td className="td__landing">April</td>
-                <td className="td__landing">0</td>
-                <td className="td__landing">1</td>
-                <td className="td__landing">2</td>
-                <td className="td__landing">2</td>
+                <td className="td__landing_cell">0</td>
+                <td className="td__landing_cell">1</td>
+                <td className="td__landing_cell">2</td>
+                <td className="td__landing_cell">2</td>
               </tr>
             </table>
           </div>
