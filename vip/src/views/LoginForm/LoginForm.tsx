@@ -56,6 +56,7 @@ const LoginForm: React.FC = () => {
       "acrm-vip-user-password",
       JSON.stringify(values.password)
     );
+    localStorage.setItem("isLanding", JSON.stringify(false));
 
     const loginPayload = new FormData();
     loginPayload.append("username", values.username);

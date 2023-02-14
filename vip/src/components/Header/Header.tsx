@@ -11,6 +11,7 @@ const AppHeader = () => {
   const { context } = React.useContext(Context);
   const navigate = useNavigate();
   // const [openLogin, setOpenLogin] = useState(false);
+
   const handleLogout: React.MouseEventHandler<HTMLButtonElement> = () => {
     localStorage.removeItem("acrm-vip-user");
     localStorage.removeItem("acrm-vip-user-password");
@@ -18,6 +19,7 @@ const AppHeader = () => {
     navigate("/");
     setIsOpenLogin(true);
     setContext({ ...context, isOpenLogin });
+    localStorage.removeItem("isLanding");
   };
 
   console.log("header context", context);

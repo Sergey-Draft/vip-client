@@ -19,8 +19,10 @@ const MainPage = () => {
   const { context } = React.useContext(Context);
 
   const handleButtonClick = () => {
-    setIsOpen((prev) => !prev);
-    setContext({ ...context, landing: isOpen });
+    setIsOpen(false);
+    setContext({ ...context, landing: false });
+    localStorage.removeItem("isLanding");
+    localStorage.setItem("isLanding", JSON.stringify(false)); // change from isOpen to false
   };
 
   console.log("context >>>>>>", context);
