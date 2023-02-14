@@ -75,6 +75,47 @@ const MainPage = () => {
               consequatur tenetur voluptas facere voluptatem at quisquam atque!
             </div>
             <table className="table__landing">
+              <thead>
+                <tr className="tr__landing">
+                  <th className="th__landing">Mounce</th>
+                  <th className="th__landing">Basket 1</th>
+                  <th className="th__landing">Basket 2</th>
+                  <th className="th__landing">Basket 3</th>
+                  <th className="th__landing">Basket 4</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="tr__landing">
+                  <td className="td__landing">January</td>
+                  <td className="td__landing_cell">0</td>
+                  <td className="td__landing_cell">0</td>
+                  <td className="td__landing_cell">1</td>
+                  <td className="td__landing_cell">0</td>
+                </tr>
+                <tr className="tr__landing">
+                  <td className="td__landing">February</td>
+                  <td className="td__landing_cell">0</td>
+                  <td className="td__landing_cell">1</td>
+                  <td className="td__landing_cell">1</td>
+                  <td className="td__landing_cell">2</td>
+                </tr>
+                <tr className="tr__landing">
+                  <td className="td__landing">March</td>
+                  <td className="td__landing_cell">0</td>
+                  <td className="td__landing_cell">0</td>
+                  <td className="td__landing_cell">1</td>
+                  <td className="td__landing_cell">1</td>
+                </tr>
+                <tr className="tr__landing">
+                  <td className="td__landing">April</td>
+                  <td className="td__landing_cell">0</td>
+                  <td className="td__landing_cell">1</td>
+                  <td className="td__landing_cell">2</td>
+                  <td className="td__landing_cell">2</td>
+                </tr>
+              </tbody>
+            </table>
+            {/* <table className="table__landing">
               <tr className="tr__landing">
                 <th className="th__landing">Mounce</th>
                 <th className="th__landing">Basket 1</th>
@@ -110,7 +151,7 @@ const MainPage = () => {
                 <td className="td__landing_cell">2</td>
                 <td className="td__landing_cell">2</td>
               </tr>
-            </table>
+            </table> */}
           </div>
           <div className="description description__how-use_after">
             With the help of analysis, you can track the increase in revenue
