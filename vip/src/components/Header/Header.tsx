@@ -18,8 +18,9 @@ const AppHeader = () => {
     localStorage.removeItem("jwt");
     localStorage.removeItem("description");
     localStorage.removeItem("buttonClick");
-    navigate("/");
-    setIsOpenLogin(true);
+    setContext({ ...context, isLandingHide: null });
+    navigate("/", { replace: true });
+    // setIsOpenLogin(true);
     // setContext({ ...context, isOpenLogin });
     // localStorage.removeItem("isLanding");
   };
