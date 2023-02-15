@@ -16,6 +16,8 @@ const AppHeader = () => {
     localStorage.removeItem("acrm-vip-user");
     localStorage.removeItem("acrm-vip-user-password");
     localStorage.removeItem("jwt");
+    localStorage.removeItem("description");
+    localStorage.removeItem("buttonClick");
     navigate("/");
     setIsOpenLogin(true);
     // setContext({ ...context, isOpenLogin });
