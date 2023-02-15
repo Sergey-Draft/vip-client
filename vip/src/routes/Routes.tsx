@@ -17,11 +17,12 @@ const AppRoutes: React.FC = () => {
   const { context } = React.useContext(Context);
   console.log("context >>", context);
 
-  return context.landing ? (
-    <Routes>
-      <Route path="/" element={<MainPage />} />
-    </Routes>
-  ) : (
+  // return context.landing ? (
+  //   <Routes>
+  //     <Route path="/" element={<MainPage />} />
+  //   </Routes>
+  // ) : (
+  return (
     <Routes>
       <Route path="/" element={<LoginForm />} />
       <Route element={<ProtectedRoutes />}>
@@ -40,29 +41,30 @@ const AppRoutes: React.FC = () => {
       </Route>
     </Routes>
   );
-  // <Routes>
-  //   {context.landing && <Route path="/" element={<MainPage />} />}
-  //   {/* <Route path="/" element={<MainPage />} /> */}
-  //   {/* <Route path="/login-form" element={<LoginForm />} /> */}
-  //   {!context.landing && (
-  //     <Routes>
-  //       <Route path="/" element={<LoginForm />} />
-  //       <Route element={<ProtectedRoutes />}>
-  //         <Route path="/app" element={<Dashboard />} />
-  //         <Route path="/app/dashboard/:id" element={<Dashboard />} />
-  //         <Route path="/app/dashboard" element={<Dashboard />} />
-  //         <Route path="/app/players" element={<Players />} />
-  //         <Route path="/app/players-manager" element={<HostedPlayers />} />
-  //         <Route path="/app/groups" element={<Groups />} />
-  //         <Route path="/app/message-sender" element={<MessageSender />} />
-  //         <Route path="/app/message-sender/:id" element={<MessageSender />} />
-  //         <Route path="/app/connections" element={<Connections />} />
-  //         <Route path="/app/connections/:id" element={<Connections />} />
-  //         <Route path="/app/session-closed" element={<SessionClose />} />
-  //         <Route path="/app/management" element={<ManagementUsers />} />
-  //       </Route>
-  //     </Routes>
-  //   )}
-  // </Routes>
 };
 export default AppRoutes;
+
+// <Routes>
+//   {context.landing && <Route path="/" element={<MainPage />} />}
+//   {/* <Route path="/" element={<MainPage />} /> */}
+//   {/* <Route path="/login-form" element={<LoginForm />} /> */}
+//   {!context.landing && (
+//     <Routes>
+//       <Route path="/" element={<LoginForm />} />
+//       <Route element={<ProtectedRoutes />}>
+//         <Route path="/app" element={<Dashboard />} />
+//         <Route path="/app/dashboard/:id" element={<Dashboard />} />
+//         <Route path="/app/dashboard" element={<Dashboard />} />
+//         <Route path="/app/players" element={<Players />} />
+//         <Route path="/app/players-manager" element={<HostedPlayers />} />
+//         <Route path="/app/groups" element={<Groups />} />
+//         <Route path="/app/message-sender" element={<MessageSender />} />
+//         <Route path="/app/message-sender/:id" element={<MessageSender />} />
+//         <Route path="/app/connections" element={<Connections />} />
+//         <Route path="/app/connections/:id" element={<Connections />} />
+//         <Route path="/app/session-closed" element={<SessionClose />} />
+//         <Route path="/app/management" element={<ManagementUsers />} />
+//       </Route>
+//     </Routes>
+//   )}
+// </Routes>

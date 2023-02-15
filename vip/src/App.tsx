@@ -27,8 +27,8 @@ const App: React.FC = () => {
   const [isLandingOpen, setIsLandingOpen] = useState<any>(true);
   const [context, setContext] = useState({
     userID: null,
-    landing: true,
-    isOpenLogin: false,
+    // landing: true,
+    // isOpenLogin: false,
   });
   const value = React.useMemo(
     () => ({
@@ -38,12 +38,12 @@ const App: React.FC = () => {
     [context]
   );
 
-  useEffect(() => {
-    setIsLandingOpen(localStorage.getItem("isLanding") || true);
-    console.log("isLandingOpen >>>>>>>>>>>>>", isLandingOpen);
-  }, [isLandingOpen]);
+  // useEffect(() => {
+  //   setIsLandingOpen(localStorage.getItem("isLanding") || true);
+  //   console.log("isLandingOpen >>>>>>>>>>>>>", isLandingOpen);
+  // }, [isLandingOpen]);
 
-  console.log("context >>>", context);
+  // console.log("context >>>", context);
 
   return (
     // <Context.Provider value={value}>

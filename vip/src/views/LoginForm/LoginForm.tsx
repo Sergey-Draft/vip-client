@@ -56,7 +56,7 @@ const LoginForm: React.FC = () => {
       "acrm-vip-user-password",
       JSON.stringify(values.password)
     );
-    localStorage.setItem("isLanding", JSON.stringify(false));
+    // localStorage.setItem("isLanding", JSON.stringify(false));
 
     const loginPayload = new FormData();
     loginPayload.append("username", values.username);
@@ -78,16 +78,13 @@ const LoginForm: React.FC = () => {
       });
   };
 
-  useEffect(() => {
-    if (!context.login && !context.isOpenLogin) {
-      onFinish({ username: "pilot", password: "pilot_user" });
-    }
+  // useEffect(() => {
+  //   if (!context.login && !context.isOpenLogin) {
+  //     onFinish({ username: "pilot", password: "pilot_user" });
+  //   }
 
-    // if (!context.login && context.isOpenLogin) {
-    //   onFinish({ username: "", password: "" });
-    // }
-    return console.log("SEND");
-  }, [onFinish]);
+  //   return console.log("SEND");
+  // }, [onFinish]);
 
   return (
     <div className="login-page">

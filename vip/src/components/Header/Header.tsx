@@ -18,8 +18,8 @@ const AppHeader = () => {
     localStorage.removeItem("jwt");
     navigate("/");
     setIsOpenLogin(true);
-    setContext({ ...context, isOpenLogin });
-    localStorage.removeItem("isLanding");
+    // setContext({ ...context, isOpenLogin });
+    // localStorage.removeItem("isLanding");
   };
 
   console.log("header context", context);
