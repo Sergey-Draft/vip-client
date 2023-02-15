@@ -252,7 +252,7 @@ const ModalClickHouse = ({
         <Title level={5}>Players list query</Title>
 
         <TextArea
-          rows={6}
+          rows={20}
           defaultValue={dataForEditQuery ? dataForEditQuery.sql_query : ""}
           placeholder="SQL Query:"
           onChange={handleInputChange}

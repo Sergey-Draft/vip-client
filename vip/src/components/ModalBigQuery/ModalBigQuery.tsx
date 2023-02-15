@@ -212,7 +212,7 @@ const ModalBigQuery = ({
       <div>
         <TextArea
           style={{ marginTop: "20px" }}
-          rows={6}
+          rows={20}
           defaultValue={
             dataForEditDatabase ? dataForEditDatabase.data.credentials : ""
           }
