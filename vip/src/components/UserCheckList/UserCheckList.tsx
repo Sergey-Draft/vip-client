@@ -1,16 +1,23 @@
 /* eslint-disable react/jsx-no-comment-textnodes */
 import { Steps } from "intro.js-react";
+import Joyride from "react-joyride";
 import "intro.js/introjs.css";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./UserCheckList.scss";
+import { CheckOutlined } from "@ant-design/icons";
 import hostedPlayersTutorial from "../../assets/gif/hosted.gif";
 
 const UserCheckList = () => {
   const navigate = useNavigate();
 
-  const tableActionSelector =
-    document.getElementsByClassName("table-actions")[2];
+  const [isLoaded, setIsLoaded] = React.useState(false);
+
+  // React.useEffect(() => {
+  //     setIsLoaded(true);
+  // }, []);
+
+  const tableActionSelector = document.getElementsByClassName("table-actions");
 
   const stepsAllPlayers = [
     {
@@ -18,7 +25,7 @@ const UserCheckList = () => {
         'The page "All players" will allow you to view basic information about the user and assign a manager to him',
     },
     {
-      element: tableActionSelector,
+      element: ".ant-table-row-level-0",
       intro: "Click here to chose and assignt manager to player",
     },
     {
@@ -35,9 +42,9 @@ const UserCheckList = () => {
 
   const empty = [
     {
-      intro: "hello"
-    }
-  ]
+      intro: "hello",
+    },
+  ];
 
   const stepsHosted = [
     {
@@ -46,7 +53,7 @@ const UserCheckList = () => {
         <img
           src={hostedPlayersTutorial}
           alt="я джифка"
-          width="auto"
+          width="500px"
           height="auto"
         />
       ),
@@ -117,9 +124,13 @@ const UserCheckList = () => {
       navigate(`/app/players`, {
         replace: true,
       });
-      setInitialSteps(stepsAllPlayers);
-      setEnabled(true);
-      setCheclist(false);
+      setTimeout(() => {
+        setInitialSteps(stepsAllPlayers);
+        setEnabled(true);
+        setCheclist(false);
+        setIsLoaded(true);
+        console.log("TIMER");
+      }, 2000);
     }
     if (e.currentTarget.id === "3") {
       navigate(`/app/players-manager`, {
@@ -130,25 +141,28 @@ const UserCheckList = () => {
     setEnabled(true);
     setCheclist(false);
 
-    if (e.currentTarget.id === "2" || e.currentTarget.id === "4" ) {
+    if (e.currentTarget.id === "2" || e.currentTarget.id === "4") {
       setInitialSteps(empty);
       setEnabled(true);
       setCheclist(false);
     }
-
   };
 
   return (
     <div className="checklist">
-      <Steps
-        enabled={enabled}
-        steps={initialSteps}
-        initialStep={initialStep}
-        onExit={onExit}
-        options={options}
-        // onBeforeChange = {(nextStepIndex) => { if (nextStepIndex === 1) {const element: HTMLElement = document.querySelector('.anticon anticon-team ant-menu-item-icon') as HTMLElement;
-        // element.click(); console.log(nextStepIndex)}}}
-      />
+      {isLoaded && (
+        <Steps
+          enabled={enabled}
+          steps={initialSteps}
+          // run={enabled}
+          initialStep={initialStep}
+          onExit={onExit}
+          options={options}
+          // onBeforeChange = {(nextStepIndex) => { if (nextStepIndex === 1) {const element: HTMLElement = document.querySelector('.anticon anticon-team ant-menu-item-icon') as HTMLElement;
+          // element.click(); console.log(nextStepIndex)}}}
+        />
+      )}
+
       <div className="beacon" onClick={checklistHandler} role="presentation">
         <div className="label">Get started</div>
         <div className="badge">{4 - completed.length}</div>
@@ -190,7 +204,7 @@ const UserCheckList = () => {
               >
                 <div>
                   <span className="checkmark">
-                    &#10004; <span>1</span>{" "}
+                    {completed.includes("1") && "✓"} <span>1</span>{" "}
                   </span>
                   <p>Basic fields and actions with players</p>
                 </div>
@@ -203,7 +217,7 @@ const UserCheckList = () => {
               >
                 <div>
                   <span className="checkmark">
-                    &#10004; <span>2</span>
+                  {completed.includes("2") && "✓"}  <span>2</span>
                   </span>
                   <p>Choose a plan</p>
                 </div>
@@ -216,7 +230,7 @@ const UserCheckList = () => {
               >
                 <div>
                   <span className="checkmark">
-                    &#10004; <span>3</span>
+                  {completed.includes("3") && "✓"}  <span>3</span>
                   </span>
                   <p>Hosted players tutorial video</p>
                 </div>
@@ -229,7 +243,7 @@ const UserCheckList = () => {
               >
                 <div>
                   <span className="checkmark">
-                    &#10004; <span>4</span>
+                  {completed.includes("4") && "✓"}  <span>4</span>
                   </span>
                   <p>Choose a plan</p>
                 </div>
