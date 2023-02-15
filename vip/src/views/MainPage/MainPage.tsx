@@ -24,18 +24,13 @@ const MainPage = () => {
     localStorage.setItem("buttonClick", JSON.stringify("tryForFree"));
 
     setContext({ ...context, isLandingHide: true });
-    // localStorage.removeItem("isLanding");
-    // localStorage.setItem("isLanding", JSON.stringify(false)); // change from isOpen to false
   };
-
-  //   console.log("context >>>>>>", context);
 
   const handleLoginClick = () => {
     setIsOpen(false);
     setIsOpenlogin(true);
     localStorage.setItem("description", JSON.stringify("showApp"));
     setContext({ ...context, isLandingHide: true });
-    // setContext({ ...context, isOpenLogin, landing: isOpen });
   };
 
   return (

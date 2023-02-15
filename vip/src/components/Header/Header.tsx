@@ -6,11 +6,9 @@ import isLoggedIn from "../../helpers/isLoggedIn";
 import { Context } from "../../helpers/Context";
 
 const AppHeader = () => {
-  const [isOpenLogin, setIsOpenLogin] = useState(true);
   const { setContext } = useContext(Context);
   const { context } = React.useContext(Context);
   const navigate = useNavigate();
-  // const [openLogin, setOpenLogin] = useState(false);
 
   const handleLogout: React.MouseEventHandler<HTMLButtonElement> = () => {
     localStorage.removeItem("acrm-vip-user");
@@ -20,16 +18,11 @@ const AppHeader = () => {
     localStorage.removeItem("buttonClick");
     setContext({ ...context, isLandingHide: null });
     navigate("/", { replace: true });
-    // setIsOpenLogin(true);
-    // setContext({ ...context, isOpenLogin });
-    // localStorage.removeItem("isLanding");
   };
 
   console.log("header context", context);
 
   const handleLogin: React.MouseEventHandler<HTMLButtonElement> = () => {
-    // setOpenLogin(true);
-    // console.log("hello", location.pathname);
     navigate(0);
   };
 
