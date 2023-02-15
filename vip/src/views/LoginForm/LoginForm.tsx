@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useContext } from "react";
 import { LockOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, Checkbox, Form, Input, Modal } from "antd";
 import "./LoginForm.scss";
@@ -19,7 +19,8 @@ const LoginForm: React.FC = () => {
   const [confirmLoading, setConfirmLoading] = React.useState(false);
   // const [modalText, setModalText] = React.useState("Content of the modal");
 
-  const { context } = React.useContext(Context);
+  const { context } = useContext(Context);
+  const { setContext } = useContext(Context);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -35,6 +36,9 @@ const LoginForm: React.FC = () => {
 
   const handleCancel = () => {
     console.log("Clicked cancel button");
+    localStorage.removeItem("description");
+    localStorage.removeItem("buttonClick");
+    setContext({ ...context, isLandingHide: null });
     setOpen(false);
     navigate("/");
   };
