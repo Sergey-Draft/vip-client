@@ -21,6 +21,7 @@ const MainPage = () => {
   const handleButtonClick = () => {
     setIsOpen(false);
     localStorage.setItem("description", JSON.stringify("showApp"));
+    localStorage.setItem("buttonClick", JSON.stringify("tryForFree"));
 
     setContext({ ...context, isLandingHide: true });
     // localStorage.removeItem("isLanding");
