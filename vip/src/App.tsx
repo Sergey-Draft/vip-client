@@ -21,13 +21,12 @@ const App: React.FC = () => {
     setAuthToken(token);
   }
 
-  // const [isLandingOpen, setIsLandingOpen] = useState<string | null | boolean>(
-  //   ""
-  // );
-  const [isLandingOpen, setIsLandingOpen] = useState<any>(true);
+  const [description, setDescription] = useState<any>(
+    localStorage.getItem("description")
+  );
   const [context, setContext] = useState({
     userID: null,
-    // landing: true,
+    isLandingHide: null,
     // isOpenLogin: false,
   });
   const value = React.useMemo(
@@ -38,6 +37,13 @@ const App: React.FC = () => {
     [context]
   );
 
+  useEffect(() => {
+    setDescription(localStorage.getItem("description"));
+    console.log("description", description);
+  }, [description]);
+
+  console.log("context", context);
+
   // useEffect(() => {
   //   setIsLandingOpen(localStorage.getItem("isLanding") || true);
   //   console.log("isLandingOpen >>>>>>>>>>>>>", isLandingOpen);
@@ -46,36 +52,42 @@ const App: React.FC = () => {
   // console.log("context >>>", context);
 
   return (
-    // <Context.Provider value={value}>
-    //   {isLandingOpen === true && <AppRoutes />}
-    //   {isLandingOpen === "false" && (
-    //     <Layout style={{ minHeight: "100vh" }}>
-    //       <SideBar />
-    //       <Layout className="site-layout">
-    //         <AppHeader />
-    //         <Content style={{ margin: "0 16px" }}>
-    //           <Breadcrumbs />
-    //           <AppRoutes />
-    //         </Content>
-    //       </Layout>
-    //     </Layout>
-    //   )}
-    // </Context.Provider>
     <Context.Provider value={value}>
-      <LandingRoute />
-      <Layout style={{ minHeight: "100vh" }}>
-        <SideBar />
-        <Layout className="site-layout">
-          <AppHeader />
-          <Content style={{ margin: "0 16px" }}>
-            <Breadcrumbs />
-            <AppRoutes />
-          </Content>
-          {/* <AppFooter /> */}
+      {!description && <LandingRoute />}
+      {(description || context.isLandingHide) && (
+        <Layout style={{ minHeight: "100vh" }}>
+          <SideBar />
+          <Layout className="site-layout">
+            <AppHeader />
+            <Content style={{ margin: "0 16px" }}>
+              <Breadcrumbs />
+              <AppRoutes />
+            </Content>
+            {/* <AppFooter /> */}
+          </Layout>
         </Layout>
-      </Layout>
+      )}
     </Context.Provider>
   );
 };
 
 export default App;
+
+// <Context.Provider value={value}>
+//   {isLandingOpen === true && <AppRoutes />}
+//   {isLandingOpen === "false" && (
+//     <Layout style={{ minHeight: "100vh" }}>
+//       <SideBar />
+//       <Layout className="site-layout">
+//         <AppHeader />
+//         <Content style={{ margin: "0 16px" }}>
+//           <Breadcrumbs />
+//           <AppRoutes />
+//         </Content>
+//       </Layout>
+//     </Layout>
+//   )}
+// </Context.Provider>
+// <Context.Provider value={value}>
+//   <LandingRoute />
+// </Context.Provider>
