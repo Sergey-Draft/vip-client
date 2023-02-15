@@ -10,7 +10,6 @@ import SessionClose from "../views/SessionClose/SessionClose";
 import ManagementUsers from "../views/ManagementUsers/ManagementUsers";
 import Dashboard from "../views/Dashboard/Dashboard";
 import HostedPlayers from "../views/HostedPlayers/HostedPlayers";
-import MainPage from "../views/MainPage/MainPage";
 import { Context } from "../helpers/Context";
 
 const AppRoutes: React.FC = () => {
