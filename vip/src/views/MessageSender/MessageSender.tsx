@@ -78,6 +78,7 @@ const MessageSender: React.FC = () => {
   const params = useParams();
   const location = useLocation();
   const { setContext } = useContext(Context);
+  const { context } = React.useContext(Context);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -127,11 +128,11 @@ const MessageSender: React.FC = () => {
   useEffect(() => {
     if (Object.keys(params).length !== 0) {
       // console.log("params", params);
-      setContext({ userID: params.id });
+      setContext({ ...context, userID: params.id });
       dispatch(fetchHistory(params.id as string));
     }
     return () => {
-      setContext({ userID: null });
+      setContext({ ...context, userID: null });
     };
   }, []);
 

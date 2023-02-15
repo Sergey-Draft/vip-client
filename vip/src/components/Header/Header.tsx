@@ -1,22 +1,28 @@
 import { Header } from "antd/es/layout/layout";
-import React from "react";
+import React, { useContext, useState } from "react";
 import { Col, Row, Avatar, Button } from "antd";
 import { NavLink, useNavigate } from "react-router-dom";
 import isLoggedIn from "../../helpers/isLoggedIn";
+import { Context } from "../../helpers/Context";
 
 const AppHeader = () => {
+  const { setContext } = useContext(Context);
+  const { context } = React.useContext(Context);
   const navigate = useNavigate();
-  // const [openLogin, setOpenLogin] = useState(false);
+
   const handleLogout: React.MouseEventHandler<HTMLButtonElement> = () => {
     localStorage.removeItem("acrm-vip-user");
     localStorage.removeItem("acrm-vip-user-password");
     localStorage.removeItem("jwt");
-    navigate("/");
+    localStorage.removeItem("description");
+    localStorage.removeItem("buttonClick");
+    setContext({ ...context, isLandingHide: null });
+    navigate("/", { replace: true });
   };
 
+  console.log("header context", context);
+
   const handleLogin: React.MouseEventHandler<HTMLButtonElement> = () => {
-    // setOpenLogin(true);
-    // console.log("hello", location.pathname);
     navigate(0);
   };
 
@@ -29,7 +35,6 @@ const AppHeader = () => {
         boxShadow: "0px 6px 16px -3px rgba(34, 60, 80, 0.28)",
       }}
     >
-      
       <Row>
         <Col
           span={15}

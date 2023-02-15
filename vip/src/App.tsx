@@ -1,15 +1,16 @@
 /* eslint-disable import/no-extraneous-dependencies */
-import React from "react";
+import React, { useState, useEffect } from "react";
 
 import { Layout } from "antd";
 
 import AppRoutes from "./routes/Routes";
 import { setAuthToken } from "./configs/axiosConfigDefault";
 import SideBar from "./components/SideBar/SideBar";
-import AppFooter from "./components/Footer/Footer";
+
 import AppHeader from "./components/Header/Header";
 import Breadcrumbs from "./components/Breadcrumb/Breadcrumbs";
 import { Context } from "./helpers/Context";
+import LandingRoute from "./routes/LandingRoute";
 
 const { Content } = Layout;
 
@@ -20,26 +21,42 @@ const App: React.FC = () => {
     setAuthToken(token);
   }
 
-  const [context, setContext] = React.useState({
-    userID: null
+  const [description, setDescription] = useState<any>(
+    localStorage.getItem("description")
+  );
+  const [context, setContext] = useState({
+    userID: null,
+    isLandingHide: null,
   });
-  const value = React.useMemo(() => ({
-    context, setContext
-  }), [context]);
+  const value = React.useMemo(
+    () => ({
+      context,
+      setContext,
+    }),
+    [context]
+  );
+
+  useEffect(() => {
+    setDescription(localStorage.getItem("description"));
+    console.log("description", description);
+  }, [description]);
 
   return (
     <Context.Provider value={value}>
-    <Layout style={{ minHeight: "100vh" }}>
-      <SideBar />
-      <Layout className="site-layout">
-        <AppHeader />
-        <Content style={{ margin: "0 16px" }}>
-          <Breadcrumbs />
-          <AppRoutes />
-        </Content>
-        {/* <AppFooter /> */}
-      </Layout>
-    </Layout>
+      {!description && <LandingRoute />}
+      {(description || context.isLandingHide) && (
+        <Layout style={{ minHeight: "100vh" }}>
+          <SideBar />
+          <Layout className="site-layout">
+            <AppHeader />
+            <Content style={{ margin: "0 16px" }}>
+              <Breadcrumbs />
+              <AppRoutes />
+            </Content>
+            {/* <AppFooter /> */}
+          </Layout>
+        </Layout>
+      )}
     </Context.Provider>
   );
 };

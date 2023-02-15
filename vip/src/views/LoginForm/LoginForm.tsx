@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useContext } from "react";
 import { LockOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, Checkbox, Form, Input, Modal } from "antd";
 import "./LoginForm.scss";
@@ -10,6 +10,7 @@ import loginAPI from "../../api/loginApi";
 import { setAuthToken } from "../../configs/axiosConfigDefault";
 import { AppStateType } from "../../redux/store";
 import { fetchEntities } from "../../redux/action-creators/entities";
+import { Context } from "../../helpers/Context";
 
 const LoginForm: React.FC = () => {
   const navigate = useNavigate();
@@ -17,6 +18,9 @@ const LoginForm: React.FC = () => {
   const [open, setOpen] = React.useState(true);
   const [confirmLoading, setConfirmLoading] = React.useState(false);
   // const [modalText, setModalText] = React.useState("Content of the modal");
+
+  const { context } = useContext(Context);
+  const { setContext } = useContext(Context);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -32,6 +36,9 @@ const LoginForm: React.FC = () => {
 
   const handleCancel = () => {
     console.log("Clicked cancel button");
+    localStorage.removeItem("description");
+    localStorage.removeItem("buttonClick");
+    setContext({ ...context, isLandingHide: null });
     setOpen(false);
     navigate("/");
   };
@@ -53,6 +60,7 @@ const LoginForm: React.FC = () => {
       "acrm-vip-user-password",
       JSON.stringify(values.password)
     );
+    // localStorage.setItem("isLanding", JSON.stringify(false));
 
     const loginPayload = new FormData();
     loginPayload.append("username", values.username);
@@ -61,7 +69,7 @@ const LoginForm: React.FC = () => {
     loginAPI
       .AuthMe(loginPayload)
       .then((response: any) => {
-        console.log(response.data.access_token);
+        console.log("TOKEN >>>>", response.data.access_token);
         const token = response.data.access_token;
         setJwtTokenToStorage(token);
         // console.log('from storage now', JSON.parse(getJwtTokenFromStorage() || ""))
@@ -73,6 +81,14 @@ const LoginForm: React.FC = () => {
         console.log(error);
       });
   };
+
+  useEffect(() => {
+    if (context.isLandingHide && !!localStorage.getItem("buttonClick")) {
+      onFinish({ username: "pilot", password: "pilot_user" });
+    }
+
+    return console.log("SEND");
+  }, [onFinish]);
 
   return (
     <div className="login-page">
