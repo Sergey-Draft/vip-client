@@ -79,6 +79,9 @@ body {
     padding: 0;
     border: none;
     background-color: transparent;
+    color: $text-color-blue;
+    font-size: 16px;
+    font-weight: 700;
     transition: all 0.5s ease-out;
     p {
       font-size: 14px;
@@ -86,9 +89,10 @@ body {
       font-weight: 700;
     }
     &:hover {
-      padding: 8px 10px;
-      border-radius: 6px;
-      background-color: #00a0e3;
+      // padding: 8px 10px;
+      // border-radius: 6px;
+      // background-color: #00a0e3;
+      color: #00a0e3;
     }
   }
   &__cta {

@@ -43,7 +43,7 @@ const MainPage = () => {
               <div>Contacts</div>
             </a>
             <button className="button button__login" onClick={handleLoginClick}>
-              <p>Login</p>
+              Login
             </button>
             <button className="button button__cta" onClick={handleButtonClick}>
               Try for free
