@@ -78,22 +78,22 @@ const LoginForm: React.FC = () => {
       });
   };
 
-  useEffect(() => {
-    const check = localStorage.getItem("buttonClick");
-    console.log("CHECK", check);
-    if (context.isLandingHide && check === "tryForFree") {
-      console.log("Hello");
-      onFinish({ username: "pilot", password: "pilot_user" });
-    }
-  }, []);
-
   // useEffect(() => {
-  //   if (!context.login && !context.isOpenLogin) {
+  //   const check = localStorage.getItem("buttonClick");
+  //   console.log("CHECK", check);
+  //   if (context.isLandingHide && check === "tryForFree") {
+  //     console.log("Hello");
   //     onFinish({ username: "pilot", password: "pilot_user" });
   //   }
-
-  //   return console.log("SEND");
   // }, [onFinish]);
+
+  useEffect(() => {
+    if (context.isLandingHide && !!localStorage.getItem("buttonClick")) {
+      onFinish({ username: "pilot", password: "pilot_user" });
+    }
+
+    return console.log("SEND");
+  }, [onFinish]);
 
   return (
     <div className="login-page">
@@ -178,3 +178,11 @@ const LoginForm: React.FC = () => {
 };
 
 export default LoginForm;
+
+//  useEffect(() => {
+//     if (!context.login && !context.isOpenLogin) {
+//       onFinish({ username: "pilot", password: "pilot_user" });
+//     }
+
+//     return console.log("SEND");
+//   }, [onFinish]);
