@@ -302,7 +302,11 @@ const Connections = () => {
         size="middle"
       />
       {isEditingDatabase && (
-        <ModalClickHouse dataForEditDatabase={dataForEditDatabase} isUpdate />
+        <ModalClickHouse
+          dataForEditDatabase={dataForEditDatabase}
+          isUpdate
+          click="pilot"
+        />
       )}
       {/* {!isVisibleDatabase && (
         <div

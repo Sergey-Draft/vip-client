@@ -12,7 +12,7 @@ import {
   updateConnections,
 } from "../../redux/action-creators/connections";
 
-const ModalClickHouse = ({ dataForEditDatabase, isUpdate }: any) => {
+const ModalClickHouse = ({ dataForEditDatabase, isUpdate, click }: any) => {
   const [isModalOpen, setIsModalOpen] = useState(true);
   const [formData, setFormData] = useState<null | Record<string, unknown>>(
     null
@@ -87,6 +87,7 @@ const ModalClickHouse = ({ dataForEditDatabase, isUpdate }: any) => {
         <FormClickHouse
           dataConnection={dataConnection}
           dataForEditDatabase={dataForEditDatabase}
+          click={click}
         />
       </div>
     </Modal>

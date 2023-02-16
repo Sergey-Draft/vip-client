@@ -16,11 +16,13 @@ import { CLICKHOUSE } from "../../helpers/ConnectorTypes";
 interface FormClickHouseType {
   dataConnection: (data: any) => void;
   dataForEditDatabase: any;
+  click: string;
 }
 
 const FormClickHouse = ({
   dataConnection,
   dataForEditDatabase,
+  click,
 }: FormClickHouseType) => {
   const [answerTest, setAnswerTest] = useState<boolean>(false);
 
@@ -54,20 +56,17 @@ const FormClickHouse = ({
       },
     };
 
-    // const result = {
-    //   connector_type: "clickhouse",
-    //   ...values,
-    // };
     dataConnection(result);
     dispatch(testConnections(result));
     setAnswerTest(true);
-
-    console.log("test connection result", result);
   };
 
   const onFinishFailed = (errorInfo: any) => {
     console.log("Failed:", errorInfo);
   };
+
+  const pilotUser = localStorage.getItem("acrm-vip-user");
+  console.log("pilotUser", pilotUser);
 
   return (
     <Form
@@ -139,9 +138,15 @@ const FormClickHouse = ({
         <Input.Password />
       </Form.Item>
       <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
-        <Button type="primary" htmlType="submit">
-          Test connection
-        </Button>
+        {click === "pilot" || pilotUser === "pilot" ? (
+          <Button type="primary" htmlType="submit" disabled>
+            Test connection
+          </Button>
+        ) : (
+          <Button type="primary" htmlType="submit">
+            Test connection
+          </Button>
+        )}
       </Form.Item>
       {answerTest && (
         <div className="text__form">{`Answer from server:  ${answer}`}</div>
