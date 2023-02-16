@@ -12,6 +12,7 @@ import { testConnections } from "../../redux/action-creators/connections";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import "./FormClickHouse.scss";
 import { CLICKHOUSE } from "../../helpers/ConnectorTypes";
+import { pilotUser } from "../../helpers/Constants";
 
 interface FormClickHouseType {
   dataConnection: (data: any) => void;
@@ -64,9 +65,6 @@ const FormClickHouse = ({
   const onFinishFailed = (errorInfo: any) => {
     console.log("Failed:", errorInfo);
   };
-
-  const pilotUser = localStorage.getItem("acrm-vip-user");
-  console.log("pilotUser", pilotUser);
 
   return (
     <Form

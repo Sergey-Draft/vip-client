@@ -18,20 +18,16 @@ const ModalClickHouse = ({ dataForEditDatabase, isUpdate, click }: any) => {
     null
   );
 
-  console.log("isUpdate >>>>>>>>", isUpdate);
-
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const handleOk = () => {
     setIsModalOpen(false);
 
     dispatch(sendConnections(formData));
-    console.log("SEND TO SERVER", formData);
   };
 
   const handleUpdate = () => {
     setIsModalOpen(false);
-    console.log("UPDATE");
     dispatch(updateConnections(formData));
   };
 

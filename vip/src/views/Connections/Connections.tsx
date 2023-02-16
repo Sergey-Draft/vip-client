@@ -461,7 +461,11 @@ const Connections = () => {
         size="middle"
       />
       {isEditingQuery && (
-        <ModalQuery dataForEditQuery={dataForEditQuery} isUpdate />
+        <ModalQuery
+          dataForEditQuery={dataForEditQuery}
+          isUpdate
+          click="pilot"
+        />
       )}
       {/* <div
         style={{
