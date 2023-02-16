@@ -284,56 +284,28 @@ const MessageSender: React.FC = () => {
             {" "}
             <div className="sender-logo">
               {" "}
-              <img
-                src={mailChimpLogo}
-                alt="mailChimpLogo"
-                style={{
-                  height: "100%",
-                  filter: "grayscale(1)",
-                  opacity: "0.6",
-                }}
-              />{" "}
+              <img src={mailChimpLogo} alt="mailChimpLogo" />{" "}
             </div>
           </Checkbox>
           <Checkbox value="jivosite" key="jivosite">
             <div className="sender-logo">
               {" "}
-              <img
-                src={jivochatLogo}
-                alt="jivosite"
-                style={{
-                  height: "100%",
-                  filter: "grayscale(1)",
-                  opacity: "0.6",
-                }}
-              />{" "}
+              <img src={jivochatLogo} alt="jivosite" />{" "}
             </div>
           </Checkbox>
           <Checkbox value="database" key="clickhouse">
             <div className="sender-logo">
-              <img
-                src={clickhouseLogo}
-                alt="clickhouse"
-                style={{ filter: "grayscale(1)", opacity: "0.6" }}
-              />{" "}
+              <img src={clickhouseLogo} alt="clickhouse" />{" "}
             </div>
           </Checkbox>
           <Checkbox value="intercom" key="intercom">
             <div className="sender-logo">
-              <img
-                src={intercomLogo}
-                alt="intercom"
-                style={{ filter: "grayscale(1)", opacity: "0.6" }}
-              />{" "}
+              <img src={intercomLogo} alt="intercom" />{" "}
             </div>
           </Checkbox>
           <Checkbox value="telegram" key="telegram">
             <div className="sender-logo">
-              <img
-                src={telegramLogo}
-                alt="telegram"
-                style={{ filter: "grayscale(1)", opacity: "0.6" }}
-              />{" "}
+              <img src={telegramLogo} alt="telegram" />{" "}
             </div>
           </Checkbox>
         </Checkbox.Group>
