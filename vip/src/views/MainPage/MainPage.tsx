@@ -9,6 +9,11 @@ import greyBg from "../../assets/img/gr-bg.png";
 import freeIcon from "../../assets/icons/free.png";
 import starIcon from "../../assets/icons/star-outline.png";
 import corporate from "../../assets/icons/corporate.png";
+import mySql from "../../assets/icons/MySQL.png";
+import oracle from "../../assets/icons/Oracle.png";
+import postgres from "../../assets/icons/Postgres.png";
+import restApi from "../../assets/icons/rest-api.png";
+import amazon from "../../assets/icons/Amazon.png";
 import { Context } from "../../helpers/Context";
 
 const MainPage = () => {
@@ -133,26 +138,39 @@ const MainPage = () => {
       <section className="integration">
         <div className="container">
           <h2 className="title title__integration">Your integrations</h2>
-          <div className="wrapper wrapper__integration">
-            <div className="description description__integration">
-              The integration of our product with databases and instant
-              messengers makes it convenient to use and personalizes your work.
+          <div className="description description__integration">
+            The integration of our product with databases and instant messengers
+            makes it convenient to use and personalizes your work.
+          </div>
+          <div className="integration__icons">
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
+                <img src={mySql} alt="MySQL" />
+                <span>MySQL</span>
+              </div>
             </div>
-            <div className="integration__icons">
-              <div className="integration__icons_img">
-                <p>ClickHouse</p>
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
+                <img src={oracle} alt="Oracle" />
+                <span>Oracle</span>
               </div>
-              <div className="integration__icons_img">
-                <p>Jivosite</p>
+            </div>
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
+                <img src={amazon} alt="Amazon Athena" />
+                <span>Amazon Athena</span>
               </div>
-              <div className="integration__icons_img">
-                <p>BigQuery</p>
+            </div>
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
+                <img src={postgres} alt="PostgreSQL" />
+                <span>PostgreSQL</span>
               </div>
-              <div className="integration__icons_img">
-                <p>MailChimp</p>
-              </div>
-              <div className="integration__icons_img">
-                <p>Telegram</p>
+            </div>
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
+                <img src={restApi} alt="rest-api" />
+                <span>REST API</span>
               </div>
             </div>
           </div>
