@@ -1,23 +1,17 @@
 /* eslint-disable react/jsx-no-comment-textnodes */
 import { Steps } from "intro.js-react";
-import Joyride from "react-joyride";
 import "intro.js/introjs.css";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./UserCheckList.scss";
-import { CheckOutlined } from "@ant-design/icons";
 import hostedPlayersTutorial from "../../assets/gif/hosted.gif";
+import checkIcon from "../../assets/icons/checkIcon.svg";
 
 const UserCheckList = () => {
   const navigate = useNavigate();
 
   const [isLoaded, setIsLoaded] = React.useState(false);
 
-  // React.useEffect(() => {
-  //     setIsLoaded(true);
-  // }, []);
-
-  const tableActionSelector = document.getElementsByClassName("table-actions");
 
   const stepsAllPlayers = [
     {
@@ -72,7 +66,7 @@ const UserCheckList = () => {
   const options = {
     showProgress: true,
     showBullets: true,
-    exitOnOverlayClick: true,
+    exitOnOverlayClick: false,
     exitOnEsc: true,
     nextLabel: "Next",
     prevLabel: "Prev",
@@ -81,19 +75,20 @@ const UserCheckList = () => {
     doneLabel: "Done",
     overlayOpacity: 0.5,
     overlayColor: "#000",
-    showStepNumbers: true,
+    // showStepNumbers: true,
     keyboardNavigation: true,
     scrollToElement: true,
     helperElementPadding: 10,
     showButtons: true,
     hideNext: false,
+    // hintAnimation: true
   };
 
   const onExit = () => {
     setEnabled(false);
   };
 
-  const onStart = () => {
+  const onIntroStart = () => {
     setEnabled(true);
   };
 
@@ -101,51 +96,55 @@ const UserCheckList = () => {
     setCheclist(!checklist);
   };
 
+
+  const startIntroEvent = (itemID: string) => {
+    if (itemID === "1") {
+      navigate(`/app/players`, {
+        replace: true,
+      });
+      setCheclist(false);
+      setTimeout(() => {
+        setInitialSteps(stepsAllPlayers);
+        onIntroStart();
+        setIsLoaded(true);
+        console.log("TIMER");
+      }, 1300);
+    }
+    if (itemID === "2") {
+      setInitialSteps(empty);
+      setIsLoaded(true);
+      onIntroStart();
+      setCheclist(false);
+    }
+    if (itemID === "3") {
+      navigate(`/app/players-manager`, {
+        replace: true,
+      });
+      setInitialSteps(stepsHosted);
+      setIsLoaded(true);
+      onIntroStart();
+      setCheclist(false);
+    }
+    if (itemID === "4") {
+      setInitialSteps(empty);
+      setIsLoaded(true);
+      onIntroStart();
+      setCheclist(false);
+    }
+
+  }
+
   const itemHandler = (e: React.MouseEvent<HTMLLIElement, MouseEvent>) => {
     console.log(e.currentTarget.id);
     console.log(completed);
-    //  const { id } = e.currentTarget.id
-    // if (completed.includes(e.currentTarget.id.toString())) {
-    //   console.log("hey", completed.length);
-    //   setCompleted([
-    //     ...completed.filter((el: any) => el !== e.currentTarget.id.toString()),
-    //   ]);
-    //   console.log(completed);
-    // } else {
     if (completed.includes(e.currentTarget.id.toString())) {
+      startIntroEvent(e.currentTarget.id)
       return;
     }
     console.log("push", completed.length);
     setCompleted([...completed, e.currentTarget.id]);
     console.log(completed);
-    // }
-
-    if (e.currentTarget.id === "1") {
-      navigate(`/app/players`, {
-        replace: true,
-      });
-      setTimeout(() => {
-        setInitialSteps(stepsAllPlayers);
-        setEnabled(true);
-        setCheclist(false);
-        setIsLoaded(true);
-        console.log("TIMER");
-      }, 2000);
-    }
-    if (e.currentTarget.id === "3") {
-      navigate(`/app/players-manager`, {
-        replace: true,
-      });
-      setInitialSteps(stepsHosted);
-    }
-    setEnabled(true);
-    setCheclist(false);
-
-    if (e.currentTarget.id === "2" || e.currentTarget.id === "4") {
-      setInitialSteps(empty);
-      setEnabled(true);
-      setCheclist(false);
-    }
+    startIntroEvent(e.currentTarget.id)
   };
 
   return (
@@ -154,16 +153,14 @@ const UserCheckList = () => {
         <Steps
           enabled={enabled}
           steps={initialSteps}
-          // run={enabled}
           initialStep={initialStep}
           onExit={onExit}
           options={options}
-          // onBeforeChange = {(nextStepIndex) => { if (nextStepIndex === 1) {const element: HTMLElement = document.querySelector('.anticon anticon-team ant-menu-item-icon') as HTMLElement;
-          // element.click(); console.log(nextStepIndex)}}}
         />
       )}
 
       <div className="beacon" onClick={checklistHandler} role="presentation">
+        <img src={checkIcon} alt="checkImg" width="30px" height="30px" style={{ color: "white" }} />
         <div className="label">Get started</div>
         <div className="badge">{4 - completed.length}</div>
       </div>
@@ -184,9 +181,8 @@ const UserCheckList = () => {
                   <span
                     className="progress-bar-complete"
                     style={{
-                      width: `${
-                        completed.length ? (completed.length / 4) * 100 : 0
-                      }%`,
+                      width: `${completed.length ? (completed.length / 4) * 100 : 0
+                        }%`,
                       backgroundColor: "rgb(92, 92, 255)",
                     }}
                   />
@@ -217,7 +213,7 @@ const UserCheckList = () => {
               >
                 <div>
                   <span className="checkmark">
-                  {completed.includes("2") && "✓"}  <span>2</span>
+                    {completed.includes("2") && "✓"}  <span>2</span>
                   </span>
                   <p>Choose a plan</p>
                 </div>
@@ -230,7 +226,7 @@ const UserCheckList = () => {
               >
                 <div>
                   <span className="checkmark">
-                  {completed.includes("3") && "✓"}  <span>3</span>
+                    {completed.includes("3") && "✓"}  <span>3</span>
                   </span>
                   <p>Hosted players tutorial video</p>
                 </div>
@@ -243,7 +239,7 @@ const UserCheckList = () => {
               >
                 <div>
                   <span className="checkmark">
-                  {completed.includes("4") && "✓"}  <span>4</span>
+                    {completed.includes("4") && "✓"}  <span>4</span>
                   </span>
                   <p>Choose a plan</p>
                 </div>
