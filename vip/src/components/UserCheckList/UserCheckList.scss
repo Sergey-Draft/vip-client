@@ -59,6 +59,14 @@
     color: white;
   }
 
+  .beacon img {
+    font-weight: 700;
+    margin-right: 0.5rem;
+    fill: #ffffff;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
   .beacon .label {
     font-weight: 700;
     display: inline-block;
@@ -312,7 +320,7 @@
     cursor: pointer;
   }
   .checklist-main .checklist-body .item p {
-    margin-bottom: 0;
+    margin: 0;
     width: 240px;
   }
   .checklist-main .checklist-body .item.completed p {
