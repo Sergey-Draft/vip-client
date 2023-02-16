@@ -287,7 +287,11 @@ const MessageSender: React.FC = () => {
               <img
                 src={mailChimpLogo}
                 alt="mailChimpLogo"
-                style={{ height: "100%" }}
+                style={{
+                  height: "100%",
+                  filter: "grayscale(1)",
+                  opacity: "0.6",
+                }}
               />{" "}
             </div>
           </Checkbox>
@@ -297,23 +301,39 @@ const MessageSender: React.FC = () => {
               <img
                 src={jivochatLogo}
                 alt="jivosite"
-                style={{ height: "100%" }}
+                style={{
+                  height: "100%",
+                  filter: "grayscale(1)",
+                  opacity: "0.6",
+                }}
               />{" "}
             </div>
           </Checkbox>
           <Checkbox value="database" key="clickhouse">
             <div className="sender-logo">
-              <img src={clickhouseLogo} alt="clickhouse" />{" "}
+              <img
+                src={clickhouseLogo}
+                alt="clickhouse"
+                style={{ filter: "grayscale(1)", opacity: "0.6" }}
+              />{" "}
             </div>
           </Checkbox>
           <Checkbox value="intercom" key="intercom">
             <div className="sender-logo">
-              <img src={intercomLogo} alt="intercom" />{" "}
+              <img
+                src={intercomLogo}
+                alt="intercom"
+                style={{ filter: "grayscale(1)", opacity: "0.6" }}
+              />{" "}
             </div>
           </Checkbox>
           <Checkbox value="telegram" key="telegram">
             <div className="sender-logo">
-              <img src={telegramLogo} alt="telegram" />{" "}
+              <img
+                src={telegramLogo}
+                alt="telegram"
+                style={{ filter: "grayscale(1)", opacity: "0.6" }}
+              />{" "}
             </div>
           </Checkbox>
         </Checkbox.Group>
