@@ -212,21 +212,6 @@ const MessageSender: React.FC = () => {
   const titleTabs: TabsProps["items"] = [
     {
       key: "1",
-      label: `Player's information`,
-      children: [
-        <div className="card-message-page-wrapper">
-          {location.state ? (
-            Object.keys(location.state).map((keyItem) => (
-              <CardMessagePage keyItem={keyItem} items={location.state} />
-            ))
-          ) : (
-            <p>Player not selected</p>
-          )}
-        </div>,
-      ],
-    },
-    {
-      key: "2",
       label: `Last messages`,
       children: [
         <div className="list-item-user__container">
@@ -238,6 +223,21 @@ const MessageSender: React.FC = () => {
               date={item.date}
             />
           ))}
+        </div>,
+      ],
+    },
+    {
+      key: "2",
+      label: `Player's information`,
+      children: [
+        <div className="card-message-page-wrapper">
+          {location.state ? (
+            Object.keys(location.state).map((keyItem) => (
+              <CardMessagePage keyItem={keyItem} items={location.state} />
+            ))
+          ) : (
+            <p>Player not selected</p>
+          )}
         </div>,
       ],
     },
