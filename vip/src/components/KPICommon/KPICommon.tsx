@@ -81,7 +81,7 @@ const KPICommon: React.FC<StatisticsTypes> = ({ users }) => {
     <div>
       {" "}
       <div className="table-wrapper">
-        <div className="table-name">Charts</div>
+        <div className="table-name">Daily KPI</div>
         <div className="table-container">
           {loading ? <Spin style={{ width: "100%" }} /> : <Line {...config} />}{" "}
         </div>
