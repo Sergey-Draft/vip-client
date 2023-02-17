@@ -244,6 +244,7 @@ body {
         flex-direction: column;
         align-items: center;
         height: 150px;
+        transition: all 0.5 ease-out;
         img {
           margin: auto 0;
           filter: grayscale(1);
@@ -252,7 +253,7 @@ body {
           max-height: 100%;
           vertical-align: middle;
           border-style: none;
-          transition: all 0.2 ease-out;
+          transition: all 0.3s ease-out;
           &:hover {
             filter: grayscale(0);
             opacity: 1;
