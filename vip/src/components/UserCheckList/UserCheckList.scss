@@ -122,6 +122,16 @@
     cursor: default;
     color: #555555;
   }
+
+  .checklist-main .checklist-header .checklist-hide-btn {
+    text-align: right;   
+  }
+
+  .checklist-main .checklist-header .checklist-hide-btn img:hover {
+    cursor: pointer;
+  }
+
+
   .checklist-main .checklist-header.checklist-congrats {
     position: relative;
     background-color: #eeeeee;
@@ -420,33 +430,29 @@
     color: #555555;
     bottom: 1px;
   }
-  .checklist-main .checklist-body .item .checkmark > span.sequential-label {
-    display: inline-block;
-  }
-  .checklist-main .checklist-body .item .checkmark > svg {
-    display: none;
-  }
   .checklist-main .checklist-footer {
-    position: relative;
-    height: 100%;
     display: flex;
-    align-items: flex-end;
-    flex-direction: column;
-    margin: 4px 20px 4px 0;
+    flex-direction: row;
+    justify-content: flex-start;
+    margin: 15px
   }
-  .checklist-main .checklist-footer .skip-link, .checklist-main .checklist-footer .powered-by-appcues {
-    width: auto;
-    font-size: 0.875em;
-    color: rgba(0, 0, 0, 0.4);
-    cursor: pointer;
+
+  .checklist-reset-btn {
     font-style: italic;
+    cursor: pointer;
+    color: rgb(153, 153, 153);
   }
-  .checklist-main .powered-by-appcues:hover {
-    color: #0D2C6D;
-  }
 
 
 
+
+
+
+  // --------
   .myTooltipClass {
     max-width: none;
   }
+
+
+
+

@@ -156,7 +156,7 @@
 
 .sender-logo {
   width: 50px;
-  margin-right: 5%;
+  // margin-right: 5%;
   align-items: center !important;
   height: auto;
 }
@@ -174,6 +174,19 @@
     filter: grayscale(0);
     opacity: 1;
   }
+}
+
+.sender-logo img.checked {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+.chat-messengers .ant-checkbox-group .ant-checkbox-wrapper .ant-checkbox {
+  opacity: 0!important;
+}
+
+.chat-messengers .ant-checkbox-group .ant-checkbox-wrapper {
+  margin-inline-start: 0;
 }
 
 .ant-checkbox-wrapper {
