@@ -35,7 +35,6 @@ const LoginForm: React.FC = () => {
   };
 
   const handleCancel = () => {
-    console.log("Clicked cancel button");
     localStorage.removeItem("description");
     localStorage.removeItem("buttonClick");
     setContext({ ...context, isLandingHide: null });
@@ -54,13 +53,11 @@ const LoginForm: React.FC = () => {
   const setUserToStorage = () => {};
 
   const onFinish = (values: any) => {
-    console.log("Received values of form: ", values);
     localStorage.setItem("acrm-vip-user", JSON.stringify(values.username));
     localStorage.setItem(
       "acrm-vip-user-password",
       JSON.stringify(values.password)
     );
-    // localStorage.setItem("isLanding", JSON.stringify(false));
 
     const loginPayload = new FormData();
     loginPayload.append("username", values.username);
@@ -69,10 +66,9 @@ const LoginForm: React.FC = () => {
     loginAPI
       .AuthMe(loginPayload)
       .then((response: any) => {
-        console.log("TOKEN >>>>", response.data.access_token);
         const token = response.data.access_token;
         setJwtTokenToStorage(token);
-        // console.log('from storage now', JSON.parse(getJwtTokenFromStorage() || ""))
+
         setAuthToken(token);
         // dispatch(fetchEntities())
         navigate("/app");
