@@ -14,6 +14,16 @@ import oracle from "../../assets/icons/Oracle.png";
 import postgres from "../../assets/icons/Postgres.png";
 import restApi from "../../assets/icons/rest-api.png";
 import amazon from "../../assets/icons/Amazon.png";
+import telegram from "../../assets/icons/Telegram-icon.png";
+import bigQuery from "../../assets/icons/BigQuery.png";
+import clickHouse from "../../assets/icons/clickhouse.png";
+import mailchimp from "../../assets/icons/mailchimp.webp";
+import intercom from "../../assets/icons/intercom.webp";
+import jivosite from "../../assets/icons/jivosite.jpg";
+import googleDataProc from "../../assets/icons/Google-Data-Proc.png";
+import googleCloudStackdriver from "../../assets/icons/Google-Cloud-Stackdriver.png";
+import pagerDuty from "../../assets/icons/PagerDuty.png";
+import mongoDB from "../../assets/icons/MongoDB.png";
 import { Context } from "../../helpers/Context";
 
 const MainPage = () => {
@@ -145,6 +155,36 @@ const MainPage = () => {
           <div className="integration__icons">
             <div className="integration__icons__card">
               <div className="integration__icons__card__wrap">
+                <img src={telegram} alt="Telegram" />
+                <span>Telegram</span>
+              </div>
+            </div>
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
+                <img src={bigQuery} alt="BigQuery" />
+                <span>BigQuery</span>
+              </div>
+            </div>
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
+                <img src={clickHouse} alt="clickHouse" />
+                <span>ClickHouse</span>
+              </div>
+            </div>
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
+                <img src={mailchimp} alt="Mailchimp" />
+                <span>Mailchimp</span>
+              </div>
+            </div>
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
+                <img src={intercom} alt="intercomi" />
+                <span>Intercom</span>
+              </div>
+            </div>
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
                 <img src={mySql} alt="MySQL" />
                 <span>MySQL</span>
               </div>
@@ -171,6 +211,39 @@ const MainPage = () => {
               <div className="integration__icons__card__wrap">
                 <img src={restApi} alt="rest-api" />
                 <span>REST API</span>
+              </div>
+            </div>
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
+                <img src={jivosite} alt="jivosite" />
+                <span>Jivosite</span>
+              </div>
+            </div>
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
+                <img src={googleDataProc} alt="Google-data-proc" />
+                <span>Google Data Proc</span>
+              </div>
+            </div>
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
+                <img
+                  src={googleCloudStackdriver}
+                  alt="Google-Cloud-Stackdriver"
+                />
+                <span>Google Cloud Stackdriver</span>
+              </div>
+            </div>
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
+                <img src={pagerDuty} alt="pagerDuty" />
+                <span>PagerDuty</span>
+              </div>
+            </div>
+            <div className="integration__icons__card">
+              <div className="integration__icons__card__wrap">
+                <img src={mongoDB} alt="mongoDB" />
+                <span>MongoDB</span>
               </div>
             </div>
           </div>

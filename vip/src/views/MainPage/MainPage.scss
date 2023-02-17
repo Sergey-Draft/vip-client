@@ -231,7 +231,9 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     &__card {
+      margin-top: 15px;
       display: flex;
       border: solid 1px #cbcbcb;
       border-radius: 5px;
@@ -253,6 +255,7 @@ body {
           transition: all 0.2 ease-out;
           &:hover {
             filter: grayscale(0);
+            opacity: 1;
           }
         }
         span {
