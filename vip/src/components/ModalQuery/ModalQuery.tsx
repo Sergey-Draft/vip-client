@@ -20,7 +20,6 @@ import {
 } from "../../redux/action-creators/connections";
 
 import "./ModalQuery.scss";
-import { pilotUser } from "../../helpers/Constants";
 
 const optionsFunction = [
   {

@@ -81,6 +81,12 @@ const Connections = () => {
   //   error: "",
   // });
 
+  const pilotUser: string | null = JSON.parse(
+    localStorage.getItem("acrm-vip-user") as string
+  );
+
+  console.log("pilotUser >>>>>>>>>>>>>>", pilotUser);
+
   const location = useLocation();
 
   console.log("data", data);
@@ -138,8 +144,6 @@ const Connections = () => {
     // setIsUpdate((prev) => !prev);
     // setIsUpdate(true);
 
-    console.log("EDITING >>>>>>>>>>>>>>", record.connector_type);
-
     if (record.connector_type === CLICKHOUSE) {
       setIsEditingDatabase((prev) => !prev);
       // setIsEditModalClickHouse((prev) => !prev);
@@ -175,17 +179,28 @@ const Connections = () => {
       title: "Actions",
       render: (record) => (
         <>
-          <EditOutlined
-            onClick={() => {
-              onEditDatabase(record);
-            }}
-          />
-          <Popconfirm
-            title="Sure to delete?"
-            onConfirm={() => onDeleteDatabase(record)}
-          >
-            <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} />
-          </Popconfirm>
+          {pilotUser === "pilot" ? (
+            <EditOutlined />
+          ) : (
+            <EditOutlined
+              onClick={() => {
+                onEditDatabase(record);
+              }}
+            />
+          )}
+          {pilotUser === "pilot" ? (
+            <DeleteOutlined
+              style={{ color: "red", marginLeft: "10px" }}
+              disabled
+            />
+          ) : (
+            <Popconfirm
+              title="Sure to delete?"
+              onConfirm={() => onDeleteDatabase(record)}
+            >
+              <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} />
+            </Popconfirm>
+          )}
         </>
       ),
     },
@@ -227,17 +242,28 @@ const Connections = () => {
       title: "Actions",
       render: (record) => (
         <>
-          <EditOutlined
-            onClick={() => {
-              onEditQuery(record);
-            }}
-          />
-          <Popconfirm
-            title="Sure to delete?"
-            onConfirm={() => onDeleteQuery(record)}
-          >
-            <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} />
-          </Popconfirm>
+          {pilotUser === "pilot" ? (
+            <EditOutlined />
+          ) : (
+            <EditOutlined
+              onClick={() => {
+                onEditQuery(record);
+              }}
+            />
+          )}
+          {pilotUser === "pilot" ? (
+            <DeleteOutlined
+              style={{ color: "red", marginLeft: "10px" }}
+              disabled
+            />
+          ) : (
+            <Popconfirm
+              title="Sure to delete?"
+              onConfirm={() => onDeleteQuery(record)}
+            >
+              <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} />
+            </Popconfirm>
+          )}
         </>
       ),
     },
@@ -249,8 +275,6 @@ const Connections = () => {
 
   const handleModalClick = () => {
     setShowModal((prev) => !prev);
-    console.log("Modal clicked >>>>>>>>>>>>>>>");
-    // setDataForEditDatabase("");
   };
 
   const handleOpenModalClick = () => {
@@ -308,23 +332,6 @@ const Connections = () => {
           click="pilot"
         />
       )}
-      {/* {!isVisibleDatabase && (
-        <div
-          style={{
-            marginTop: "20px",
-            display: "flex",
-            justifyContent: "flex-start",
-            alignItems: "center",
-          }}
-        >
-          <Title level={4} style={{ margin: "10px" }}>
-            New connection
-          </Title>
-          <Button type="primary" onClick={handleClick}>
-            Add connection
-          </Button>
-        </div>
-      )} */}
       {isVisibleDatabase && (
         <div>
           <div>

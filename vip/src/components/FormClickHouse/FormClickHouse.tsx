@@ -12,7 +12,7 @@ import { testConnections } from "../../redux/action-creators/connections";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import "./FormClickHouse.scss";
 import { CLICKHOUSE } from "../../helpers/ConnectorTypes";
-import { pilotUser } from "../../helpers/Constants";
+// import { pilotUser } from "../../helpers/Constants";
 
 interface FormClickHouseType {
   dataConnection: (data: any) => void;
@@ -30,6 +30,10 @@ const FormClickHouse = ({
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const { answer } = useTypedSelector((state) => state.connections);
+
+  const pilotUser: string | null = JSON.parse(
+    localStorage.getItem("acrm-vip-user") as string
+  );
 
   console.log("dataForEditDatabase", dataForEditDatabase);
 
@@ -136,15 +140,9 @@ const FormClickHouse = ({
         <Input.Password />
       </Form.Item>
       <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
-        {click === "pilot" || pilotUser === "pilot" ? (
-          <Button type="primary" htmlType="submit" disabled>
-            Test connection
-          </Button>
-        ) : (
-          <Button type="primary" htmlType="submit">
-            Test connection
-          </Button>
-        )}
+        <Button type="primary" htmlType="submit">
+          Test connection
+        </Button>
       </Form.Item>
       {answerTest && (
         <div className="text__form">{`Answer from server:  ${answer}`}</div>
