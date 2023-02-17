@@ -85,8 +85,6 @@ const Connections = () => {
     localStorage.getItem("acrm-vip-user") as string
   );
 
-  console.log("pilotUser >>>>>>>>>>>>>>", pilotUser);
-
   const location = useLocation();
 
   console.log("data", data);

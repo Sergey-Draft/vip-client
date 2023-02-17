@@ -38,6 +38,10 @@ const ManagementUsers = () => {
   const { roles } = useTypedSelector((state) => state.unique);
   const { password } = useTypedSelector((state) => state.managementUsers);
 
+  const pilotUser: string | null = JSON.parse(
+    localStorage.getItem("acrm-vip-user") as string
+  );
+
   const newRoles = roles.map((role) => ({
     value: role.value,
     label: role.label.charAt(0).toUpperCase() + role.label.slice(1),
@@ -98,10 +102,16 @@ const ManagementUsers = () => {
     {
       title: "Actions",
       render: (record) => (
-        <DeleteOutlined
-          style={{ color: "red", marginLeft: "10px" }}
-          onClick={() => openModalDelete(record)}
-        />
+        <div>
+          {pilotUser === "pilot" ? (
+            <DeleteOutlined style={{ color: "red", marginLeft: "10px" }} />
+          ) : (
+            <DeleteOutlined
+              style={{ color: "red", marginLeft: "10px" }}
+              onClick={() => openModalDelete(record)}
+            />
+          )}
+        </div>
       ),
     },
   ];
@@ -177,9 +187,15 @@ const ManagementUsers = () => {
           onChange={handleSelectRoleChange}
           className="select"
         />
-        <Button type="primary" onClick={handleClick}>
-          Add user
-        </Button>
+        {pilotUser === "pilot" ? (
+          <Button type="primary" onClick={handleClick} disabled>
+            Add user
+          </Button>
+        ) : (
+          <Button type="primary" onClick={handleClick}>
+            Add user
+          </Button>
+        )}
       </div>
       <Table
         columns={columns}
