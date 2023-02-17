@@ -1,3 +1,5 @@
+/* eslint-disable react/require-default-props */
+/* eslint-disable no-nested-ternary */
 /* eslint-disable react/prop-types */
 /* eslint-disable consistent-return */
 import React, { useState, useEffect } from "react";
@@ -18,6 +20,7 @@ import {
 } from "../../redux/action-creators/connections";
 
 import "./ModalQuery.scss";
+import { pilotUser } from "../../helpers/Constants";
 
 const optionsFunction = [
   {
@@ -51,11 +54,13 @@ type ModalClickHouseType = {
       }
     | undefined;
   isUpdate: boolean;
+  click?: string;
 };
 
 const ModalClickHouse = ({
   dataForEditQuery,
   isUpdate,
+  click,
 }: ModalClickHouseType) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
   const [inputValue, setInputValue] = useState<string>("");
@@ -70,9 +75,9 @@ const ModalClickHouse = ({
     (state) => state.connections
   );
 
-  const listServerConnections = data.connections;
+  console.log("click", click);
 
-  console.log("dataForEditQuery >>>>>>", dataForEditQuery);
+  const listServerConnections = data.connections;
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 

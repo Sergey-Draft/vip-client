@@ -212,21 +212,6 @@ const MessageSender: React.FC = () => {
   const titleTabs: TabsProps["items"] = [
     {
       key: "1",
-      label: `Player's information`,
-      children: [
-        <div className="card-message-page-wrapper">
-          {location.state ? (
-            Object.keys(location.state).map((keyItem) => (
-              <CardMessagePage keyItem={keyItem} items={location.state} />
-            ))
-          ) : (
-            <p>Player not selected</p>
-          )}
-        </div>,
-      ],
-    },
-    {
-      key: "2",
       label: `Last messages`,
       children: [
         <div className="list-item-user__container">
@@ -238,6 +223,21 @@ const MessageSender: React.FC = () => {
               date={item.date}
             />
           ))}
+        </div>,
+      ],
+    },
+    {
+      key: "2",
+      label: `Player's information`,
+      children: [
+        <div className="card-message-page-wrapper">
+          {location.state ? (
+            Object.keys(location.state).map((keyItem) => (
+              <CardMessagePage keyItem={keyItem} items={location.state} />
+            ))
+          ) : (
+            <p>Player not selected</p>
+          )}
         </div>,
       ],
     },
@@ -284,21 +284,13 @@ const MessageSender: React.FC = () => {
             {" "}
             <div className="sender-logo">
               {" "}
-              <img
-                src={mailChimpLogo}
-                alt="mailChimpLogo"
-                style={{ height: "100%" }}
-              />{" "}
+              <img src={mailChimpLogo} alt="mailChimpLogo" />{" "}
             </div>
           </Checkbox>
           <Checkbox value="jivosite" key="jivosite">
             <div className="sender-logo">
               {" "}
-              <img
-                src={jivochatLogo}
-                alt="jivosite"
-                style={{ height: "100%" }}
-              />{" "}
+              <img src={jivochatLogo} alt="jivosite" />{" "}
             </div>
           </Checkbox>
           <Checkbox value="database" key="clickhouse">

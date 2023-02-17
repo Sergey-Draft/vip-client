@@ -12,13 +12,11 @@ import {
   updateConnections,
 } from "../../redux/action-creators/connections";
 
-const ModalClickHouse = ({ dataForEditDatabase, isUpdate }: any) => {
+const ModalClickHouse = ({ dataForEditDatabase, isUpdate, click }: any) => {
   const [isModalOpen, setIsModalOpen] = useState(true);
   const [formData, setFormData] = useState<null | Record<string, unknown>>(
     null
   );
-
-  console.log("isUpdate >>>>>>>>", isUpdate);
 
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
@@ -26,12 +24,10 @@ const ModalClickHouse = ({ dataForEditDatabase, isUpdate }: any) => {
     setIsModalOpen(false);
 
     dispatch(sendConnections(formData));
-    console.log("SEND TO SERVER", formData);
   };
 
   const handleUpdate = () => {
     setIsModalOpen(false);
-    console.log("UPDATE");
     dispatch(updateConnections(formData));
   };
 
@@ -87,6 +83,7 @@ const ModalClickHouse = ({ dataForEditDatabase, isUpdate }: any) => {
         <FormClickHouse
           dataConnection={dataConnection}
           dataForEditDatabase={dataForEditDatabase}
+          click={click}
         />
       </div>
     </Modal>

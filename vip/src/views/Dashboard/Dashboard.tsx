@@ -40,13 +40,21 @@ const Dashboard: React.FC = () => {
 
   return (
     <div>
-      <CardsContainer players={players} />
+      <KPICommon users={players} />
+      {id ? <PersonalChart users={players} id={id} /> : null}
 
       <OutliersTable />
 
-      <KPICommon users={players} />
-      {id ? <PersonalChart users={players} id={id} /> : null}
+      <CardsContainer players={players} />
     </div>
+    // <div>
+    //   <CardsContainer players={players} />
+
+    //   <OutliersTable />
+
+    //   <KPICommon users={players} />
+    //   {id ? <PersonalChart users={players} id={id} /> : null}
+    // </div>
   );
 };
 

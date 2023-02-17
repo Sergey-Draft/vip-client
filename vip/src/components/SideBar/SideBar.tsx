@@ -61,7 +61,7 @@ const SideBar = () => {
       ),
     ]),
     getItem(
-      <NavLink to="/app/message-sender">Messages</NavLink>,
+      <NavLink to="/app/message-sender">User Stories</NavLink>,
       !context.userID
         ? "/app/message-sender"
         : `/app/message-sender/${context.userID}`,
@@ -95,7 +95,7 @@ const SideBar = () => {
         mode="inline"
         items={items}
       />
-          <UserCheckList />
+      <UserCheckList />
     </Sider>
   );
 };
