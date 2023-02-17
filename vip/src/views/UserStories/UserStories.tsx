@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 import React, { useContext, useEffect } from "react";
-import "./MessageSender.scss";
+import "./UserStories.scss";
 import { Button, Checkbox, Spin, Tabs, TabsProps } from "antd";
 import { useLocation, useParams } from "react-router-dom";
 import uuid from "react-uuid";
@@ -24,7 +24,6 @@ import { CheckboxValueType } from "antd/es/checkbox/Group";
 import { ThunkDispatch } from "redux-thunk";
 import { AnyAction } from "redux";
 import { useDispatch } from "react-redux";
-import Icon from "@ant-design/icons/lib/components/Icon";
 import mailChimpLogo from "../../assets/icons/mailchimp.svg";
 import jivochatLogo from "../../assets/icons/jivochat.png";
 import telegramLogo from "../../assets/icons/telegram.svg";
@@ -74,7 +73,7 @@ const iconsForCard = [
   DeploymentUnitOutlined,
 ];
 
-const MessageSender: React.FC = () => {
+const UserStories: React.FC = () => {
   const params = useParams();
   const location = useLocation();
   const { setContext } = useContext(Context);
@@ -93,6 +92,9 @@ const MessageSender: React.FC = () => {
     telegram: "",
     intercom: "",
   };
+
+  // change chats status
+  const [activeChats, setIsActiveChats] = React.useState<any>([]);
 
   const [userHistory, setUserHistory] = React.useState<any[]>([]);
   const [tabKey, setTabKey] = React.useState<any>("intercom");
@@ -120,9 +122,11 @@ const MessageSender: React.FC = () => {
       setUserHistory(
         filteredHistory.sort((a, b) => (a.time > b.time ? 1 : -1))
       );
+      
     }
-
-    // console.log("checked = ", checkedValues);
+    setIsActiveChats([...checkedValues])
+    console.log("checked = ", checkedValues);
+    console.log("activeChats = ", activeChats);
   };
 
   useEffect(() => {
@@ -221,6 +225,7 @@ const MessageSender: React.FC = () => {
               name_user={item.name_user}
               message={item.message}
               date={item.date}
+              key={uuid()}
             />
           ))}
         </div>,
@@ -247,8 +252,6 @@ const MessageSender: React.FC = () => {
     <Message message={item} messenger={item.key || item.type} key={uuid()} />
   ));
 
-  // const messages = userHistory.map((item) => <Message message={item} key={uuid()} /> )
-
   if (loading) {
     return (
       <div
@@ -264,11 +267,11 @@ const MessageSender: React.FC = () => {
     );
   }
 
-  console.log("location.state", location.state);
+  // console.log("location.state", location.state);
 
   return (
     <>
-      <div className="chat-page-header">Chat</div>
+     {/* <div className="chat-page-header">Chat</div> */}
       <div className="chat-messengers">
         <Checkbox.Group
           style={{
@@ -280,32 +283,32 @@ const MessageSender: React.FC = () => {
           }}
           onChange={onPickedChatShown}
         >
-          <Checkbox value="mailchimp" key="mailchimp">
+          <Checkbox value="mailchimp" key="mailchimp" >
             {" "}
             <div className="sender-logo">
               {" "}
-              <img src={mailChimpLogo} alt="mailChimpLogo" />{" "}
+              <img src={mailChimpLogo} className={`${activeChats.includes("mailchimp")? "checked": ""}`} alt="mailChimpLogo" />{" "}
             </div>
           </Checkbox>
           <Checkbox value="jivosite" key="jivosite">
             <div className="sender-logo">
               {" "}
-              <img src={jivochatLogo} alt="jivosite" />{" "}
+              <img src={jivochatLogo} className={`${activeChats.includes("jivosite")? "checked": ""}`} alt="jivosite" />{" "}
             </div>
           </Checkbox>
           <Checkbox value="database" key="clickhouse">
             <div className="sender-logo">
-              <img src={clickhouseLogo} alt="clickhouse" />{" "}
+              <img src={clickhouseLogo} className={`${activeChats.includes("database")? "checked": ""}`} alt="clickhouse" />{" "}
             </div>
           </Checkbox>
           <Checkbox value="intercom" key="intercom">
             <div className="sender-logo">
-              <img src={intercomLogo} alt="intercom" />{" "}
+              <img src={intercomLogo} className={`${activeChats.includes("intercom")? "checked": ""}`} alt="intercom" />{" "}
             </div>
           </Checkbox>
           <Checkbox value="telegram" key="telegram">
             <div className="sender-logo">
-              <img src={telegramLogo} alt="telegram" />{" "}
+              <img src={telegramLogo} className={`${activeChats.includes("telegram")? "checked": ""}`} alt="telegram" />{" "}
             </div>
           </Checkbox>
         </Checkbox.Group>
@@ -323,7 +326,6 @@ const MessageSender: React.FC = () => {
                 size="small"
               />
             </div>
-            {/* <div className="main-input-area"><TextArea placeholder="Enter your message" bordered={false} autoSize={{ minRows: 3, maxRows: 5 }}  maxLength={1000} /> </div> */}
             <div className="controls-panel">
               controls
               <Button
@@ -332,21 +334,10 @@ const MessageSender: React.FC = () => {
                 style={{ color: "gray" }}
                 icon={<SendOutlined />}
                 onClick={() => {
-                  // setUserHistory([
-                  //   ...history,
-                  //   {
-                  //     time: "2024-12-23T15:28:33",
-                  //     message: inputsState[tabKey],
-                  //     user: "agent",
-                  //     key: tabKey
-                  //   },
-                  // ]);
                   const sendData = {
                     user_id: [params.id],
                     message: inputsState[tabKey],
                   };
-                  // messagesApi.sendMsg(tabKey, sendData)
-                  // .then((data:any) => console.log(data))
                   dispatch(sendMsg(tabKey, sendData));
                   setInputsState(initialInputsState);
                 }}
@@ -364,20 +355,10 @@ const MessageSender: React.FC = () => {
             size="small"
             type="card"
           />
-          {/* <div className="client-area-name"> Player&apos;s information </div> */}
-          {/* <div className="card-message-page-wrapper">
-            {location.state ? (
-              Object.keys(location.state).map((keyItem) => (
-                <CardMessagePage keyItem={keyItem} items={location.state} />
-              ))
-            ) : (
-              <p>Player not selected</p>
-            )}
-          </div> */}
         </div>
-      </div>
+      </div> 
     </>
   );
 };
 
-export default MessageSender;
+export default UserStories;

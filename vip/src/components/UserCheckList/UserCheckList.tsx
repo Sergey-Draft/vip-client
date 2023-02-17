@@ -1,3 +1,5 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events */
+/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 /* eslint-disable react/jsx-no-comment-textnodes */
 import { Steps } from "intro.js-react";
 import "intro.js/introjs.css";
@@ -6,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import "./UserCheckList.scss";
 import hostedPlayersTutorial from "../../assets/gif/hosted.gif";
 import checkIcon from "../../assets/icons/checkIcon.svg";
+import hideIcon  from "../../assets/icons/hideBottom.svg";
 
 const UserCheckList = () => {
   const navigate = useNavigate();
@@ -20,7 +23,7 @@ const UserCheckList = () => {
     },
     {
       element: ".ant-table-row-level-0",
-      intro: "Click here to chose and assignt manager to player",
+      intro: "Click here to choose and assignt manager to player",
     },
     {
       element: ".ant-table-selection-column",
@@ -96,6 +99,9 @@ const UserCheckList = () => {
     setCheclist(!checklist);
   };
 
+  const onChecklistClose = () => {
+    setCheclist(false);
+  }
 
   const startIntroEvent = (itemID: string) => {
     if (itemID === "1") {
@@ -168,6 +174,7 @@ const UserCheckList = () => {
         <div className="checklist-container">
           <div className="checklist-header">
             <div className="header-content">
+              <div className="checklist-hide-btn" ><img src={hideIcon} alt="checkImg" width="25px" height="25px" style={{ color: "white" }} onClick={onChecklistClose} /></div>
               <h2 className="title">
                 {" "}
                 Hello, i am onboard with progress bar for learning
@@ -246,7 +253,9 @@ const UserCheckList = () => {
               </li>
             </ul>
           </div>
-          <div className="checklist-footer">footer</div>
+          <div className="checklist-footer">
+            <div className="checklist-reset-btn" role="presentation" onClick={() => {setCompleted([])}} >reset progress</div>
+          </div>
         </div>
       </div>
     </div>

@@ -1,26 +1,36 @@
 {
   "files": {
-    "main.css": "/static/css/main.7306c230.css",
-    "main.js": "/static/js/main.09900135.js",
+    "main.css": "/static/css/main.1d217bcb.css",
+    "main.js": "/static/js/main.bae81fc7.js",
     "static/media/hosted.gif": "/static/media/hosted.9f84fa586b85d17ac873.gif",
     "static/media/tachyon.png": "/static/media/tachyon.620c88e05994f3fe947c.png",
     "static/media/white-wave.png": "/static/media/white-wave.89f8487351ff27d87126.png",
     "static/media/first.png": "/static/media/first.019a2dba6dda25767bee.png",
     "static/media/footer-bg.png": "/static/media/footer-bg.19354f6e8a7929f5a7dc.png",
     "static/media/mailchimp.svg": "/static/media/mailchimp.20965664b630474857752681cd882220.svg",
+    "static/media/Google-Data-Proc.png": "/static/media/Google-Data-Proc.2701411fe1a4cc31884b.png",
+    "static/media/MySQL.png": "/static/media/MySQL.f48a71a678c9e85320f1.png",
     "static/media/corporate.png": "/static/media/corporate.c059c7319cb5e471990c.png",
+    "static/media/Postgres.png": "/static/media/Postgres.72d734a01d28c281b436.png",
+    "static/media/mailchimp.webp": "/static/media/mailchimp.8ee44b8d6161b3cfa54b.webp",
+    "static/media/Telegram-icon.png": "/static/media/Telegram-icon.556edf90908b52563811.png",
     "static/media/free.png": "/static/media/free.5e4ceffbc5f529d1f100.png",
     "static/media/jivochat.png": "/static/media/jivochat.4a362c60c99ef1bde4a1.png",
+    "static/media/jivosite.jpg": "/static/media/jivosite.9f84b2f6a10794b131d6.jpg",
+    "static/media/PagerDuty.png": "/static/media/PagerDuty.0f11400362fda00a4aca.png",
+    "static/media/Amazon.png": "/static/media/Amazon.b80d6c72cd4d8b128eb6.png",
+    "static/media/intercom.webp": "/static/media/intercom.76b20f07a9ba62fb7068.webp",
     "static/media/jivosite.webp": "/static/media/jivosite.cd7771c063eaeb07fe2a.webp",
     "static/media/bigquery.svg": "/static/media/bigquery.720c13170015478ead0aa99ae8476081.svg",
     "static/media/telegram.svg": "/static/media/telegram.6450d015d3e3ccdcd5dab38aefff9136.svg",
     "static/media/intercom.svg": "/static/media/intercom.47d99792d2081a3047427ddabbf9307d.svg",
     "static/media/checkIcon.svg": "/static/media/checkIcon.5f1a36017d0632387f24407c02f4a36d.svg",
     "index.html": "/index.html",
+    "static/media/hideBottom.svg": "/static/media/hideBottom.980c5d65cc6e8c78675cc3effd7f2c80.svg",
     "static/media/clickhouse.svg": "/static/media/clickhouse.57b884c9a1785bb3cb13d4e4a34d39d9.svg"
   },
   "entrypoints": [
-    "static/css/main.7306c230.css",
-    "static/js/main.09900135.js"
+    "static/css/main.1d217bcb.css",
+    "static/js/main.bae81fc7.js"
   ]
 }
