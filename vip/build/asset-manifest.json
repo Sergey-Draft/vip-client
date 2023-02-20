@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.1d217bcb.css",
-    "main.js": "/static/js/main.bae81fc7.js",
+    "main.css": "/static/css/main.8e73b9c8.css",
+    "main.js": "/static/js/main.74b78492.js",
     "static/media/hosted.gif": "/static/media/hosted.9f84fa586b85d17ac873.gif",
     "static/media/tachyon.png": "/static/media/tachyon.620c88e05994f3fe947c.png",
     "static/media/white-wave.png": "/static/media/white-wave.89f8487351ff27d87126.png",
@@ -22,15 +22,15 @@
     "static/media/intercom.webp": "/static/media/intercom.76b20f07a9ba62fb7068.webp",
     "static/media/jivosite.webp": "/static/media/jivosite.cd7771c063eaeb07fe2a.webp",
     "static/media/bigquery.svg": "/static/media/bigquery.720c13170015478ead0aa99ae8476081.svg",
-    "static/media/telegram.svg": "/static/media/telegram.6450d015d3e3ccdcd5dab38aefff9136.svg",
+    "static/media/telegram.svg": "/static/media/telegram.a917a0ac3e43edc7729e20c388a32e28.svg",
     "static/media/intercom.svg": "/static/media/intercom.47d99792d2081a3047427ddabbf9307d.svg",
-    "static/media/checkIcon.svg": "/static/media/checkIcon.5f1a36017d0632387f24407c02f4a36d.svg",
+    "static/media/checkIcon.svg": "/static/media/checkIcon.2045201a0df0d6968e2cd46dd6ba425d.svg",
     "index.html": "/index.html",
-    "static/media/hideBottom.svg": "/static/media/hideBottom.980c5d65cc6e8c78675cc3effd7f2c80.svg",
+    "static/media/hideBottom.svg": "/static/media/hideBottom.600fea059b1aa8fcfb5b03adcb0d46a2.svg",
     "static/media/clickhouse.svg": "/static/media/clickhouse.57b884c9a1785bb3cb13d4e4a34d39d9.svg"
   },
   "entrypoints": [
-    "static/css/main.1d217bcb.css",
-    "static/js/main.bae81fc7.js"
+    "static/css/main.8e73b9c8.css",
+    "static/js/main.74b78492.js"
   ]
 }
