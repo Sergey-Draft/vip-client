@@ -61,15 +61,15 @@ const MainPage = () => {
               Login
             </button>
             <button className="button button__cta" onClick={handleButtonClick}>
-              Try for free
+              Take a look
               {/* <a href="#">Try for free</a> */}
             </button>
           </div>
         </header>
         <section className="about">
           <div className="about__text">
-            Gently and effectively encourage customers to pay you more money.
-            Clients want to play with you and bring even more people.
+            Bring trully personalized hosting experience to your casino.
+            Get more value from your VIP players.
           </div>
           <img src={firstBg} alt="bg" />
         </section>
@@ -80,55 +80,54 @@ const MainPage = () => {
       <section className="how-use">
         <div className="container">
           <h2 className="title title__how-use">
-            How exactly to use to get the result?
+            How it works?
           </h2>
           <div className="wrapper">
             <div className="description description__how-use">
-              Metrics display interactions with players. As an example, we will
-              use the baskets of depositors. Let`s sort the players and show you
-              them in a table: Lorem ipsum dolor sit amet consectetur
-              adipisicing elit. Quibusdam perspiciatis, eveniet dolorum harum
-              sapiente quam ullam fugit quidem commodi eligendi esse architecto
-              consequatur tenetur voluptas facere voluptatem at quisquam atque!
+              VIP hosts are casino employees who work with the most profitable audience.
+              AI model detects outliers from casino players, and suggests them to be added to the personalized hosting program
+              VIP hosts recieve guidence and insights from AI system, and focus on the most important. AI suggests players who are likely to churn or, instead, likely to make a huge deposit  
+              Players get personalized treatment and attention
+              At the end of the day, more players get into a higher mothly ARPU grade.
             </div>
             <table className="table__landing">
               <thead>
                 <tr className="tr__landing">
-                  <th className="th__landing">Mounce</th>
-                  <th className="th__landing">Basket 1</th>
-                  <th className="th__landing">Basket 2</th>
-                  <th className="th__landing">Basket 3</th>
-                  <th className="th__landing">Basket 4</th>
+                  <th className="th__landing">Month</th>
+                  <th className="th__landing">$100 .. $300</th>
+                  <th className="th__landing">$300 .. $1000</th>
+                  <th className="th__landing">$1000 .. $3000</th>
+                  <th className="th__landing">$3000+</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="tr__landing">
                   <td className="td__landing">January</td>
-                  <td className="td__landing_cell">0</td>
-                  <td className="td__landing_cell">0</td>
-                  <td className="td__landing_cell">1</td>
+                  <td className="td__landing_cell">300</td>
+                  <td className="td__landing_cell">32</td>
+                  <td className="td__landing_cell">4</td>
                   <td className="td__landing_cell">0</td>
                 </tr>
                 <tr className="tr__landing">
                   <td className="td__landing">February</td>
-                  <td className="td__landing_cell">0</td>
+                  <td className="td__landing_cell">290</td>
+                  <td className="td__landing_cell">38</td>
+                  <td className="td__landing_cell">9</td>
                   <td className="td__landing_cell">1</td>
-                  <td className="td__landing_cell">1</td>
-                  <td className="td__landing_cell">2</td>
                 </tr>
                 <tr className="tr__landing">
                   <td className="td__landing">March</td>
-                  <td className="td__landing_cell">0</td>
-                  <td className="td__landing_cell">0</td>
-                  <td className="td__landing_cell">1</td>
-                  <td className="td__landing_cell">1</td>
+                  <td className="td__landing_cell">310</td>
+                  <td className="td__landing_cell">50</td>
+                  <td className="td__landing_cell">12</td>
+                  <td className="td__landing_cell">4</td>
                 </tr>
                 <tr className="tr__landing">
                   <td className="td__landing">April</td>
-                  <td className="td__landing_cell">0</td>
-                  <td className="td__landing_cell">1</td>
-                  <td className="td__landing_cell">2</td>
-                  <td className="td__landing_cell">2</td>
+                  <td className="td__landing_cell">304</td>
+                  <td className="td__landing_cell">55</td>
+                  <td className="td__landing_cell">15</td>
+                  <td className="td__landing_cell">6</td>
                 </tr>
               </tbody>
             </table>
@@ -251,7 +250,7 @@ const MainPage = () => {
       </section>
       <section className="tariff">
         <div className="container">
-          <h2 className="title">Tariffs</h2>
+          <h2 className="title">Pricing</h2>
           <div className="wrapper wrapper__card">
             <div className="card">
               <div className="card__header">
@@ -262,27 +261,28 @@ const MainPage = () => {
                 <ul>
                   <li>All the database connectors</li>
                   <li>All the tools</li>
-                  <li>1 KAM</li>
+                  <li>1 host</li>
                   <li>Up to 50 hosted players</li>
                 </ul>
               </div>
             </div>
             <div className="card">
               <div className="card__header">
-                <h3 className="card__subtitle">Basic 99$ / month</h3>
+                <h3 className="card__subtitle">Basic plan, $99 / mo</h3>
                 <img className="card__icon" src={starIcon} alt="icon basic" />
               </div>
               <div className="card__description">
                 <ul>
                   <li>Everything from the free plan</li>
-                  <li>Unlimited hosted players</li>
+                  <li>Unlimited # of hosted players</li>
+                  <li>Assistance with integration</li>
                   <li>5/8 support</li>
                 </ul>
               </div>
             </div>
             <div className="card">
               <div className="card__header">
-                <h3 className="card__subtitle">Corporate tariff</h3>
+                <h3 className="card__subtitle">Corporate plan</h3>
                 <img
                   className="card__icon"
                   src={corporate}
@@ -292,8 +292,9 @@ const MainPage = () => {
               <div className="card__description">
                 <ul>
                   <li>Everything from the basic plan</li>
-                  <li>Unlimited KAM</li>
+                  <li>Unlimited hosts</li>
                   <li>24/7 support</li>
+                  <li>Personalized analytics</li>
                 </ul>
               </div>
             </div>
@@ -309,7 +310,7 @@ const MainPage = () => {
                 <li>
                   <a href="#">Contacts</a>
                 </li>
-                <li>Do you have a questions? Write us.</li>
+                <li>Questions? <a href="philipa@vip-nexus.com"> Write us. </a></li>
               </ul>
             </div>
           </div>
