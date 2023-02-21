@@ -1,0 +1,53 @@
+.card-message-page__container {
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 10px;
+  padding: 5px;
+  height: 90px;
+  width: 135px;
+  background-color: #ffffff;
+  -webkit-box-shadow: 4px 4px 8px 0px rgba(34, 60, 80, 0.2);
+          box-shadow: 4px 4px 8px 0px rgba(34, 60, 80, 0.2);
+  color: #002140;
+  gap: 5px;
+}
+
+.card-message-page__data {
+  font-size: 16px;
+  padding-bottom: 5px;
+}
+
+.card-message-page__text {
+  font-weight: 700;
+  text-align: center;
+}
+
+.card-message-page__img {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border-radius: 50px;
+  background-color: #002140;
+  top: -15px;
+}
+
+.card-message-page__img .anticon svg {
+  display: block;
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  color: #ffffff;
+}
+/*# sourceMappingURL=CardMessagePage.css.map */

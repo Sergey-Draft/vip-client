@@ -1,0 +1,92 @@
+.list-item-user__container {
+  background-color: #e7e7e7;
+  gap: 15px;
+}
+
+.list-item-user__wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: start;
+  border-radius: 10px;
+  padding: 10px;
+  width: 100%;
+  background-color: #ffffff;
+  -webkit-box-shadow: 4px 4px 8px 0px rgba(34, 60, 80, 0.2);
+          box-shadow: 4px 4px 8px 0px rgba(34, 60, 80, 0.2);
+  color: #002140;
+  gap: 5px;
+  cursor: pointer;
+  -webkit-transition: all 0.5s ease-out;
+  transition: all 0.5s ease-out;
+}
+
+.list-item-user__wrapper:hover {
+  background-color: #06447e;
+}
+
+.list-item-user__wrapper:active {
+  background-color: #031b30;
+}
+
+.list-item-user__about-user {
+  margin-left: 10px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: start;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+
+.list-item-user__content {
+  margin-left: 10px;
+  color: #002140;
+  -webkit-transition: all 1s ease-in-out;
+  transition: all 1s ease-in-out;
+}
+
+.list-item-user__content:hover {
+  color: #ffffff;
+}
+
+.list-item-user__content:active {
+  color: #ffffff;
+}
+
+.list-item-user__name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.list-item-user__message {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.list-item-user__date {
+  color: #002140;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.list-item-user__date:hover {
+  color: #ffffff;
+}
+
+.list-item-user__date:active {
+  color: #ffffff;
+}
+
+.ant-avatar-circle {
+  background-color: #002140;
+}
+/*# sourceMappingURL=ListItemUser.css.map */

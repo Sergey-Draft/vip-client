@@ -1,0 +1,103 @@
+@import-normalize;
+* {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.ant-layout .ant-layout-has-sider::-webkit-scrollbar {
+  width: 0;
+}
+
+.ant-layout-content {
+  padding-bottom: 100px;
+}
+
+.logo {
+  height: 32px;
+  margin: 16px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.ant-layout .site-layout {
+  background: #e7e7e7;
+}
+
+.site-layout .site-layout-background {
+  background: #fff;
+}
+
+[data-theme="dark"] .site-layout .site-layout-background {
+  background: #141414;
+}
+
+.table-wrapper {
+  background-color: #fff;
+  -webkit-box-shadow: 5px 5px 10px;
+          box-shadow: 5px 5px 10px;
+  margin-top: 5%;
+  border-radius: 5px;
+}
+
+.table-name {
+  background-color: #002140;
+  color: #fff;
+  padding: 10px;
+  font-size: 22px;
+  border-bottom: 1px #727272 solid;
+  border-radius: 5px 5px 0 0;
+}
+
+.table-container {
+  padding: 5px;
+}
+
+.kpi_wrapper {
+  padding-top: 50px;
+}
+
+.personal_kpi-show {
+  display: block !important;
+}
+
+.personal_kpi-hide {
+  display: none !important;
+}
+
+.hosted-table {
+  border: 1px solid #eee;
+  table-layout: fixed;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.hosted-table th {
+  font-weight: bold;
+  padding: 5px;
+  background: #efefef;
+  border: 1px solid #dddddd;
+}
+
+.hosted-table td {
+  padding: 5px 10px;
+  border: 1px solid #eee;
+  text-align: left;
+}
+
+.hosted-table tbody tr:nth-child(odd) {
+  background: #fff;
+}
+
+.hosted-table tbody tr:nth-child(even) {
+  background: #F7F7F7;
+}
+/*# sourceMappingURL=HostedPlayers.css.map */
