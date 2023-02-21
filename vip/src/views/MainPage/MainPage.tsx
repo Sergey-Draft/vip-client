@@ -68,8 +68,8 @@ const MainPage = () => {
         </header>
         <section className="about">
           <div className="about__text">
-            Bring trully personalized hosting experience to your casino.
-            Get more value from your VIP players.
+            Bring trully personalized hosting experience to your casino. Get
+            more value from your VIP players.
           </div>
           <img src={firstBg} alt="bg" />
         </section>
@@ -80,15 +80,18 @@ const MainPage = () => {
       <section className="how-use">
         <div className="container">
           <h2 className="title title__how-use">
-            How it works?
+            How exactly to use to get the result?
           </h2>
           <div className="wrapper">
             <div className="description description__how-use">
-              VIP hosts are casino employees who work with the most profitable audience.
-              AI model detects outliers from casino players, and suggests them to be added to the personalized hosting program
-              VIP hosts recieve guidence and insights from AI system, and focus on the most important. AI suggests players who are likely to churn or, instead, likely to make a huge deposit  
-              Players get personalized treatment and attention
-              At the end of the day, more players get into a higher mothly ARPU grade.
+              VIP hosts are casino employees who work with the most profitable
+              audience. AI model detects outliers from casino players, and
+              suggests them to be added to the personalized hosting program VIP
+              hosts recieve guidence and insights from AI system, and focus on
+              the most important. AI suggests players who are likely to churn
+              or, instead, likely to make a huge deposit Players get
+              personalized treatment and attention At the end of the day, more
+              players get into a higher mothly ARPU grade.
             </div>
             <table className="table__landing">
               <thead>
@@ -310,7 +313,9 @@ const MainPage = () => {
                 <li>
                   <a href="#">Contacts</a>
                 </li>
-                <li>Questions? <a href="philipa@vip-nexus.com"> Write us. </a></li>
+                <li>
+                  Questions? <a href="philipa@vip-nexus.com"> Write us. </a>
+                </li>
               </ul>
             </div>
           </div>
