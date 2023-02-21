@@ -159,6 +159,29 @@ body {
   color: #00a0e3;
 }
 
+.button__add {
+  margin-top: 10px;
+  padding: 8px 24px;
+  height: 50px;
+  background-color: #00a0e3;
+  border: none;
+  border-radius: 35px;
+  -webkit-transition: all 0.5s ease-out;
+  transition: all 0.5s ease-out;
+  cursor: pointer;
+}
+
+.button__add a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.button__add:hover {
+  background-color: #393286;
+}
+
 .waves {
   margin-top: -175px;
   width: 100%;
@@ -308,7 +331,7 @@ body {
 
 .waves-second img {
   width: 100%;
-  margin-top: -65px;
+  margin-top: -4px;
   z-index: 1;
 }
 
