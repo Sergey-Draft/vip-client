@@ -125,14 +125,13 @@ body {
 		}
 	}
 	&__add {
-		margin-top: 10px;
+		margin-top: 30px;
 		padding: 8px 24px;
 		height: 50px;
 		background-color: $button-background-color;
 		border: none;
 		border-radius: 35px;
 		transition: all 0.5s ease-out;
-		cursor: pointer;
 		a {
 			text-decoration: none;
 			color: #ffffff;
@@ -141,6 +140,23 @@ body {
 		}
 		&:hover {
 			background-color: $text-color-blue;
+		}
+	}
+	&__price {
+		margin-top: 25px;
+		padding: 10px 20px;
+		background-color: $blue-color-cards;
+		border: 1px solid $text-color;
+		border-radius: 20px;
+		transition: all 0.5s ease-out;
+		a {
+			text-decoration: none;
+			color: #1c1b1b;
+			font-size: 16px;
+			font-weight: 700;
+		}
+		&:hover {
+			border-radius: 10px;
 		}
 	}
 }
@@ -350,7 +366,7 @@ body {
 	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
 	transition: 0.3s;
 	background-color: $blue-color-cards;
-	height: 260px;
+	height: 320px;
 	&:hover {
 		box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
 	}

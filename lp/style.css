@@ -160,7 +160,7 @@ body {
 }
 
 .button__add {
-  margin-top: 10px;
+  margin-top: 30px;
   padding: 8px 24px;
   height: 50px;
   background-color: #00a0e3;
@@ -168,7 +168,6 @@ body {
   border-radius: 35px;
   -webkit-transition: all 0.5s ease-out;
   transition: all 0.5s ease-out;
-  cursor: pointer;
 }
 
 .button__add a {
@@ -180,6 +179,27 @@ body {
 
 .button__add:hover {
   background-color: #393286;
+}
+
+.button__price {
+  margin-top: 25px;
+  padding: 10px 20px;
+  background-color: #8ed1fc;
+  border: 1px solid #000000;
+  border-radius: 20px;
+  -webkit-transition: all 0.5s ease-out;
+  transition: all 0.5s ease-out;
+}
+
+.button__price a {
+  text-decoration: none;
+  color: #1c1b1b;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.button__price:hover {
+  border-radius: 10px;
 }
 
 .waves {
@@ -450,7 +470,7 @@ body {
   -webkit-transition: 0.3s;
   transition: 0.3s;
   background-color: #8ed1fc;
-  height: 260px;
+  height: 320px;
 }
 
 .card:hover {
