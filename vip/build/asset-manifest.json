@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "./app/static/css/main.89d666d5.css",
-    "main.js": "./app/static/js/main.0b527070.js",
+    "main.js": "./app/static/js/main.b3cd2431.js",
     "static/media/hosted.gif": "./app/static/media/hosted.9f84fa586b85d17ac873.gif",
     "static/media/tachyon.png": "./app/static/media/tachyon.620c88e05994f3fe947c.png",
     "static/media/mailchimp.svg": "./app/static/media/mailchimp.20965664b630474857752681cd882220.svg",
@@ -17,6 +17,6 @@
   },
   "entrypoints": [
     "static/css/main.89d666d5.css",
-    "static/js/main.0b527070.js"
+    "static/js/main.b3cd2431.js"
   ]
 }
