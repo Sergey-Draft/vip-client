@@ -10,7 +10,7 @@ const useAuth = () => {
 const ProtectedRoutes = () => {
   const isAuth = useAuth();
   console.log("Do you authorized?", !!localStorage.getItem("jwt"));
-  return isAuth ? <Outlet /> : <Navigate to="/" />;
+  return isAuth ? <Outlet /> : <Navigate to="https://acrm.vip" />;
 };
 
 export default ProtectedRoutes;
