@@ -18,7 +18,12 @@ const AppRoutes: React.FC = () => {
 
   return (
     <Routes>
-      <Route path="/"  element={!!localStorage.getItem("jwt")? <Navigate to="/app" /> :   <LoginForm />}  />
+      <Route
+        path="/"
+        element={
+          !!localStorage.getItem("jwt") ? <Navigate to="/app" /> : <LoginForm />
+        }
+      />
       <Route element={<ProtectedRoutes />}>
         <Route path="/app" element={<Dashboard />} />
         <Route path="/app/dashboard/:id" element={<Dashboard />} />

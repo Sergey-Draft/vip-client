@@ -531,4 +531,41 @@ body {
   text-decoration: none;
   color: #000000;
 }
+
+.slides {
+  width: 700px;
+}
+
+.slides-img {
+  display: none;
+}
+
+.block {
+  display: block;
+  -o-object-fit: cover;
+     object-fit: cover;
+  width: 90%;
+}
+
+.btnRight {
+  display: block;
+  margin: 10px auto;
+  margin-top: 10px;
+  padding: 8px 24px;
+  background-color: #00a0e3;
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  cursor: pointer;
+  -webkit-transition: all 0.5s ease-out;
+  transition: all 0.5s ease-out;
+}
+
+.btnRight:hover {
+  border-radius: 15px;
+}
+
+.btnRight:active {
+  background-color: #8ed1fc;
+}
 /*# sourceMappingURL=style.css.map */
