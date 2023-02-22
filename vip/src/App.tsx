@@ -43,8 +43,8 @@ const App: React.FC = () => {
 
   return (
     <Context.Provider value={value}>
-      {!description && <LandingRoute />}
-      {(description || context.isLandingHide) && (
+      {/* {!description && <LandingRoute />}
+      {(description || context.isLandingHide) && ( */}
         <Layout style={{ minHeight: "100vh" }}>
           <SideBar />
           <Layout className="site-layout">
@@ -56,7 +56,7 @@ const App: React.FC = () => {
             {/* <AppFooter /> */}
           </Layout>
         </Layout>
-      )}
+      {/* )} */}
     </Context.Provider>
   );
 };

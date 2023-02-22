@@ -1,7 +1,7 @@
 {
   "name": "vip",
   "version": "0.1.0",
-  "homepage": "/",
+  "homepage": "/app",
   "private": true,
   "dependencies": {
     "@ant-design/charts": "^1.4.2",
