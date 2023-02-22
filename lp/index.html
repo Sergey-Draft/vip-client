@@ -24,7 +24,7 @@
 			<header class="header">
 				<img src="./assets/img/icon-vip.png" alt="logo-vip-nexus" />
 				<div class="nav-bar">
-					<button class="button button__contacts"><p>Contacts</p></button>
+					<button class="button button__contacts open_modal"><p>Contacts</p></button>
 					<button class="button button__login">Login</button>
 					<button class="button button__cta">
 						<a href="#">Take a look</a>
@@ -194,7 +194,7 @@
 					architecto repudiandae dolore quam debitis incidunt culpa deleniti
 					nemo, nam molestias. Doloremque fugiat eos cum in deserunt!
 				</div>
-				<button class="button button__add">
+				<button class="button button__add open_modal">
 					<a href="#">Request a detailed presentation</a>
 				</button>
 			</div>
@@ -308,7 +308,7 @@
 						</div>
 					</div>
 				</div>
-				<button class="button button__add">
+				<button class="button button__add open_modal">
 					<a href="#">I need a specific integration</a>
 				</button>
 			</div>
@@ -334,7 +334,7 @@
 								<li>Up to 50 hosted players</li>
 							</ul>
 						</div>
-						<button class="button button__price">
+						<button class="button button__price open_modal">
 							<a href="#">Request an account</a>
 						</button>
 					</div>
@@ -355,7 +355,7 @@
 								<li>5/8 support</li>
 							</ul>
 						</div>
-						<button class="button button__price">
+						<button class="button button__price open_modal">
 							<a href="#">Request an account</a>
 						</button>
 					</div>
@@ -376,7 +376,7 @@
 								<li>Personalized analytics</li>
 							</ul>
 						</div>
-						<button class="button button__price">
+						<button class="button button__price open_modal">
 							<a href="#">Request an account</a>
 						</button>
 					</div>
@@ -398,46 +398,32 @@
 			</div>
 		</section>
 
-		<a class="open_modal" href="#open">Открыть окно</a>
-		<div id="modal" class="modal bounceIn">
-			<div id="close_modal">+</div>
-			<div class="modal_txt">
-				<div class="form__wrapper">
-					<form
-						action="https://tachyon-analytics.com/send.php"
-						id="form"
-						class="form__body"
-						method="POST"
-					>
-						<h1 class="form__title">sending data by mail</h1>
-
-						<div class="form__item">
-							<label for="formName" class="form__label">Email:</label>
-							<input
-								id="formName"
-								class="form__input"
-								type="text"
-								name="email"
-							/>
-						</div>
-						<div class="form__item">
-							<label for="formPhone" class="form__label">Phone:</label>
-							<input
-								id="formPhone"
-								class="form__input"
-								type="text"
-								name="phone"
-							/>
-						</div>
-						<div class="form__item">
-							<label for="formMessage" class="form__label">Message:</label>
-							<textarea
-								id="formMessage"
-								class="form__input"
-								type="text"
-								name="message"
-							></textarea>
-						</div>
+<div id="modal" class="modal bounceIn">
+    <div id="close_modal">+</div>
+    <div class="modal_txt">
+		<div class="form__wrapper" >
+			<form action="https://tachyon-analytics.com/send.php" id="form" class="form__body" method="POST">
+				<h1 class="form__title" > sending data by mail </h1>
+				
+				<div class="form__item">
+					<label for="formName" 
+					class="form__label">Email:</label>
+					<input id="formName" 
+					class="form__input" type="text" name="contact">
+				</div>
+				<div class="form__item">
+					<label for="formPhone" class="form__label">Phone:</label>
+					<input id="formPhone" class="form__input" type="text" name="phone">
+				</div>
+				<div class="form__item">
+					<label for="formMessage" class="form__label">Message:</label>
+					<textarea id="formMessage" class="form__input" type="text" name="message"></textarea>
+				</div>
+				
+				<div class="checkboxc" >
+					<input id="formAgreement" class="checkbox__input" type="checkbox" name="agreement">
+					<label for="formAgreement" class="form__label"><span>I have read and accept the terms and conditions</span></label>
+				</div>
 
 						<div class="checkboxc">
 							<input
@@ -459,7 +445,7 @@
 			</div>
 		</div>
 
-		<script src="/form.js" type="module"></script>
+		<script src="./js/form.js"></script>
 
 		<script src="./js/slider.js"></script>
 	</body>
