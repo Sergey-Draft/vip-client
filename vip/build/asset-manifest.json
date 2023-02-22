@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "/app/static/css/main.29b63a7e.css",
+    "main.css": "/app/static/css/main.89d666d5.css",
     "main.js": "/app/static/js/main.d9d59b58.js",
     "static/media/hosted.gif": "/app/static/media/hosted.9f84fa586b85d17ac873.gif",
     "static/media/tachyon.png": "/app/static/media/tachyon.620c88e05994f3fe947c.png",
@@ -16,7 +16,7 @@
     "static/media/clickhouse.svg": "/app/static/media/clickhouse.57b884c9a1785bb3cb13d4e4a34d39d9.svg"
   },
   "entrypoints": [
-    "static/css/main.29b63a7e.css",
+    "static/css/main.89d666d5.css",
     "static/js/main.d9d59b58.js"
   ]
 }
