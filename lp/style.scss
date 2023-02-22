@@ -301,9 +301,12 @@ body {
 			margin-top: 15px;
 			display: flex;
 			border: solid 1px #cbcbcb;
+			filter: grayscale(1);
+			opacity: 0.6;
 			border-radius: 5px;
 			padding: 10px 10px;
 			width: 170px;
+			transition: all 0.3s ease-out;
 			&__wrap {
 				display: flex;
 				flex-direction: column;
@@ -311,17 +314,10 @@ body {
 				height: 150px;
 				img {
 					margin: auto 0;
-					filter: grayscale(1);
-					opacity: 0.6;
 					max-width: 65%;
 					max-height: 100%;
 					vertical-align: middle;
 					border-style: none;
-					transition: all 0.3s ease-out;
-					&:hover {
-						filter: grayscale(0);
-						opacity: 1;
-					}
 				}
 
 				span {
@@ -331,6 +327,10 @@ body {
 					line-height: 1.33;
 					color: #707070;
 				}
+			}
+			&:hover {
+				filter: grayscale(0);
+				opacity: 1;
 			}
 		}
 		&_img {
@@ -409,6 +409,7 @@ body {
 }
 
 .slides {
+	margin-top: 30px;
 	width: 700px;
 }
 

@@ -381,9 +381,14 @@ body {
   display: -ms-flexbox;
   display: flex;
   border: solid 1px #cbcbcb;
+  -webkit-filter: grayscale(1);
+          filter: grayscale(1);
+  opacity: 0.6;
   border-radius: 5px;
   padding: 10px 10px;
   width: 170px;
+  -webkit-transition: all 0.3s ease-out;
+  transition: all 0.3s ease-out;
 }
 
 .integration__icons__card__wrap {
@@ -402,21 +407,10 @@ body {
 
 .integration__icons__card__wrap img {
   margin: auto 0;
-  -webkit-filter: grayscale(1);
-          filter: grayscale(1);
-  opacity: 0.6;
   max-width: 65%;
   max-height: 100%;
   vertical-align: middle;
   border-style: none;
-  -webkit-transition: all 0.3s ease-out;
-  transition: all 0.3s ease-out;
-}
-
-.integration__icons__card__wrap img:hover {
-  -webkit-filter: grayscale(0);
-          filter: grayscale(0);
-  opacity: 1;
 }
 
 .integration__icons__card__wrap span {
@@ -425,6 +419,12 @@ body {
   font-size: 15px;
   line-height: 1.33;
   color: #707070;
+}
+
+.integration__icons__card:hover {
+  -webkit-filter: grayscale(0);
+          filter: grayscale(0);
+  opacity: 1;
 }
 
 .integration__icons_img {
@@ -533,6 +533,7 @@ body {
 }
 
 .slides {
+  margin-top: 30px;
   width: 700px;
 }
 
