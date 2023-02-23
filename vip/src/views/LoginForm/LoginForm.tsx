@@ -10,6 +10,7 @@ import loginAPI from "../../api/loginApi";
 import { setAuthToken } from "../../configs/axiosConfigDefault";
 import { AppStateType } from "../../redux/store";
 import { Context } from "../../helpers/Context";
+import EscapeApp from "../../helpers/EscapeApp";
 
 const LoginForm: React.FC = () => {
   const navigate = useNavigate();
@@ -83,6 +84,7 @@ const LoginForm: React.FC = () => {
 
   useEffect(() => {
     if (routeMatch) {
+      setOpen(false);
       onFinish({ username: "pilot", password: "pilot_user" });
     }
 
