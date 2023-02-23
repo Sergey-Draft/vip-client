@@ -559,3 +559,20 @@ body {
 		background-color: #8ed1fc;
 	}
 }
+
+@media (max-width: 991px) {
+	.wrapper {
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+	.slides-container {
+		order: 1;
+	}
+	.description__how-use {
+		width: 70%;
+		order: 2;
+	}
+	.description__how-use_after {
+		text-align: center;
+	}
+}

@@ -708,4 +708,28 @@ body {
 .btnRight:active {
   background-color: #8ed1fc;
 }
+
+@media (max-width: 991px) {
+  .wrapper {
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+  }
+  .slides-container {
+    -webkit-box-ordinal-group: 2;
+        -ms-flex-order: 1;
+            order: 1;
+  }
+  .description__how-use {
+    width: 70%;
+    -webkit-box-ordinal-group: 3;
+        -ms-flex-order: 2;
+            order: 2;
+  }
+  .description__how-use_after {
+    text-align: center;
+  }
+}
 /*# sourceMappingURL=style.css.map */
