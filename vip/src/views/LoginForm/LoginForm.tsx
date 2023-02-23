@@ -2,18 +2,21 @@ import React, { useEffect, useContext } from "react";
 import { LockOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, Checkbox, Form, Input, Modal } from "antd";
 import "./LoginForm.scss";
-import { useNavigate } from "react-router-dom";
+import { useMatch, useNavigate, useParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { AnyAction } from "redux";
 import { ThunkDispatch } from "redux-thunk";
 import loginAPI from "../../api/loginApi";
 import { setAuthToken } from "../../configs/axiosConfigDefault";
 import { AppStateType } from "../../redux/store";
-import { fetchEntities } from "../../redux/action-creators/entities";
 import { Context } from "../../helpers/Context";
 
 const LoginForm: React.FC = () => {
   const navigate = useNavigate();
+  const params = useParams();
+  const routeMatch = useMatch("/app/sandbox")
+  console.log('params', params)
+  console.log('routeMatch', routeMatch)
   // modal actions
   const [open, setOpen] = React.useState(true);
   const [confirmLoading, setConfirmLoading] = React.useState(false);
@@ -39,7 +42,7 @@ const LoginForm: React.FC = () => {
     localStorage.removeItem("buttonClick");
     setContext({ ...context, isLandingHide: null });
     setOpen(false);
-    navigate("/");
+    window.location.replace("https://acrm.vip");
   };
 
   function setJwtTokenToStorage(token: any) {
@@ -79,12 +82,12 @@ const LoginForm: React.FC = () => {
   };
 
   useEffect(() => {
-    if (context.isLandingHide && !!localStorage.getItem("buttonClick")) {
+    if (routeMatch) {
       onFinish({ username: "pilot", password: "pilot_user" });
     }
 
     return console.log("SEND");
-  }, [onFinish]);
+  }, []);
 
   return (
     <div className="login-page">

@@ -17,7 +17,7 @@ const AppHeader = () => {
     localStorage.removeItem("description");
     localStorage.removeItem("buttonClick");
     setContext({ ...context, isLandingHide: null });
-    navigate("/", { replace: true });
+    window.location.replace("https://acrm.vip");
   };
 
   console.log("header context", context);
