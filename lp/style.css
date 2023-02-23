@@ -588,7 +588,80 @@ body {
   background: #fff;
   padding: 30px;
   margin: 100px auto;
-  max-width: 800px;
+  max-width: 500px;
+  border-radius: 12px;
+  -webkit-box-shadow: 4px 4px 8px 0px rgba(34, 60, 80, 0.2);
+  box-shadow: 4px 4px 8px 0px rgba(34, 60, 80, 0.2);
+}
+
+.form__wrapper {
+  text-align: center;
+}
+
+.form__body {
+  margin: 15px auto;
+  display: block;
+}
+
+.form__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.form__item {
+  margin-top: 8px;
+}
+
+.form__input {
+  padding: 10px 20px;
+  width: 65%;
+  height: 35px;
+  border: 1px solid #dadee2;
+  border-radius: 6px;
+  color: #333e50;
+  border-color: #adb4bf;
+  font-size: 14px;
+  font-weight: 400;
+  background-color: #f1f4f7;
+}
+
+.form__input:focus {
+  background-color: #ffffff;
+  border-color: #dadee2;
+}
+
+.form__input__textarea {
+  height: 100px;
+  width: 65%;
+}
+
+.btn {
+  cursor: pointer;
+  margin-top: 10px;
+  padding: 2px 10px;
+  background-color: #00a0e3;
+  border: none;
+  border-radius: 6px;
+  -webkit-transition: all 0.5s ease-out;
+  transition: all 0.5s ease-out;
+}
+
+.btn p {
+  margin: 5px;
+  font-size: 16px;
+  color: #000000;
+  font-weight: 400;
+  -webkit-transition: all 0.5s ease-out;
+  transition: all 0.5s ease-out;
+}
+
+.btn:hover {
+  background-color: #64c7f1;
+}
+
+.btn:active {
+  background-color: #b8e6fa;
 }
 
 .slides {
