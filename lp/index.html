@@ -10,11 +10,6 @@
 			href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap"
 			rel="stylesheet"
 		/>
-		<!-- <link
-			rel="stylesheet"
-			href="node_modules/@glidejs/glide/dist/css/glide.core.min.css"
-		/>
-		<link rel="stylesheet" href="glide.core.min.css" /> -->
 		<link rel="stylesheet" href="./reset.css" />
 		<link rel="stylesheet" href="style.css" />
 		<title>Nexus</title>
@@ -24,8 +19,12 @@
 			<header class="header">
 				<img src="./assets/img/icon-vip.png" alt="logo-vip-nexus" />
 				<div class="nav-bar">
-					<button class="button button__contacts open_modal"><p>Contacts</p></button>
-					<button class="button button__login"><a href="https://acrm.vip/app/login">Login</a></button>
+					<button class="button button__contacts open_modal">
+						<p>Contacts</p>
+					</button>
+					<button class="button button__login">
+						<a href="https://acrm.vip/app/login">Login</a>
+					</button>
 					<button class="button button__cta">
 						<a href="https://acrm.vip/app/sandbox">Take a look</a>
 					</button>
@@ -388,40 +387,74 @@
 					<div class="footer__nav">
 						<ul>
 							<li><a href="#">Contacts</a></li>
-							<li>(c) Tachyon Analytics 2023. Reach us <a href="tel:+995 557 46 39 56">+995 557 46 39 56</a> <a href="mailto: info@tachyon-analytics.com">   info@tachyon-analytics.com </a> </li>
+							<li>
+								(c) Tachyon Analytics 2023. Reach us
+								<a href="tel:+995 557 46 39 56">+995 557 46 39 56</a>
+								<a href="mailto: info@tachyon-analytics.com">
+									info@tachyon-analytics.com
+								</a>
+							</li>
 						</ul>
 					</div>
 				</div>
 			</div>
 		</section>
 
-<div id="modal" class="modal bounceIn">
-    <div id="close_modal">+</div>
-    <div class="modal_txt">
-		<div class="form__wrapper" >
-			<form action="https://tachyon-analytics.com/send.php" id="form" class="form__body" method="POST">
-				<h1 class="form__title" > sending data by mail </h1>
-				
-				<div class="form__item">
-					<label for="formName" 
-					class="form__label">Email:</label>
-					<input id="formName" 
-					class="form__input" type="text" name="contact">
-				</div>
-				<div class="form__item">
-					<label for="formPhone" class="form__label">Phone:</label>
-					<input id="formPhone" class="form__input" type="text" name="phone">
-				</div>
-				<div class="form__item">
-					<label for="formMessage" class="form__label">Message:</label>
-					<textarea id="formMessage" class="form__input" type="text" name="message"></textarea>
-				</div>
-				
-				<div class="checkbox" >
-					<input id="formAgreement" class="checkbox__input" type="checkbox" name="agreement">
-					<label for="formAgreement" class="form__label"><span>I have read and accept the terms and conditions</span></label>
-				</div>
-						<button type="submit" class="btn btn-primary active">Send</button>
+		<div id="modal" class="modal bounceIn">
+			<div class="modal_txt">
+				<div class="form__wrapper">
+					<div id="close_modal">+</div>
+					<h1 class="form__title">Sending data by Email</h1>
+					<form
+						action="https://tachyon-analytics.com/send_nexus.php"
+						id="form"
+						class="form__body"
+						method="POST"
+					>
+						<div class="form__item">
+							<input
+								id="formName"
+								class="form__input"
+								type="text"
+								name="contact"
+								placeholder="Email"
+							/>
+						</div>
+						<div class="form__item">
+							<input
+								id="formPhone"
+								class="form__input"
+								type="text"
+								name="phone"
+								placeholder="Phone"
+							/>
+						</div>
+						<div class="form__item">
+							<textarea
+								id="formMessage"
+								class="form__input form__input__textarea"
+								type="text"
+								name="message"
+								placeholder="Message"
+							></textarea>
+						</div>
+
+						<div class="checkbox">
+							<input
+								id="formAgreement"
+								class="checkbox__input"
+								type="checkbox"
+								name="agreement"
+							/>
+							<label for="formAgreement" class="form__label"
+								><span
+									>I have read and accept the terms and conditions</span
+								></label
+							>
+						</div>
+						<button type="submit" class="btn btn-primary active">
+							<p>Send</p>
+						</button>
 					</form>
 				</div>
 			</div>
