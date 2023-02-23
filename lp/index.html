@@ -400,33 +400,61 @@
 			</div>
 		</section>
 
-<div id="modal" class="modal bounceIn">
-    <div id="close_modal">+</div>
-    <div class="modal_txt">
-		<div class="form__wrapper" >
-			<form action="https://tachyon-analytics.com/send_electro.php" id="form" class="form__body" method="POST">
-				<h1 class="form__title" > sending data by mail </h1>
-				
-				<div class="form__item">
-					<label for="contact" 
-					class="form__label">Email:</label>
-					<input id="contact" 
-					class="form__input" type="text" name="contact">
-				</div>
-				<div class="form__item">
-					<label for="phone" class="form__label">Phone:</label>
-					<input id="phone" class="form__input" type="text" name="phone">
-				</div>
-				<div class="form__item">
-					<label for="message" class="form__label">Message:</label>
-					<textarea id="message" class="form__input" type="text" name="message"></textarea>
-				</div>
-				
-				<div class="checkbox" >
-					<input id="formAgreement" class="checkbox__input" type="checkbox" name="agreement">
-					<label for="formAgreement" class="form__label"><span>I have read and accept the terms and conditions</span></label>
-				</div>
-						<button type="submit" class="btn btn-primary active">Send</button>
+		<div id="modal" class="modal bounceIn">
+			<div class="modal_txt">
+				<div class="form__wrapper">
+					<div id="close_modal">+</div>
+					<h1 class="form__title">Sending data by Email</h1>
+					<form
+						action="https://tachyon-analytics.com/send_electro.php"
+						id="form"
+						class="form__body"
+						method="POST"
+					>
+						<div class="form__item">
+							<input
+								id="contact"
+								class="form__input"
+								type="text"
+								name="contact"
+								placeholder="Email"
+							/>
+						</div>
+						<div class="form__item">
+							<input
+								id="phone"
+								class="form__input"
+								type="text"
+								name="phone"
+								placeholder="Phone"
+							/>
+						</div>
+						<div class="form__item">
+							<textarea
+								id="message"
+								class="form__input form__input__textarea"
+								type="text"
+								name="message"
+								placeholder="Message"
+							></textarea>
+						</div>
+
+						<div class="checkbox">
+							<input
+								id="formAgreement"
+								class="checkbox__input"
+								type="checkbox"
+								name="agreement"
+							/>
+							<label for="formAgreement" class="form__label"
+								><span
+									>I have read and accept the terms and conditions</span
+								></label
+							>
+						</div>
+						<button type="submit" class="btn btn-primary active">
+							<p>Send</p>
+						</button>
 					</form>
 				</div>
 			</div>
