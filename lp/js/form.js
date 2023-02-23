@@ -27,7 +27,5 @@ feedbackForm.addEventListener("submit", (e) => {
 
 	console.log("submit");
 	const unixTime = Math.floor(Date.now() / 1000);
-	feedbackForm.append(
-		'<input type="hidden" name="tick" value="' + unixTime + '" />'
-	);
+	feedbackForm.append('time:', unixTime);
 });
