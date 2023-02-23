@@ -40,7 +40,7 @@ const AppHeader = () => {
           span={15}
           style={{ textAlign: "start", display: "flex", flexDirection: "row" }}
         >
-          <NavLink to="/">
+          <NavLink to="/app">
             {" "}
             <Button type="link">Home</Button>{" "}
           </NavLink>
