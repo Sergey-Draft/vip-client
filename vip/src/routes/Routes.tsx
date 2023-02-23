@@ -1,6 +1,6 @@
 /* eslint-disable no-extra-boolean-cast */
 import React from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import Connections from "../views/Connections/Connections";
 import Groups from "../components/Groups";
 import LoginForm from "../views/LoginForm/LoginForm";
@@ -18,7 +18,6 @@ const AppRoutes: React.FC = () => {
 
   return (
     <Routes>
-      {/* <Route path="/"  element={!!localStorage.getItem("jwt")? <Navigate to="/app" /> :   <LoginForm />}  /> */}
 
       <Route path="/app/login" element={<LoginForm />} />
       <Route path="/app/sandbox" element={<LoginForm />} />

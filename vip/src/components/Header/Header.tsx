@@ -67,7 +67,7 @@ const AppHeader = () => {
               </Button>
             </>
           ) : (
-            <Button type="link" onClick={handleLogin}>
+            <Button disabled type="link" onClick={handleLogin}>
               Login
             </Button>
           )}
