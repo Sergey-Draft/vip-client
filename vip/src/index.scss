@@ -22,7 +22,8 @@ body {
   width: 0;
 }
 .ant-layout-content {
-  padding-bottom: 100px;
+  padding-bottom: 0!important;
+  margin-bottom: 15px!important;
 }
 
 // ::-webkit-scrollbar {
