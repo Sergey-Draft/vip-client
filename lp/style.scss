@@ -640,6 +640,17 @@ body {
 	.tariff {
 		padding: 40px 0;
 	}
+	.form__input {
+		width: 90%;
+	}
+
+	.modal_txt {
+		width: 300px;
+	}
+
+	#close_modal {
+		left: 200px;
+	}
 }
 
 @media (max-width: 500px) {
