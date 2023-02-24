@@ -95,6 +95,10 @@ body {
   margin-bottom: 10px;
 }
 
+.slides-container {
+  width: 70%;
+}
+
 .button {
   cursor: pointer;
 }
@@ -281,6 +285,11 @@ body {
 
 .wrapper__footer img {
   width: 17%;
+}
+
+.wrapper__how-use {
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
 }
 
 .description {
@@ -740,6 +749,7 @@ body {
             justify-content: center;
   }
   .slides-container {
+    width: auto;
     -webkit-box-ordinal-group: 2;
         -ms-flex-order: 1;
             order: 1;
@@ -751,7 +761,115 @@ body {
             order: 2;
   }
   .description__how-use_after {
-    text-align: center;
+    -webkit-box-ordinal-group: 4;
+        -ms-flex-order: 3;
+            order: 3;
+    text-align: start;
+    width: 70%;
+  }
+  .button__add {
+    display: block;
+    margin: 20px auto 0;
+  }
+  .wrapper__footer {
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+  }
+}
+
+@media (max-width: 767px) {
+  .about__text {
+    font-size: 20px;
+  }
+  .slides {
+    width: auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .header img {
+    width: 35%;
+  }
+  .title {
+    font-size: 20px;
+  }
+  .description__how-use {
+    width: 90%;
+  }
+  .description__how-use_after {
+    width: 90%;
+  }
+  .wrapper {
+    margin-top: 15px;
+  }
+  .tariff {
+    padding: 40px 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .header {
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    gap: 20px;
+  }
+  .button__contacts p {
+    font-size: 14px;
+  }
+  .button__login a {
+    font-size: 14px;
+  }
+  .about {
+    margin-top: 30px;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+  }
+  .about img {
+    margin-left: 0px;
+  }
+  .about__text {
+    width: 100%;
+    font-size: 16px;
+  }
+  .waves {
+    display: none;
+    margin-top: 20px;
+  }
+  .slides-container {
+    display: none;
+  }
+  .integration__icons {
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    gap: 5px;
+  }
+  .waves-second img {
+    margin-top: 15px;
+  }
+  .integration__icons__card {
+    width: 100px;
+  }
+  .integration__icons__card__wrap {
+    height: 80px;
+  }
+  .wrapper__footer img {
+    width: 40%;
+  }
+  .footer__nav {
+    margin-top: 10px;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 0px;
   }
 }
 /*# sourceMappingURL=style.css.map */
