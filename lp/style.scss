@@ -16,7 +16,19 @@ body {
 	// max-width: 1440px;
 	background-color: $bg-color;
 	font-family: "Lato", sans-serif;
+	animation-duration: 2s;
+	animation-name: slowappearance;
 }
+
+@keyframes slowappearance {
+	from {
+		opacity: 0;
+	}
+  
+	to {
+		opacity: 1;
+	}
+  }
 
 .container {
 	margin: 0 auto;
