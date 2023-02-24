@@ -10,6 +10,7 @@ body {
 }
 
 .container {
+  padding: 0 20px;
   margin: 0 auto;
   max-width: 996px;
 }
@@ -109,13 +110,15 @@ body {
   transition: all 0.5s ease-out;
 }
 
-.button__login p {
-  font-size: 14px;
+.button__login a {
+  font-size: 16px;
   color: #393286;
   font-weight: 700;
+  -webkit-transition: all 0.5s ease-out;
+  transition: all 0.5s ease-out;
 }
 
-.button__login:hover {
+.button__login a:hover {
   color: #00a0e3;
 }
 
@@ -159,6 +162,15 @@ body {
   color: #00a0e3;
 }
 
+.button__contacts_black {
+  color: #000000;
+  font-size: 14px;
+}
+
+.button__contacts_black:hover {
+  color: rgba(34, 60, 80, 0.9);
+}
+
 .button__add {
   margin-top: 30px;
   padding: 8px 24px;
@@ -199,7 +211,7 @@ body {
 }
 
 .button__price:hover {
-  border-radius: 10px;
+  background-color: #b9e4ff;
 }
 
 .waves {
@@ -521,22 +533,32 @@ body {
   background: url("./assets/img/footer-bg.png") center center/cover no-repeat;
 }
 
-.footer__nav ul {
+.footer__nav {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -webkit-box-pack: start;
       -ms-flex-pack: start;
           justify-content: start;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: start;
   gap: 20px;
 }
 
-.footer__nav ul a {
+.footer__nav a {
   text-decoration: none;
   color: #000000;
+}
+
+.footer__nav ul li {
+  color: #000000;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.footer__nav ul li a:hover {
+  color: rgba(34, 60, 80, 0.9);
 }
 
 /* modal and form */
@@ -576,8 +598,8 @@ body {
   top: -32px;
   -webkit-transform: rotate(45deg);
           transform: rotate(45deg);
-  -webkit-transition: all 0.6s;
-  transition: all 0.6s;
+  -webkit-transition: all 0.2s;
+  transition: all 0.2s;
   -webkit-box-sizing: content-box;
           box-sizing: content-box;
 }
@@ -694,7 +716,7 @@ body {
   padding: 8px 24px;
   background-color: #00a0e3;
   border: none;
-  border-radius: 6px;
+  border-radius: 15px;
   color: #ffffff;
   cursor: pointer;
   -webkit-transition: all 0.5s ease-out;
@@ -702,7 +724,7 @@ body {
 }
 
 .btnRight:hover {
-  border-radius: 15px;
+  background-color: #393286;
 }
 
 .btnRight:active {
