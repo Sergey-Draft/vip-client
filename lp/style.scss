@@ -31,6 +31,7 @@ body {
   }
 
 .container {
+	padding: 0 20px;
 	margin: 0 auto;
 	max-width: 996px;
 }
@@ -85,6 +86,10 @@ body {
 	}
 }
 
+.slides-container {
+	width: 70%;
+}
+
 .button {
 	cursor: pointer;
 	&__login {
@@ -95,13 +100,14 @@ body {
 		font-size: 16px;
 		font-weight: 700;
 		transition: all 0.5s ease-out;
-		p {
-			font-size: 14px;
+		a {
+			font-size: 16px;
 			color: $text-color-blue;
 			font-weight: 700;
-		}
-		&:hover {
-			color: #00a0e3;
+			transition: all 0.5s ease-out;
+			&:hover {
+				color: #00a0e3;
+			}
 		}
 	}
 	&__cta {
@@ -133,6 +139,13 @@ body {
 			transition: all 0.5s ease-out;
 			&:hover {
 				color: #00a0e3;
+			}
+		}
+		&_black {
+			color: $text-color;
+			font-size: 14px;
+			&:hover {
+				color: rgba(34, 60, 80, 0.9);
 			}
 		}
 	}
@@ -168,13 +181,12 @@ body {
 			font-weight: 700;
 		}
 		&:hover {
-			border-radius: 10px;
+			background-color: #b9e4ff;
 		}
 	}
 }
 
 .waves {
-	// margin-top: -175px;
 	width: 100%;
 	z-index: 1;
 	img {
@@ -218,6 +230,9 @@ body {
 		img {
 			width: 17%;
 		}
+	}
+	&__how-use {
+		flex-wrap: wrap;
 	}
 }
 
@@ -407,14 +422,24 @@ body {
 	margin-top: -66px;
 	padding: 80px 0 20px 0;
 	background: url("./assets/img/footer-bg.png") center center/cover no-repeat;
-	&__nav ul {
+	&__nav {
 		display: flex;
 		justify-content: start;
-		align-items: center;
+		align-items: start;
 		gap: 20px;
 		a {
 			text-decoration: none;
 			color: $text-color;
+		}
+		ul li {
+			color: $text-color;
+			font-weight: 700;
+			font-size: 14px;
+			a {
+				&:hover {
+					color: rgba(34, 60, 80, 0.9);
+				}
+			}
 		}
 	}
 }
@@ -456,7 +481,7 @@ body {
 	left: 400px;
 	top: -32px;
 	transform: rotate(45deg);
-	transition: all 0.6s;
+	transition: all 0.2s;
 	box-sizing: content-box;
 }
 #close_modal:hover {
@@ -560,12 +585,12 @@ body {
 	padding: 8px 24px;
 	background-color: #00a0e3;
 	border: none;
-	border-radius: 6px;
+	border-radius: 15px;
 	color: $bg-color;
 	cursor: pointer;
 	transition: all 0.5s ease-out;
 	&:hover {
-		border-radius: 15px;
+		background-color: $text-color-blue;
 	}
 	&:active {
 		background-color: #8ed1fc;
@@ -578,6 +603,7 @@ body {
 		justify-content: center;
 	}
 	.slides-container {
+		width: auto;
 		order: 1;
 	}
 	.description__how-use {
@@ -585,6 +611,111 @@ body {
 		order: 2;
 	}
 	.description__how-use_after {
-		text-align: center;
+		order: 3;
+		text-align: start;
+		width: 70%;
+	}
+	.button__add {
+		display: block;
+		margin: 20px auto 0;
+	}
+	.wrapper__footer {
+		justify-content: space-between;
+	}
+}
+
+@media (max-width: 767px) {
+	.about__text {
+		font-size: 20px;
+	}
+	.slides {
+		width: auto;
+	}
+}
+
+@media (max-width: 575px) {
+	.header img {
+		width: 35%;
+	}
+	.title {
+		font-size: 20px;
+	}
+	.description__how-use {
+		width: 90%;
+	}
+	.description__how-use_after {
+		width: 90%;
+	}
+	.wrapper {
+		margin-top: 15px;
+	}
+	.tariff {
+		padding: 40px 0;
+	}
+	.form__input {
+		width: 90%;
+	}
+
+	.modal_txt {
+		width: 300px;
+	}
+
+	#close_modal {
+		left: 200px;
+	}
+}
+
+@media (max-width: 500px) {
+	.header {
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 20px;
+	}
+	.button__contacts p {
+		font-size: 14px;
+	}
+	.button__login a {
+		font-size: 14px;
+	}
+	.about {
+		margin-top: 30px;
+		justify-content: center;
+		flex-wrap: wrap;
+		img {
+			// display: none;
+			margin-left: 0px;
+		}
+		&__text {
+			width: 100%;
+			font-size: 16px;
+		}
+	}
+	.waves {
+		display: none;
+		margin-top: 20px;
+	}
+	.slides-container {
+		display: none;
+	}
+	.integration__icons {
+		justify-content: center;
+		gap: 5px;
+	}
+	.waves-second img {
+		margin-top: 15px;
+	}
+	.integration__icons__card {
+		width: 100px;
+	}
+	.integration__icons__card__wrap {
+		height: 80px;
+	}
+	.wrapper__footer img {
+		width: 40%;
+	}
+	.footer__nav {
+		margin-top: 10px;
+		flex-direction: column;
+		gap: 0px;
 	}
 }
