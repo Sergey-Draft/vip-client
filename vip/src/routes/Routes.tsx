@@ -11,17 +11,14 @@ import SessionClose from "../views/SessionClose/SessionClose";
 import ManagementUsers from "../views/ManagementUsers/ManagementUsers";
 import Dashboard from "../views/Dashboard/Dashboard";
 import HostedPlayers from "../views/HostedPlayers/HostedPlayers";
-import { Context } from "../helpers/Context";
+import Sandbox from "../views/LoginForm/Sandbox";
 
-const AppRoutes: React.FC = () => {
-  const { context } = React.useContext(Context);
-
-  return (
+const AppRoutes: React.FC = () => (
     <Routes>
 
       <Route path="/app/login" element={<LoginForm />} />
-      <Route path="/app/sandbox" element={<LoginForm />} />
- 
+      <Route path="/app/sandbox" element={<Sandbox />} />
+
       <Route element={<ProtectedRoutes />}>
         <Route path="/app" element={<Dashboard />} />
         <Route path="/app/dashboard/:id" element={<Dashboard />} />
@@ -38,5 +35,4 @@ const AppRoutes: React.FC = () => {
       </Route>
     </Routes>
   );
-};
 export default AppRoutes;
