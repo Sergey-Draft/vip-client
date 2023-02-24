@@ -1,32 +1,19 @@
-import React, { useEffect, useContext } from "react";
+import React  from "react";
 import { LockOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, Checkbox, Form, Input, Modal } from "antd";
 import "./LoginForm.scss";
-import { useMatch, useNavigate, useParams } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { AnyAction } from "redux";
-import { ThunkDispatch } from "redux-thunk";
+import { useMatch, useNavigate } from "react-router-dom";
 import loginAPI from "../../api/loginApi";
 import { setAuthToken } from "../../configs/axiosConfigDefault";
-import { AppStateType } from "../../redux/store";
-import { Context } from "../../helpers/Context";
-import EscapeApp from "../../helpers/EscapeApp";
 
 const LoginForm: React.FC = () => {
   const navigate = useNavigate();
-  const params = useParams();
   const routeMatch = useMatch("/app/sandbox")
-  console.log('params', params)
   console.log('routeMatch', routeMatch)
   // modal actions
   const [open, setOpen] = React.useState(true);
   const [confirmLoading, setConfirmLoading] = React.useState(false);
-  // const [modalText, setModalText] = React.useState("Content of the modal");
 
-  const { context } = useContext(Context);
-  const { setContext } = useContext(Context);
-
-  const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const handleOk = () => {
     // setModalText("The modal will be closed after two seconds");
@@ -41,7 +28,6 @@ const LoginForm: React.FC = () => {
   const handleCancel = () => {
     localStorage.removeItem("description");
     localStorage.removeItem("buttonClick");
-    setContext({ ...context, isLandingHide: null });
     setOpen(false);
     window.location.replace("https://acrm.vip");
   };
@@ -50,11 +36,11 @@ const LoginForm: React.FC = () => {
     localStorage.setItem("jwt", token);
   }
 
-  function getJwtTokenFromStorage() {
-    return localStorage.getItem("jwt");
-  }
+  // function getJwtTokenFromStorage() {
+  //   return localStorage.getItem("jwt");
+  // }
 
-  const setUserToStorage = () => {};
+  // const setUserToStorage = () => {};
 
   const onFinish = (values: any) => {
     localStorage.setItem("acrm-vip-user", JSON.stringify(values.username));
@@ -74,7 +60,6 @@ const LoginForm: React.FC = () => {
         setJwtTokenToStorage(token);
 
         setAuthToken(token);
-        // dispatch(fetchEntities())
         navigate("/app");
       })
       .catch((error) => {
@@ -82,24 +67,14 @@ const LoginForm: React.FC = () => {
       });
   };
 
-  useEffect(() => {
-    if (routeMatch) {
-      setOpen(false);
-      onFinish({ username: "pilot", password: "pilot_user" });
-    }
-
-    return console.log("SEND");
-  }, []);
-
-  return (
+   return (
     <div className="login-page">
-      <Modal
+        <Modal
         maskStyle={{
           backgroundColor: "#e9eef5",
         }}
         width={400}
         className="login-container"
-        // style={{boxShadow: "0px 49px 8px 3px rgba(32, 145, 235, 0.21)", borderRadius: "10px" }}
         title="Log in to continue"
         open={open}
         onOk={handleOk}
@@ -169,6 +144,7 @@ const LoginForm: React.FC = () => {
           </Form>
         </div>
       </Modal>
+
     </div>
   );
 };
