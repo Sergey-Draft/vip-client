@@ -1,5 +1,6 @@
 @import "../../index.scss";
 
+
 .chat-page-header {
   height: 2vh;
 }
@@ -8,7 +9,7 @@
 .chat-page {
   display: flex;
   flex-direction: row;
-  height: 82%;
+  height: 80vh;
   align-content: space-between;
   justify-content: flex-end;
   align-items: stretch;

@@ -93,6 +93,10 @@ const UserStories: React.FC = () => {
     intercom: "",
   };
 
+  // const initialActiveChats = [
+  //   'mailchimp', 'jivosite', 'database', 'intercom', 'telegram'
+  // ]
+
   // change chats status
   const [activeChats, setIsActiveChats] = React.useState<any>([]);
 
