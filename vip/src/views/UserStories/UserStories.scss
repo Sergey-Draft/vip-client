@@ -9,9 +9,8 @@
 .chat-page {
   display: flex;
   flex-direction: row;
-  height: 80vh;
+  height: 78vh;
   align-content: space-between;
-  justify-content: flex-end;
   align-items: stretch;
 }
 
@@ -120,11 +119,23 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  padding: 10px 0 0 0;
 }
 
+.controls-panel .emoji-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.controls-panel .emoji-container span {
+  cursor: pointer;
+  font-size: 1.2rem;
+  margin-right: 3px;
+}
 // client area
 .client-area-wrapper {
-  width: 55%;
+  width: 65%;
 }
 .client-area-name {
   width: 100%;
@@ -139,7 +150,6 @@
   flex-direction: row;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 25px;
   margin: 5px;
   padding: 25px;
   background-color: #e7e7e7;

@@ -59,18 +59,18 @@ const listOfUsers = [
 ];
 
 const iconsForCard = [
-  TeamOutlined,
-  CalendarOutlined,
-  ScheduleOutlined,
-  DollarOutlined,
-  AlertOutlined,
-  DollarCircleOutlined,
-  EuroOutlined,
-  ExperimentOutlined,
-  CrownOutlined,
-  CoffeeOutlined,
-  BankOutlined,
-  DeploymentUnitOutlined,
+  <TeamOutlined />,
+  <CalendarOutlined />,
+  <ScheduleOutlined />,
+  <DollarOutlined />,
+  <AlertOutlined />,
+  <DollarCircleOutlined />,
+  <EuroOutlined />,
+  <ExperimentOutlined />,
+  <CrownOutlined />,
+  <CoffeeOutlined />,
+  <BankOutlined />,
+  <DeploymentUnitOutlined />,
 ];
 
 const UserStories: React.FC = () => {
@@ -93,15 +93,20 @@ const UserStories: React.FC = () => {
     intercom: "",
   };
 
-  // const initialActiveChats = [
-  //   'mailchimp', 'jivosite', 'database', 'intercom', 'telegram'
-  // ]
+  const initialActiveChats = [
+    "mailchimp",
+    "jivosite",
+    "database",
+    "intercom",
+    "telegram",
+  ];
 
   // change chats status
-  const [activeChats, setIsActiveChats] = React.useState<any>([]);
+  const [activeChats, setIsActiveChats] =
+    React.useState<any>(initialActiveChats);
 
   const [userHistory, setUserHistory] = React.useState<any[]>([]);
-  const [tabKey, setTabKey] = React.useState<any>("intercom");
+  const [tabKey, setTabKey] = React.useState<any>("mailchimp");
   const [inputsState, setInputsState] = React.useState<any>(initialInputsState);
 
   const inputsHandler = (event: { target: any }) => {
@@ -112,6 +117,34 @@ const UserStories: React.FC = () => {
     });
     console.log(inputsState);
   };
+
+  const sendMessage = () => {
+    if(inputsState[tabKey].trim() === "") {
+      return
+    }
+    const sendData = {
+      user_id: [params.id],
+      message: inputsState[tabKey],
+    };
+    dispatch(sendMsg(tabKey, sendData));
+    setInputsState(initialInputsState);
+  }
+
+  const handleEnterPress = (e: any) => {
+    console.log(e);
+    if (e.keyCode === 13) {
+      sendMessage();
+    }
+  };
+
+  const emojiHandler = (e: any) => {
+    setInputsState({
+      ...inputsState,
+      [tabKey]: (inputsState[tabKey] += e.target.outerText),
+    });
+  };
+
+
 
   // eslint-disable-next-line consistent-return
   const onPickedChatShown = (checkedValues: CheckboxValueType[]) => {
@@ -126,9 +159,8 @@ const UserStories: React.FC = () => {
       setUserHistory(
         filteredHistory.sort((a, b) => (a.time > b.time ? 1 : -1))
       );
-      
     }
-    setIsActiveChats([...checkedValues])
+    setIsActiveChats([...checkedValues]);
     console.log("checked = ", checkedValues);
     console.log("activeChats = ", activeChats);
   };
@@ -153,6 +185,7 @@ const UserStories: React.FC = () => {
     setTabKey(key);
   };
 
+
   const items: TabsProps["items"] = [
     {
       key: "mailchimp",
@@ -166,13 +199,13 @@ const UserStories: React.FC = () => {
           bordered={false}
           autoSize={{ minRows: 3, maxRows: 5 }}
           maxLength={1000}
+          onKeyDown={(e) => handleEnterPress(e)}
         />,
       ],
     },
     {
       key: "jivosite",
       label: `Jivosite`,
-      disabled: true,
       children: [
         <TextArea
           placeholder="Enter your message jivosite"
@@ -182,6 +215,7 @@ const UserStories: React.FC = () => {
           bordered={false}
           autoSize={{ minRows: 3, maxRows: 5 }}
           maxLength={1000}
+          onKeyDown={(e) => handleEnterPress(e)}
         />,
       ],
     },
@@ -197,6 +231,7 @@ const UserStories: React.FC = () => {
           bordered={false}
           autoSize={{ minRows: 3, maxRows: 5 }}
           maxLength={1000}
+          onKeyDown={(e) => handleEnterPress(e)}
         />,
       ],
     },
@@ -212,6 +247,7 @@ const UserStories: React.FC = () => {
           bordered={false}
           autoSize={{ minRows: 3, maxRows: 5 }}
           maxLength={1000}
+          onKeyDown={(e) => handleEnterPress(e)}
         />,
       ],
     },
@@ -275,9 +311,10 @@ const UserStories: React.FC = () => {
 
   return (
     <>
-     {/* <div className="chat-page-header">Chat</div> */}
+      {/* <div className="chat-page-header">Chat</div> */}
       <div className="chat-messengers">
         <Checkbox.Group
+          defaultValue={initialActiveChats}
           style={{
             width: "100%",
             display: "flex",
@@ -287,32 +324,62 @@ const UserStories: React.FC = () => {
           }}
           onChange={onPickedChatShown}
         >
-          <Checkbox value="mailchimp" key="mailchimp" >
+          <Checkbox value="mailchimp" key="mailchimp">
             {" "}
             <div className="sender-logo">
               {" "}
-              <img src={mailChimpLogo} className={`${activeChats.includes("mailchimp")? "checked": ""}`} alt="mailChimpLogo" />{" "}
+              <img
+                src={mailChimpLogo}
+                className={`${
+                  activeChats.includes("mailchimp") ? "checked" : ""
+                }`}
+                alt="mailChimpLogo"
+              />{" "}
             </div>
           </Checkbox>
           <Checkbox value="jivosite" key="jivosite">
             <div className="sender-logo">
               {" "}
-              <img src={jivochatLogo} className={`${activeChats.includes("jivosite")? "checked": ""}`} alt="jivosite" />{" "}
+              <img
+                src={jivochatLogo}
+                className={`${
+                  activeChats.includes("jivosite") ? "checked" : ""
+                }`}
+                alt="jivosite"
+              />{" "}
             </div>
           </Checkbox>
           <Checkbox value="database" key="clickhouse">
             <div className="sender-logo">
-              <img src={clickhouseLogo} className={`${activeChats.includes("database")? "checked": ""}`} alt="clickhouse" />{" "}
+              <img
+                src={clickhouseLogo}
+                className={`${
+                  activeChats.includes("database") ? "checked" : ""
+                }`}
+                alt="clickhouse"
+              />{" "}
             </div>
           </Checkbox>
           <Checkbox value="intercom" key="intercom">
             <div className="sender-logo">
-              <img src={intercomLogo} className={`${activeChats.includes("intercom")? "checked": ""}`} alt="intercom" />{" "}
+              <img
+                src={intercomLogo}
+                className={`${
+                  activeChats.includes("intercom") ? "checked" : ""
+                }`}
+                alt="intercom"
+              />{" "}
             </div>
           </Checkbox>
           <Checkbox value="telegram" key="telegram">
             <div className="sender-logo">
-              <img src={telegramLogo} className={`${activeChats.includes("telegram")? "checked": ""}`} alt="telegram" />{" "}
+              <img
+                src={telegramLogo}
+                className={`${
+                  activeChats.includes("telegram") ? "checked" : ""
+                }`}
+                alt="telegram"
+              />{" "}
             </div>
           </Checkbox>
         </Checkbox.Group>
@@ -331,20 +398,49 @@ const UserStories: React.FC = () => {
               />
             </div>
             <div className="controls-panel">
-              controls
+              <div
+                className="emoji-container"
+                role="presentation"
+                onClick={(e) => {
+                  emojiHandler(e);
+                }}
+              >
+                <span className="grinning-face" role="presentation">
+                  {" "}
+                  &#128512;
+                </span>
+                <span className="dog-face" role="presentation">
+                  &#128054;
+                </span>
+                <span className="tears-joy" role="presentation">
+                &#128514;
+                </span>
+                <span className="sunglasses-face" role="presentation">
+                &#128526;
+                </span>
+                <span className="devil-face" role="presentation">
+                &#128520;
+                </span>	
+                <span className="screaming-face" role="presentation">
+                &#128561;
+                </span>
+                <span className="clown-face" role="presentation">
+                &#129313;
+                </span>
+                <span className="money-bag" role="presentation">
+                &#128176;
+                </span>
+                <span className="gift-box" role="presentation">
+                &#127880;
+                </span>
+              </div>
+
               <Button
                 shape="circle"
                 type="text"
                 style={{ color: "gray" }}
                 icon={<SendOutlined />}
-                onClick={() => {
-                  const sendData = {
-                    user_id: [params.id],
-                    message: inputsState[tabKey],
-                  };
-                  dispatch(sendMsg(tabKey, sendData));
-                  setInputsState(initialInputsState);
-                }}
+                onClick={sendMessage}
               />
             </div>
           </div>
@@ -360,7 +456,7 @@ const UserStories: React.FC = () => {
             type="card"
           />
         </div>
-      </div> 
+      </div>
     </>
   );
 };
