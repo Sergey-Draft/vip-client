@@ -197,15 +197,21 @@ const ManagementUsers = () => {
           </Button>
         )}
       </div>
-      <Table
-        columns={columns}
-        dataSource={users}
-        scroll={{ y: "70vh" }}
-        rowKey="user_id"
-        pagination={false}
-        size="middle"
-        style={{ marginTop: "40px" }}
-      />
+      <div className="table-wrapper">
+        <div className="table-name">Users</div>
+        <div className="table-container">
+          <Table
+            columns={columns}
+            dataSource={users}
+            scroll={{ y: "70vh" }}
+            rowKey="user_id"
+            pagination={false}
+            size="middle"
+            style={{ marginTop: "40px" }}
+          />
+        </div>
+      </div>
+
       {isModalDelete && <ModalDelete infoDeleteUser={infoDeleteUser} />}
       {isModalAddUser && (
         <ModalAddUser name={inputName} password={password} email={inputEmail} />

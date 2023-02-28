@@ -315,6 +315,7 @@ const Connections = () => {
           Add connection
         </Button>
       </div>
+
       <Table
         columns={columns}
         dataSource={listServerConnections}
@@ -323,6 +324,7 @@ const Connections = () => {
         pagination={false}
         size="middle"
       />
+
       {isEditingDatabase && (
         <ModalClickHouse
           dataForEditDatabase={dataForEditDatabase}
@@ -457,6 +459,7 @@ const Connections = () => {
           Add datasource
         </Button>
       </div>
+
       <Table
         columns={columnsQuery}
         dataSource={listServerQueries}
@@ -465,6 +468,7 @@ const Connections = () => {
         pagination={false}
         size="middle"
       />
+
       {isEditingQuery && (
         <ModalQuery
           dataForEditQuery={dataForEditQuery}

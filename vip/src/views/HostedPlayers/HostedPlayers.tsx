@@ -263,7 +263,7 @@ const HostedPlayers: React.FC = () => {
         Hosted Players
       </Divider> */}
       <div className="table-wrapper">
-        <div className="table-name">Players</div>
+        <div className="table-name">Hosted</div>
         <div className="table-container">
           <Table
             rowSelection={{
