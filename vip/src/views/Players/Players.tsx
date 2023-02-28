@@ -1,11 +1,25 @@
 /* eslint-disable consistent-return */
 import React from "react";
 import "./Players.scss";
-import { AutoComplete, Button, InputNumber, Select, Space, Spin, Table, Tag } from "antd";
+import {
+  AutoComplete,
+  Button,
+  InputNumber,
+  Select,
+  Space,
+  Spin,
+  Table,
+  Tag,
+} from "antd";
 import type { ColumnsType, TableProps, ColumnType } from "antd/es/table";
 import type { InputRef } from "antd";
 import Input from "antd/es/input/Input";
-import { EditOutlined, SearchOutlined, SendOutlined, UndoOutlined } from "@ant-design/icons";
+import {
+  EditOutlined,
+  SearchOutlined,
+  SendOutlined,
+  UndoOutlined,
+} from "@ant-design/icons";
 import Modal from "antd/es/modal/Modal";
 import type { FilterConfirmProps } from "antd/es/table/interface";
 import Highlighter from "react-highlight-words";
@@ -37,7 +51,6 @@ const Players: React.FC = () => {
   type DataIndex = keyof DataType;
 
   // console.log("users", users);
-
 
   // -------------------------------------------------- filter ------------------------
 
@@ -192,16 +205,13 @@ const Players: React.FC = () => {
   const [searchField, setSearchField] = React.useState("");
   const [isSearching, setIsSearching] = React.useState(false);
 
-
-
   function searchCharacters(search: unknown) {
-    setIsSearching(true)
-    return playersApi.searchID(search)
-      .then(r => {
-        const searchResult = r.data
-        setTableData([...searchResult]);
-        setIsSearching(false); 
-      } );
+    setIsSearching(true);
+    return playersApi.searchID(search).then((r) => {
+      const searchResult = r.data;
+      setTableData([...searchResult]);
+      setIsSearching(false);
+    });
   }
 
   const onEditManager = (record: DataType) => {
@@ -215,7 +225,7 @@ const Players: React.FC = () => {
       placeholder="search by ID"
       value={searchField}
       style={{ display: "flex", width: "25%" }}
-      onChange={(e:React.ChangeEvent<HTMLInputElement>) => {
+      onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
         const currentValue = e.target.value;
         // if(!Number(currentValue)) {
         //   return
@@ -239,41 +249,41 @@ const Players: React.FC = () => {
             flexDirection: "row",
             justifyContent: "space-between",
             flexWrap: "wrap",
-            padding: "0 5px 0 5px"
+            padding: "0 5px 0 5px",
           }}
         >
           {FilterByNameInput}
-          <div           style={{
-            display: "flex",
-            flexDirection: "row",
-            gap: "1rem",
-          }} >
-                      <Button
-            icon={<SearchOutlined />}
-            type="primary"
-            onClick={() => {
-              if(!searchField) {
-                return
-              }
-              searchCharacters(searchField)
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              gap: "1rem",
             }}
           >
-            Search by ID (includes)
-          </Button>
-          <Button
-            icon={<UndoOutlined />}
-            className="reset-btn"
-            type="primary"
-            onClick={() => {
-              setTableData(players)
-              setSearchField("");
-            }}
-          >
-            Reset
-          </Button>
+            <Button
+              icon={<SearchOutlined />}
+              type="primary"
+              onClick={() => {
+                if (!searchField) {
+                  return;
+                }
+                searchCharacters(searchField);
+              }}
+            >
+              Search by ID (includes)
+            </Button>
+            <Button
+              icon={<UndoOutlined />}
+              className="reset-btn"
+              type="primary"
+              onClick={() => {
+                setTableData(players);
+                setSearchField("");
+              }}
+            >
+              Reset
+            </Button>
           </div>
-
-
         </div>
       ),
       width: "30%",
@@ -289,7 +299,7 @@ const Players: React.FC = () => {
           // ...getColumnSearchProps("user_id"),
         },
         {
-          title: "last 30 days deposits",
+          title: "Last 30 days deposits",
           width: "fit-content",
           dataIndex: "last_30_days_deposits",
           sorter: (a, b) => a.last_30_days_deposits - b.last_30_days_deposits,
@@ -297,7 +307,7 @@ const Players: React.FC = () => {
           ...getColumnSearchProps("last_30_days_deposits"),
         },
         {
-          title: "last 30 days withdraw",
+          title: "Last 30 days withdraw",
           width: "fit-content",
           dataIndex: "last_30_days_withdraw",
           sorter: (a, b) => a.last_30_days_withdraw - b.last_30_days_withdraw,
@@ -305,7 +315,7 @@ const Players: React.FC = () => {
           ...getColumnSearchProps("last_30_days_withdraw"),
         },
         {
-          title: "avg bets 7 days",
+          title: "Avg bets 7 days",
           width: "fit-content",
           dataIndex: "avg_bets_7_days",
           sorter: (a, b) => a.avg_bets_7_days - b.avg_bets_7_days,
@@ -313,21 +323,21 @@ const Players: React.FC = () => {
           ...getColumnSearchProps("avg_bets_7_days"),
         },
         {
-          title: "last purchase date",
+          title: "Last purchase date",
           dataIndex: "last_purchase_date",
           sorter: (a, b) => a.total_deposits - b.total_deposits,
           defaultSortOrder: "descend",
           ...getColumnSearchProps("total_deposits"),
         },
         {
-          title: "last purchase date",
+          title: "Last purchase date",
           dataIndex: "last_purchase_date",
           sorter: (a, b) => a.total_deposits - b.total_deposits,
           defaultSortOrder: "descend",
           ...getColumnSearchProps("total_deposits"),
         },
         {
-          title: "ggr 7 days",
+          title: "Ggr 7 days",
           dataIndex: "ggr_7_days",
           sorter: (a: any, b: any) =>
             new Date(a.ggr_7_days).getTime() -
@@ -421,8 +431,6 @@ const Players: React.FC = () => {
     }
   };
 
-
-
   if (loading) {
     return (
       <div
@@ -444,74 +452,74 @@ const Players: React.FC = () => {
 
   return (
     <div className="table-wrapper">
-        <div className="table-name">Players</div>
-        <div className="table-container">
-          <Table
-            rowSelection={{
-              type: "checkbox",
-              ...rowSelection,
-            }}
-            columns={columns}
-            dataSource={tableData}
-            // expandable={{
-            //   expandedRowRender: (record) => record.company.name,
-            //   // rowExpandable: (record) => record.name !== 'Not Expandable',
-            // }}
-            loading={loading || isSearching}
-            onChange={onChange}
-            // scroll={{ y: "60vh" }}
-            rowKey="user_id"
-            // pagination={false}
-            bordered
-            size="middle"
-          />
-          <Modal
-            title="Select Player Manager"
-            open={isEditing}
-            okText="Save"
-            onCancel={() => {
-              setIsEditing(false);
-            }}
-            onOk={() => {
-              setTableData((pre: any) =>
-                pre.map((player: DataType) => {
-                  if (player.user_id === editingPlayer.user_id) {
-                    console.log(editingPlayer);
+      <div className="table-name">Players</div>
+      <div className="table-container">
+        <Table
+          rowSelection={{
+            type: "checkbox",
+            ...rowSelection,
+          }}
+          columns={columns}
+          dataSource={tableData}
+          // expandable={{
+          //   expandedRowRender: (record) => record.company.name,
+          //   // rowExpandable: (record) => record.name !== 'Not Expandable',
+          // }}
+          loading={loading || isSearching}
+          onChange={onChange}
+          // scroll={{ y: "60vh" }}
+          rowKey="user_id"
+          // pagination={false}
+          bordered
+          size="middle"
+        />
+        <Modal
+          title="Select Player Manager"
+          open={isEditing}
+          okText="Save"
+          onCancel={() => {
+            setIsEditing(false);
+          }}
+          onOk={() => {
+            setTableData((pre: any) =>
+              pre.map((player: DataType) => {
+                if (player.user_id === editingPlayer.user_id) {
+                  console.log(editingPlayer);
+                  // eslint-disable-next-line no-param-reassign
+                  player.manager = managerName;
+                  console.log(player);
+                  handleSendHost(editingPlayer);
+                }
+                return player;
+              })
+            );
+            if (rowKeys.length > 0) {
+              rowKeys.map((key) =>
+                // eslint-disable-next-line array-callback-return
+                tableData.map((row) => {
+                  if (key === row.user_id) {
                     // eslint-disable-next-line no-param-reassign
-                    player.manager = managerName;
-                    console.log(player);
-                    handleSendHost(editingPlayer);
+                    row.manager = managerName;
                   }
-                  return player;
                 })
               );
-              if (rowKeys.length > 0) {
-                rowKeys.map((key) =>
-                  // eslint-disable-next-line array-callback-return
-                  tableData.map((row) => {
-                    if (key === row.user_id) {
-                      // eslint-disable-next-line no-param-reassign
-                      row.manager = managerName;
-                    }
-                  })
-                );
-              }
-              console.log("SELECTED: ", editingPlayer);
-              setIsEditing(false);
-              setManager("");
-            }}
-          >
-            <Select
-              placeholder="select Manager"
-              allowClear
-              style={{ width: "300px" }}
-              value={managerName}
-              onChange={handleChange}
-              options={users}
-            />
-          </Modal>
-        </div>
+            }
+            console.log("SELECTED: ", editingPlayer);
+            setIsEditing(false);
+            setManager("");
+          }}
+        >
+          <Select
+            placeholder="select Manager"
+            allowClear
+            style={{ width: "300px" }}
+            value={managerName}
+            onChange={handleChange}
+            options={users}
+          />
+        </Modal>
       </div>
+    </div>
   );
 };
 

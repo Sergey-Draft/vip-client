@@ -259,68 +259,73 @@ const HostedPlayers: React.FC = () => {
       >
         <PersonalKPI />
       </div>
-      <Divider style={{ marginTop: "6%" }} plain>
+      {/* <Divider style={{ marginTop: "6%" }} plain>
         Hosted Players
-      </Divider>
+      </Divider> */}
+      <div className="table-wrapper">
+        <div className="table-name">Players</div>
+        <div className="table-container">
+          <Table
+            rowSelection={{
+              type: "checkbox",
+              ...rowSelection,
+            }}
+            onRow={(record, rowIndex) => ({
+              onClick: (event) => {
+                console.log(record, event);
+                setRowData(record);
+              },
+            })}
+            expandable={{
+              // eslint-disable-next-line react/no-unstable-nested-components
+              expandedRowRender: (record) => (
+                <table className="hosted-table">
+                  <thead>
+                    <tr>
+                      <th>Avg_bet_amount_7_days </th>
+                      <th>Avg_bets_7_days</th>
+                      <th>Avg_purchase_amount_30_day</th>
+                      <th>Ggr_7_days</th>
+                      <th>Last_30_days_deposits</th>
+                      <th>Last_30_days_withdraw</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>{record.avg_bet_amount_7_days}</td>
+                      <td>{record.avg_bets_7_days}</td>
+                      <td>{record.avg_purchase_amount_30_day}</td>
+                      <td>{record.ggr_7_days}</td>
+                      <td>{record.last_30_days_deposits}</td>
+                      <td>{record.last_30_days_withdraw}</td>
+                    </tr>
+                  </tbody>
+                </table>
 
-      <Table
-        rowSelection={{
-          type: "checkbox",
-          ...rowSelection,
-        }}
-        onRow={(record, rowIndex) => ({
-          onClick: (event) => {
-            console.log(record, event);
-            setRowData(record);
-          },
-        })}
-        expandable={{
-          // eslint-disable-next-line react/no-unstable-nested-components
-          expandedRowRender: (record) => (
-            <table className="hosted-table">
-              <thead>
-                <tr>
-                  <th>avg_bet_amount_7_days </th>
-                  <th>avg_bets_7_days</th>
-                  <th>avg_purchase_amount_30_day</th>
-                  <th>ggr_7_days</th>
-                  <th>last_30_days_deposits</th>
-                  <th>last_30_days_withdraw</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>{record.avg_bet_amount_7_days}</td>
-                  <td>{record.avg_bets_7_days}</td>
-                  <td>{record.avg_purchase_amount_30_day}</td>
-                  <td>{record.ggr_7_days}</td>
-                  <td>{record.last_30_days_deposits}</td>
-                  <td>{record.last_30_days_withdraw}</td>
-                </tr>
-              </tbody>
-            </table>
+                // <ul>
+                //   <li> avg_bet_amount_7_days : {record.avg_bet_amount_7_days}</li>
+                //   <li> avg_bets_7_days : {record.avg_bets_7_days}</li>
+                //   <li>
+                //     {" "}
+                //     avg_purchase_amount_30_day : {record.avg_purchase_amount_30_day}
+                //   </li>
+                //   <li> ggr_7_days : {record.ggr_7_days}</li>
+                // </ul>
+              ),
+              // rowExpandable: (record) => record.name !== 'Not Expandable',
+            }}
+            loading={data.length === 0}
+            columns={columns}
+            dataSource={data}
+            onChange={onChange}
+            scroll={{ y: "70vh" }}
+            rowKey="user_id"
+            bordered
+            size="middle"
+          />
+        </div>
+      </div>
 
-            // <ul>
-            //   <li> avg_bet_amount_7_days : {record.avg_bet_amount_7_days}</li>
-            //   <li> avg_bets_7_days : {record.avg_bets_7_days}</li>
-            //   <li>
-            //     {" "}
-            //     avg_purchase_amount_30_day : {record.avg_purchase_amount_30_day}
-            //   </li>
-            //   <li> ggr_7_days : {record.ggr_7_days}</li>
-            // </ul>
-          ),
-          // rowExpandable: (record) => record.name !== 'Not Expandable',
-        }}
-        loading={data.length === 0}
-        columns={columns}
-        dataSource={data}
-        onChange={onChange}
-        scroll={{ y: "70vh" }}
-        rowKey="user_id"
-        bordered
-        size="middle"
-      />
       <Modal
         title="Add comment"
         open={isEditing}
