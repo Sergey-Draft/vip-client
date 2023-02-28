@@ -47,7 +47,6 @@ const HostedPlayers: React.FC = () => {
     comment: string;
   }
 
-
   const initialDataType = {
     user_id: null as unknown as number,
     last_purchase_date: "",
@@ -157,19 +156,19 @@ const HostedPlayers: React.FC = () => {
     },
 
     {
-      title: "last purchase",
+      title: "Last purchase",
       width: "fit-content",
       dataIndex: "last_purchase_date",
       sorter: (a: any, b: any) => a.last_purchase_date - b.last_purchase_date,
       defaultSortOrder: "descend",
     },
     {
-      title: "payment type",
+      title: "Payment type",
       width: "fit-content",
       render: (record) => record.payment_type,
     },
     {
-      title: "activity",
+      title: "Activity",
       width: "fit-content",
       render: (record) => {
         if (record.activity === "active") {
@@ -179,7 +178,7 @@ const HostedPlayers: React.FC = () => {
       },
     },
     {
-      title: "total deposit",
+      title: "Total deposit",
       width: "fit-content",
       dataIndex: "total_deposit",
       sorter: (a: any, b: any) => a.total_deposit - b.total_deposit,
