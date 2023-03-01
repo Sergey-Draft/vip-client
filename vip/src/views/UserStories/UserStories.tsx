@@ -5,21 +5,7 @@ import { Button, Checkbox, Spin, Tabs, TabsProps } from "antd";
 import { useLocation, useParams } from "react-router-dom";
 import uuid from "react-uuid";
 import TextArea from "antd/es/input/TextArea";
-import {
-  AlertOutlined,
-  BankOutlined,
-  CalendarOutlined,
-  CoffeeOutlined,
-  CrownOutlined,
-  DeploymentUnitOutlined,
-  DollarCircleOutlined,
-  DollarOutlined,
-  EuroOutlined,
-  ExperimentOutlined,
-  ScheduleOutlined,
-  SendOutlined,
-  TeamOutlined,
-} from "@ant-design/icons";
+import { SendOutlined } from "@ant-design/icons";
 import { CheckboxValueType } from "antd/es/checkbox/Group";
 import { ThunkDispatch } from "redux-thunk";
 import { AnyAction } from "redux";
@@ -58,21 +44,6 @@ const listOfUsers = [
   },
 ];
 
-const iconsForCard = [
-  <TeamOutlined />,
-  <CalendarOutlined />,
-  <ScheduleOutlined />,
-  <DollarOutlined />,
-  <AlertOutlined />,
-  <DollarCircleOutlined />,
-  <EuroOutlined />,
-  <ExperimentOutlined />,
-  <CrownOutlined />,
-  <CoffeeOutlined />,
-  <BankOutlined />,
-  <DeploymentUnitOutlined />,
-];
-
 const UserStories: React.FC = () => {
   const params = useParams();
   const location = useLocation();
@@ -101,21 +72,28 @@ const UserStories: React.FC = () => {
     "telegram",
   ];
 
+  interface initialInputsStateType {
+    mailchimp: string;
+    jivosite: string;
+    clickhouse: string;
+    telegram: string;
+    intercom: string;
+    [tabKey: string]: string
+}
+
   // change chats status
-  const [activeChats, setIsActiveChats] =
-    React.useState<any>(initialActiveChats);
+  const [activeChats, setIsActiveChats] =React.useState<CheckboxValueType[]>(initialActiveChats);
+  const [userHistory, setUserHistory] = React.useState<unknown[]>([]);
+  const [tabKey, setTabKey] = React.useState<string>("mailchimp");
+  const [titleTabKey, setTitleTabKey] = React.useState<string>("1");
+  const [inputsState, setInputsState] = React.useState<initialInputsStateType>(initialInputsState);
 
-  const [userHistory, setUserHistory] = React.useState<any[]>([]);
-  const [tabKey, setTabKey] = React.useState<any>("mailchimp");
-  const [inputsState, setInputsState] = React.useState<any>(initialInputsState);
-
-  const inputsHandler = (event: { target: any }) => {
-    console.log(event.target.name);
+  const inputsHandler = (event:  { target: HTMLTextAreaElement }) => {
+    // console.log(event.target);
     setInputsState({
       ...inputsState,
       [event.target.name]: event.target.value,
     });
-    console.log(inputsState);
   };
 
   const sendMessage = () => {
@@ -130,8 +108,7 @@ const UserStories: React.FC = () => {
     setInputsState(initialInputsState);
   }
 
-  const handleEnterPress = (e: any) => {
-    console.log(e);
+  const handleEnterPress = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.keyCode === 13) {
       sendMessage();
     }
@@ -152,7 +129,6 @@ const UserStories: React.FC = () => {
       const filteredHistory: any[] = [];
       checkedValues.forEach((value) =>
         history.forEach((item: { key: string | number | boolean }) => {
-          console.log(item);
           if (item.key === value) filteredHistory.push(item);
         })
       );
@@ -161,13 +137,12 @@ const UserStories: React.FC = () => {
       );
     }
     setIsActiveChats([...checkedValues]);
-    console.log("checked = ", checkedValues);
-    console.log("activeChats = ", activeChats);
+    // console.log("checked = ", checkedValues);
+    // console.log("activeChats = ", activeChats);
   };
 
   useEffect(() => {
     if (Object.keys(params).length !== 0) {
-      // console.log("params", params);
       setContext({ ...context, userID: params.id });
       dispatch(fetchHistory(params.id as string));
     }
@@ -181,8 +156,13 @@ const UserStories: React.FC = () => {
   }, [history]);
 
   const onChangeTabs = (key: string) => {
-    console.log(key);
+    // console.log(key);
     setTabKey(key);
+  };
+
+  const onChangeTitleTabs = (key: string) => {
+    // console.log(key);
+    setTitleTabKey(key);
   };
 
 
@@ -192,6 +172,7 @@ const UserStories: React.FC = () => {
       label: `Mailchimp`,
       children: [
         <TextArea
+        key="mailchimp"
           placeholder="Enter your message mailchimp"
           name="mailchimp"
           value={inputsState.mailchimp}
@@ -208,6 +189,7 @@ const UserStories: React.FC = () => {
       label: `Jivosite`,
       children: [
         <TextArea
+        key="jivosite"
           placeholder="Enter your message jivosite"
           name="jivosite"
           value={inputsState.jivosite}
@@ -224,6 +206,7 @@ const UserStories: React.FC = () => {
       label: `Intercom`,
       children: [
         <TextArea
+        key="intercom"
           placeholder="Enter your message intercom"
           name="intercom"
           value={inputsState.intercom}
@@ -240,6 +223,7 @@ const UserStories: React.FC = () => {
       label: `Telegram`,
       children: [
         <TextArea
+        key="telegram"
           placeholder="Enter your telegram"
           name="telegram"
           value={inputsState.telegram}
@@ -258,7 +242,7 @@ const UserStories: React.FC = () => {
       key: "1",
       label: `Last messages`,
       children: [
-        <div className="list-item-user__container">
+        <div className="list-item-user__container" key="user__container">
           {listOfUsers.map((item) => (
             <ListItemUser
               id={item.id}
@@ -275,10 +259,10 @@ const UserStories: React.FC = () => {
       key: "2",
       label: `Player's information`,
       children: [
-        <div className="card-message-page-wrapper">
+        <div className="card-message-page-wrapper" key="message-page-wrapper">
           {location.state ? (
             Object.keys(location.state).map((keyItem) => (
-              <CardMessagePage keyItem={keyItem} items={location.state} />
+              <CardMessagePage keyItem={keyItem} items={location.state} key={uuid()} />
             ))
           ) : (
             <p>Player not selected</p>
@@ -307,7 +291,6 @@ const UserStories: React.FC = () => {
     );
   }
 
-  // console.log("location.state", location.state);
 
   return (
     <>
@@ -451,7 +434,7 @@ const UserStories: React.FC = () => {
           <Tabs
             defaultActiveKey="1"
             items={titleTabs}
-            onChange={onChangeTabs}
+            onChange={onChangeTitleTabs}
             size="small"
             type="card"
           />
