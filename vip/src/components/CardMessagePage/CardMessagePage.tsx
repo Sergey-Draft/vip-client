@@ -22,18 +22,18 @@ interface CardMessagePagePropsType {
 }
 
 const iconsForCard = [
-  TeamOutlined,
-  CalendarOutlined,
-  ScheduleOutlined,
-  DollarOutlined,
-  AlertOutlined,
-  DollarCircleOutlined,
-  EuroOutlined,
-  ExperimentOutlined,
-  CrownOutlined,
-  CoffeeOutlined,
-  BankOutlined,
-  DeploymentUnitOutlined,
+  <TeamOutlined />,
+  <CalendarOutlined /> ,
+  <ScheduleOutlined />,
+  <DollarOutlined />,
+  <AlertOutlined />,
+  <DollarCircleOutlined />,
+  <EuroOutlined />,
+  <ExperimentOutlined />,
+  <CrownOutlined />,
+  <CoffeeOutlined />,
+  <BankOutlined />,
+  <DeploymentUnitOutlined />,
 ];
 
 const CardMessagePage: React.FC<CardMessagePagePropsType> = ({
@@ -45,14 +45,9 @@ const CardMessagePage: React.FC<CardMessagePagePropsType> = ({
 
   return keyItem !== "comment" ? (
     <div className="card-message-page__container">
-      {/* <div className="card-message-page__img">{icon}</div> */}
-      {iconsForCard.map((Icon) => (
         <div className="card-message-page__img">
-          {" "}
-          <Icon />
+        {iconsForCard[Math.floor(Math.random() * iconsForCard.length)]}
         </div>
-      ))}
-      {/* <CardMessagePageIcon icon={icon} /> */}
       <div className="card-message-page__text">
         {keyItem.split("_").join(" ")}
       </div>
