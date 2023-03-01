@@ -2,14 +2,11 @@
 import React from "react";
 import "./Players.scss";
 import {
-  AutoComplete,
   Button,
-  InputNumber,
   Select,
   Space,
   Spin,
   Table,
-  Tag,
 } from "antd";
 import type { ColumnsType, TableProps, ColumnType } from "antd/es/table";
 import type { InputRef } from "antd";
@@ -17,13 +14,12 @@ import Input from "antd/es/input/Input";
 import {
   EditOutlined,
   SearchOutlined,
-  SendOutlined,
   UndoOutlined,
 } from "@ant-design/icons";
 import Modal from "antd/es/modal/Modal";
 import type { FilterConfirmProps } from "antd/es/table/interface";
 import Highlighter from "react-highlight-words";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { AnyAction } from "redux";
 import { ThunkDispatch } from "redux-thunk";
@@ -32,7 +28,6 @@ import { AppStateType } from "../../redux/store";
 import { useTypedSelector } from "../../hooks/useTypedSelector";
 import { playersApi } from "../../api";
 import { fetchEntities } from "../../redux/action-creators/entities";
-import useDebounce from "../../helpers/debounce";
 
 const Players: React.FC = () => {
   const { managers: users } = useTypedSelector((state) => state.unique);
@@ -176,7 +171,7 @@ const Players: React.FC = () => {
     {} as DataType
   );
 
-  const { players, loading, error } = useTypedSelector(
+  const { players, loading } = useTypedSelector(
     (state) => state.players
   );
 
@@ -191,7 +186,7 @@ const Players: React.FC = () => {
   }, []);
 
   const handleChange = (value: string) => {
-    console.log(`selected ${value}`);
+    // console.log(`selected ${value}`);
     setManager(value);
   };
 
@@ -215,7 +210,7 @@ const Players: React.FC = () => {
   }
 
   const onEditManager = (record: DataType) => {
-    console.log("EditManager:", record);
+    // console.log("EditManager:", record);
     setIsEditing(true);
     setEdititngPlayer(record);
   };
@@ -227,10 +222,7 @@ const Players: React.FC = () => {
       style={{ display: "flex", width: "25%" }}
       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
         const currentValue = e.target.value;
-        // if(!Number(currentValue)) {
-        //   return
-        // }
-        console.log(e.target.value);
+        // console.log(e.target.value);
         setSearchField(currentValue);
       }}
     />
@@ -325,7 +317,7 @@ const Players: React.FC = () => {
         {
           title: "Last purchase date",
           dataIndex: "last_purchase_date",
-          sorter: (a: any, b: any) => new Date(a.last_purchase_date).getTime() - new Date(b.last_purchase_date).getTime(),
+          sorter: (a, b) => new Date(a.last_purchase_date).getTime() - new Date(b.last_purchase_date).getTime(),
           defaultSortOrder: "descend",
           ...getColumnSearchProps("total_deposits"),
         },
@@ -397,19 +389,15 @@ const Players: React.FC = () => {
   // rowSelection object indicates the need for row selection
   const rowSelection = {
     onChange: (selectedRowKeys: React.Key[], selectedRows: DataType[]) => {
-      console.log(
-        `selectedRowKeys: ${selectedRowKeys}`,
-        "selectedRows: ",
-        selectedRows
-      );
+      // console.log(
+      //   `selectedRowKeys: ${selectedRowKeys}`,
+      //   "selectedRows: ",
+      //   selectedRows
+      // );
       setRowKeys(selectedRowKeys as any);
       setSelectedRows(selectedRows as any);
-      console.log(rowKeys);
+      // console.log(rowKeys);
     },
-    // getCheckboxProps: (record: DataType) => ({
-    //   disabled: record.course === "Disabled User",
-    //   name: record.course,
-    // }),
   };
 
   const handleSendHost = (data: any) => {
@@ -484,10 +472,10 @@ const Players: React.FC = () => {
             setTableData((pre: any) =>
               pre.map((player: DataType) => {
                 if (player.user_id === editingPlayer.user_id) {
-                  console.log(editingPlayer);
+                  // console.log(editingPlayer);
                   // eslint-disable-next-line no-param-reassign
                   player.manager = managerName;
-                  console.log(player);
+                  // console.log(player);
                   handleSendHost(editingPlayer);
                 }
                 return player;
@@ -504,7 +492,7 @@ const Players: React.FC = () => {
                 })
               );
             }
-            console.log("SELECTED: ", editingPlayer);
+            // console.log("SELECTED: ", editingPlayer);
             setIsEditing(false);
             setManager("");
           }}

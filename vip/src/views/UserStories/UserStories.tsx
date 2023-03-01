@@ -50,6 +50,8 @@ const UserStories: React.FC = () => {
   const { setContext } = useContext(Context);
   const { context } = React.useContext(Context);
 
+  console.log('loaction.state', location.state)
+
   const dispatch: ThunkDispatch<AppStateType, never, AnyAction> = useDispatch();
 
   const { history, loading, error } = useTypedSelector(

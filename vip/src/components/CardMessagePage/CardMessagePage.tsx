@@ -17,8 +17,10 @@ import React from "react";
 import "./CardMessagePage.scss";
 
 interface CardMessagePagePropsType {
-  items: any;
-  keyItem: any;
+  items: {
+    [keyItem: string]: string
+  }
+  keyItem: string;
 }
 
 const iconsForCard = [
@@ -39,11 +41,8 @@ const iconsForCard = [
 const CardMessagePage: React.FC<CardMessagePagePropsType> = ({
   items,
   keyItem,
-}) => {
-  // eslint-disable-next-line no-bitwise
-  const randomColor = `#${(((1 << 24) * Math.random()) | 0).toString(16)}`;
-
-  return keyItem !== "comment" ? (
+}) => (
+ keyItem !== "comment" ? (
     <div className="card-message-page__container">
         <div className="card-message-page__img">
         {iconsForCard[Math.floor(Math.random() * iconsForCard.length)]}
@@ -53,7 +52,7 @@ const CardMessagePage: React.FC<CardMessagePagePropsType> = ({
       </div>
       <div className="card-message-page__data">{items[keyItem]}</div>
     </div>
-  ) : null;
-};
+  ) : null
+);
 
 export default CardMessagePage;
