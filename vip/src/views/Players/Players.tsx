@@ -325,13 +325,13 @@ const Players: React.FC = () => {
         {
           title: "Last purchase date",
           dataIndex: "last_purchase_date",
-          sorter: (a, b) => a.total_deposits - b.total_deposits,
+          sorter: (a: any, b: any) => new Date(a.last_purchase_date).getTime() - new Date(b.last_purchase_date).getTime(),
           defaultSortOrder: "descend",
           ...getColumnSearchProps("total_deposits"),
         },
         {
-          title: "Last purchase date",
-          dataIndex: "last_purchase_date",
+          title: "Total deposits",
+          dataIndex: "total_deposits",
           sorter: (a, b) => a.total_deposits - b.total_deposits,
           defaultSortOrder: "descend",
           ...getColumnSearchProps("total_deposits"),
