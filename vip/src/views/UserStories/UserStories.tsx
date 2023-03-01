@@ -114,7 +114,7 @@ const UserStories: React.FC = () => {
     }
   };
 
-  const emojiHandler = (e: any) => {
+  const emojiHandler = (e: React.BaseSyntheticEvent) => {
     setInputsState({
       ...inputsState,
       [tabKey]: (inputsState[tabKey] += e.target.outerText),
@@ -132,6 +132,7 @@ const UserStories: React.FC = () => {
           if (item.key === value) filteredHistory.push(item);
         })
       );
+      console.log(filteredHistory)
       setUserHistory(
         filteredHistory.sort((a, b) => (a.time > b.time ? 1 : -1))
       );
