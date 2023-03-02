@@ -479,8 +479,7 @@
       </div>
     </section>
 
-<<<<<<< HEAD
-    <div id="modal" class="modal bounceIn">
+    <div id="modal" class="modal">
       <div class="modal_txt">
         <div class="form__wrapper">
           <div id="close_modal">+</div>
@@ -498,15 +497,19 @@
                 type="text"
                 name="contact"
                 placeholder="Email"
+                required
+                pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
               />
             </div>
             <div class="form__item">
               <input
                 id="phone"
                 class="form__input"
-                type="text"
+                type="tel"
                 name="phone"
                 placeholder="Phone"
+                required
+                pattern="[0-9_+\s]+"
               />
             </div>
             <div class="form__item">
@@ -525,6 +528,7 @@
                 class="checkbox__input"
                 type="checkbox"
                 name="agreement"
+                required
               />
               <label for="formAgreement" class="form__label"
                 ><span
@@ -539,72 +543,6 @@
         </div>
       </div>
     </div>
-=======
-		<div id="modal" class="modal">
-			<div class="modal_txt">
-				<div class="form__wrapper">
-					<div id="close_modal">+</div>
-					<h1 class="form__title">Enter your number and email</h1>
-					<form
-						action="https://tachyon-analytics.com/send_electro.php"
-						id="form"
-						class="form__body"
-						method="POST"
-					>
-						<div class="form__item">
-							<input
-								id="contact"
-								class="form__input"
-								type="text"
-								name="contact"
-								placeholder="Email"
-								required
-								pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
-							/>
-						</div>
-						<div class="form__item">
-							<input
-								id="phone"
-								class="form__input"
-								type="tel"
-								name="phone"
-								placeholder="Phone"
-								required
-								pattern="[0-9_+\s]+"
-							/>
-						</div>
-						<div class="form__item">
-							<textarea
-								id="message"
-								class="form__input form__input__textarea"
-								type="text"
-								name="message"
-								placeholder="Message"
-							></textarea>
-						</div>
-
-						<div class="checkbox">
-							<input
-								id="formAgreement"
-								class="checkbox__input"
-								type="checkbox"
-								name="agreement"
-								required
-							/>
-							<label for="formAgreement" class="form__label"
-								><span
-									>I have read and accept the terms and conditions</span
-								></label
-							>
-						</div>
-						<button type="submit" class="btn btn-primary active">
-							<p>Send</p>
-						</button>
-					</form>
-				</div>
-			</div>
-		</div>
->>>>>>> aeebc8996c9051e4a045f8ce78154030e29f2537
 
     <script src="./js/form.js"></script>
 
