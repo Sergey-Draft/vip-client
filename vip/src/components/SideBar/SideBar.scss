@@ -1,13 +1,26 @@
 @import "../../index.scss";
 
-
 .logo {
- background: none;
- margin-bottom: 20%;
-
+  background: none;
+  margin-bottom: 20%;
 }
 
 .logo img {
+  width: 100%;
+  border-radius: 5px;
+  opacity: 0.9;
+}
+
+.logo-icon {
+  margin-top: 10px;
+  background: none;
+  margin-bottom: 10px;
+  height: 47px;
+  margin: 16px;
+  // background: rgba(255, 255, 255, 0.3);
+}
+
+.logo-icon img {
   width: 100%;
   border-radius: 5px;
   opacity: 0.9;

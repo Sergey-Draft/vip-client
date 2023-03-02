@@ -13,6 +13,7 @@ import { Menu, MenuProps } from "antd";
 import { NavLink, useLocation } from "react-router-dom";
 import Sider from "antd/es/layout/Sider";
 import tachyonLogo from "../../assets/icons/tachyon.png";
+import vipNexusLogo from "../../assets/icons/icon-vip.png";
 import { Context } from "../../helpers/Context";
 import UserCheckList from "../UserCheckList/UserCheckList";
 
@@ -85,8 +86,8 @@ const SideBar = () => {
       collapsed={collapsed}
       onCollapse={(value) => setCollapsed(value)}
     >
-      <div className="logo">
-        <img src={tachyonLogo} alt="tachyon-logo" />{" "}
+      <div className="logo-icon">
+        <img src={vipNexusLogo} alt="vip-nexus-logo" />{" "}
       </div>
       <Menu
         selectedKeys={[pathname]}
