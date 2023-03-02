@@ -480,13 +480,13 @@ body {
 	position: absolute;
 	left: 400px;
 	top: -32px;
-	transform: rotate(45deg);
-	transition: all 0.2s;
+	// transform: rotate(45deg);
+	// transition: all 0.2s;
 	box-sizing: content-box;
 }
-#close_modal:hover {
-	transform: rotate(135deg);
-}
+// #close_modal:hover {
+// 	transform: rotate(135deg);
+// }
 .modal_txt {
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 16px 20px rgba(0, 0, 0, 0.2);
 	background: #fff;
@@ -498,6 +498,7 @@ body {
 	-moz-box-shadow: 4px 4px 8px 0px rgba(34, 60, 80, 0.2);
 	box-shadow: 4px 4px 8px 0px rgba(34, 60, 80, 0.2);
 }
+
 
 .form {
 	&__wrapper {
@@ -528,17 +529,18 @@ body {
 		font-size: 14px;
 		font-weight: 400;
 		background-color: #f1f4f7;
+		&:invalid&:not(:placeholder-shown) {border-color: red;}
+		&:valid&:not(:placeholder-shown) {border-color: green;}
 		&:focus {
 			outline: none;
 			background-color: #ffffff;
 			border-color: #dadee2;
 		}
-		&__textarea {
-			height: 100px;
-			width: 65%;
-		}
 	}
+
 }
+
+
 
 .btn {
 	cursor: pointer;
