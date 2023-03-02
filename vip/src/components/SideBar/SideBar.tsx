@@ -12,8 +12,7 @@ import {
 import { Menu, MenuProps } from "antd";
 import { NavLink, useLocation } from "react-router-dom";
 import Sider from "antd/es/layout/Sider";
-import tachyonLogo from "../../assets/icons/tachyon.png";
-import vipNexusLogo from "../../assets/icons/icon-vip.png";
+import vipNexusLogo from "../../assets/icons/vip-icon.png";
 import { Context } from "../../helpers/Context";
 import UserCheckList from "../UserCheckList/UserCheckList";
 
